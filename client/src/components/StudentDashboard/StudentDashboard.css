@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
   --student-green-900: #103d29;
   --student-green-800: #174d33;
@@ -18,6 +20,7 @@
   background: linear-gradient(180deg, #ecf8f0 0%, #f9fdfb 30%, #eaf7ef 100%);
   color: var(--student-text);
   padding-bottom: 3rem;
+  font-family: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .student-dashboard-page::before {
@@ -161,13 +164,13 @@
 
 .student-welcome-section {
   position: relative;
-  min-height: 460px;
+  min-height: 320px;
   padding: 0;
   border: 1px solid rgba(18, 130, 77, 0.12);
-  border-radius: 30px;
+  border-radius: 28px;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(11, 62, 40, 0.9), rgba(22, 132, 82, 0.72));
-  box-shadow: 0 26px 52px rgba(10, 61, 40, 0.12);
+  background: linear-gradient(135deg, rgba(11, 62, 40, 0.88), rgba(22, 132, 82, 0.72));
+  box-shadow: 0 20px 42px rgba(10, 61, 40, 0.12);
   animation: studentHeroFadeIn 0.7s ease-out;
 }
 
@@ -180,7 +183,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(7, 40, 27, 0.7) 0%, rgba(9, 54, 35, 0.42) 28%, rgba(10, 56, 37, 0.12) 58%, rgba(7, 40, 27, 0.18) 100%);
+  background: linear-gradient(90deg, rgba(7, 40, 27, 0.74) 0%, rgba(9, 54, 35, 0.46) 28%, rgba(10, 56, 37, 0.12) 58%, rgba(7, 40, 27, 0.18) 100%);
   z-index: 1;
 }
 
@@ -190,7 +193,7 @@
   z-index: 0;
   display: flex;
   align-items: stretch;
-  min-height: 460px;
+  min-height: 320px;
   background: linear-gradient(135deg, #0c4f32, #2d9d67 60%, #93e0ae);
 }
 
@@ -217,32 +220,36 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: min(46%, 460px);
+  width: min(45%, 420px);
   min-height: 100%;
-  margin: clamp(1.1rem, 2.4vw, 2rem);
-  padding: clamp(1.2rem, 2vw, 1.8rem);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 28px;
+  margin: clamp(0.8rem, 1.4vw, 1.3rem);
+  padding: clamp(1rem, 1.6vw, 1.4rem) clamp(1rem, 1.8vw, 1.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 24px;
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 22px 42px rgba(13, 69, 46, 0.16);
+  box-shadow: 0 18px 34px rgba(13, 69, 46, 0.12);
 }
 
 .student-welcome-section h1 {
-  margin: 0.9rem 0 0.7rem;
+  margin: 0.75rem 0 0.6rem;
   color: var(--student-white);
-  font-size: clamp(2.2rem, 4vw, 4rem);
-  letter-spacing: -0.05em;
-  line-height: 1.04;
+  font-size: clamp(1.9rem, 2.8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.06;
+  max-width: 12ch;
+  text-shadow: 0 10px 18px rgba(5, 31, 20, 0.18);
 }
 
 .student-welcome-section p {
-  max-width: 420px;
+  max-width: 31ch;
   margin: 0;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.83);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
 }
 
 .student-dashboard-badge {
@@ -250,12 +257,12 @@
   align-items: center;
   gap: 0.5rem;
   width: fit-content;
-  padding: 0.55rem 0.9rem;
+  padding: 0.5rem 0.8rem;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
   color: var(--student-white);
   background: rgba(255, 255, 255, 0.14);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -265,8 +272,8 @@
 .student-welcome-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.2rem;
+  gap: 0.7rem;
+  margin-top: 1rem;
 }
 
 .student-welcome-button {
@@ -274,11 +281,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-height: 46px;
-  padding: 0.8rem 1.1rem;
+  min-height: 42px;
+  padding: 0.7rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 14px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 800;
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -793,10 +800,23 @@
   display: flex;
   align-items: center;
   gap: 0.9rem;
+  width: 100%;
   padding: 0.8rem 0.9rem;
-  border-radius: 18px;
   border: 1px solid var(--student-line);
+  border-radius: 18px;
   background: linear-gradient(135deg, rgba(244, 251, 247, 0.9), rgba(255, 255, 255, 0.95));
+  color: var(--student-text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.student-journey-step:hover,
+.student-journey-step:focus-visible,
+.student-journey-step.is-selected {
+  transform: translateY(-1px);
+  border-color: rgba(17, 118, 68, 0.22);
+  box-shadow: 0 10px 24px rgba(18, 130, 77, 0.08);
 }
 
 .student-journey-step.completed {
@@ -806,7 +826,12 @@
 
 .student-journey-step.current {
   border-color: rgba(17, 118, 68, 0.2);
-  box-shadow: 0 10px 24px rgba(18, 130, 77, 0.08);
+  background: linear-gradient(135deg, rgba(227, 248, 235, 0.96), rgba(255, 255, 255, 0.9));
+}
+
+.student-journey-step.not-verified {
+  border-style: dashed;
+  background: rgba(244, 247, 245, 0.9);
 }
 
 .student-journey-node {
@@ -818,11 +843,13 @@
   background: linear-gradient(135deg, #177b4a, #28aa67);
   color: var(--student-white);
   font-size: 1rem;
+  flex-shrink: 0;
 }
 
 .student-journey-copy {
   display: grid;
   gap: 0.15rem;
+  flex: 1;
 }
 
 .student-journey-copy span,
@@ -833,6 +860,39 @@
 .student-journey-copy strong {
   color: var(--student-text);
   font-size: 1.05rem;
+}
+
+.student-journey-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  padding: 0.45rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.student-journey-status-badge.completed {
+  background: rgba(11, 122, 66, 0.1);
+  color: #0d6d3b;
+}
+
+.student-journey-status-badge.current {
+  background: rgba(29, 166, 92, 0.14);
+  color: #0f7a46;
+}
+
+.student-journey-status-badge.upcoming {
+  background: rgba(70, 94, 86, 0.08);
+  color: #365a4d;
+}
+
+.student-journey-status-badge.not-verified {
+  background: rgba(144, 151, 146, 0.12);
+  color: #51655d;
 }
 
 .student-journey-panel {
@@ -850,54 +910,98 @@
   font-size: clamp(1.2rem, 2.2vw, 1.8rem);
 }
 
-.student-journey-metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
-  margin-top: 1rem;
-}
-
-.student-journey-metrics div {
-  padding: 0.8rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.student-journey-metrics span {
-  display: block;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.student-journey-metrics strong {
-  display: block;
-  margin-top: 0.4rem;
-  font-size: 1.1rem;
-}
-
-.student-journey-progress {
-  overflow: hidden;
-  margin-top: 1rem;
-  height: 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.student-journey-progress-bar {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #a8f0c2, #edfff4);
-}
-
-.student-journey-goal {
+.student-journey-status-row {
   display: flex;
+  margin-top: 1rem;
+}
+
+.student-journey-status-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  min-width: 118px;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.student-journey-status-pill.completed {
+  background: rgba(255, 255, 255, 0.14);
+  color: #eafaf0;
+}
+
+.student-journey-status-pill.current {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.student-journey-status-pill.upcoming,
+.student-journey-status-pill.not-verified {
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.student-journey-summary {
   margin: 1rem 0 0;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.6;
+}
+
+.student-journey-detail-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 0;
+}
+
+.student-journey-detail-list div {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.student-journey-detail-list dt {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.student-journey-detail-list dd {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.student-journey-next-step {
+  margin-top: 1.1rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.student-journey-next-step h4 {
+  margin: 0 0 0.6rem;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.student-journey-next-step p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+
+.student-journey-next-step ul {
+  margin: 0.85rem 0 0;
+  padding-left: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
 }
 
 .student-journey-badge,
@@ -1145,52 +1249,86 @@
 .student-account-copy span { color: #71877b; font-size: .74rem; }
 .student-welcome-section {
   position: relative;
-  min-height: 320px;
+  min-height: 300px;
   padding: 0;
   border: 1px solid rgba(18, 130, 77, 0.12);
-  border-radius: 26px;
+  border-radius: 24px;
   overflow: hidden;
   background: linear-gradient(135deg, rgba(11, 62, 40, 0.86), rgba(22, 132, 82, 0.68));
-  box-shadow: 0 20px 44px rgba(10, 61, 40, 0.1);
+  box-shadow: 0 18px 36px rgba(10, 61, 40, 0.1);
 }
 
-.student-welcome-copy { display: flex; flex-direction: column; justify-content: center; }
-.student-dashboard-badge { color: var(--student-white); background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.24); }
+.student-welcome-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(44%, 420px);
+  min-height: 100%;
+  margin: 0.9rem 0 0.9rem 0.9rem;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 34px rgba(13, 69, 46, 0.12);
+}
+
+.student-dashboard-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: var(--student-white);
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
 .student-welcome-icon { color: #168952; background: rgba(255,255,255,.74); box-shadow: inset 0 0 0 1px rgba(18,130,77,.09); }
-.student-welcome-visual { position: absolute; inset: 0; z-index: 0; display: flex; min-height: 320px; border: 0; border-radius: 0; overflow: hidden; background: linear-gradient(135deg, #0c4f32, #2d9d67 60%, #93e0ae); }
+.student-welcome-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  min-height: 300px;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0c4f32, #2d9d67 60%, #93e0ae);
+}
 .student-welcome-visual::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,40,27,.72) 0%, rgba(9,54,35,.42) 30%, rgba(9,54,35,.15) 58%, rgba(7,40,27,.18) 100%); }
 .student-welcome-visual.has-photo { box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
 .student-welcome-visual img { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.12) contrast(1.04); }
 .student-campus-banner-note { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; display: inline-flex; max-width: 90%; padding: .68rem .82rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.12); color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; backdrop-filter: blur(4px); }
 .student-welcome-section > .student-dashboard-section { position: relative; z-index: 2; margin-top: 0; border-color: rgba(18,130,77,.08); background: rgba(255,255,255,.8); box-shadow: none; }
 
-.student-welcome-copy {
-  position: relative;
-  z-index: 2;
-  width: min(44%, 420px);
-  min-height: 100%;
-  margin: 1rem 0 1rem 1rem;
-  padding: 1.2rem 1.25rem;
-  border: 1px solid rgba(255,255,255,0.28);
-  border-radius: 24px;
-  background: rgba(255,255,255,0.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 18px 34px rgba(13,69,46,0.12);
-}
-
 .student-welcome-section h1 {
+  margin: 0.7rem 0 0.5rem;
   color: var(--student-white);
-  font-size: clamp(2rem, 3vw, 3.2rem);
-  letter-spacing: -.05em;
-  line-height: 1.1;
+  font-size: clamp(1.8rem, 2.7vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+  max-width: 12ch;
+  text-shadow: 0 10px 18px rgba(5, 31, 20, 0.18);
 }
 
 .student-welcome-section p {
-  max-width: 390px;
+  max-width: 31ch;
+  margin: 0;
   color: rgba(255,255,255,0.84);
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 0.93rem;
+  line-height: 1.58;
+  letter-spacing: 0.01em;
 }
 
 .student-welcome-actions {
@@ -1238,13 +1376,13 @@
 }
 
 @media (max-width: 700px) {
-  .student-welcome-section { min-height: 320px; }
+  .student-welcome-section { min-height: 280px; }
   .student-welcome-copy {
-    width: calc(100% - 2rem);
-    margin: 1rem;
-    padding: 1rem;
+    width: calc(100% - 1.6rem);
+    margin: 0.8rem;
+    padding: 0.9rem 1rem;
   }
-  .student-welcome-section h1 { font-size: 2.1rem; }
+  .student-welcome-section h1 { font-size: 2rem; max-width: 100%; }
   .student-welcome-button { width: 100%; }
 }
 .student-overview-grid { gap: 1.15rem; }

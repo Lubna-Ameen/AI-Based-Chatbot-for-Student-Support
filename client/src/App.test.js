@@ -525,6 +525,69 @@ describe("frontend pages", () => {
     expect(await screen.findByText("Profile updated successfully.")).toBeInTheDocument();
   });
 
+  it("shows the academic journey milestones with a verified data state and actionable next-step details", async () => {
+    localStorage.setItem("studentUser", JSON.stringify({ _id: "student-1", email: "student@example.com", name: "Verified Student" }));
+    axios.get.mockImplementation((url) => {
+      if (url.includes("/student/notifications")) {
+        return Promise.resolve({ data: { notifications: [] } });
+      }
+
+      return Promise.resolve({
+        data: [{
+          _id: "student-1",
+          name: "Verified Student",
+          email: "student@example.com",
+          role: "student",
+          program: "Software Engineering",
+          academicLevel: "Bachelor",
+          academicLevelVerified: true,
+          completedCredits: 90,
+          totalCredits: 120,
+          completedStages: ["foundation", "diploma", "advanced"],
+        }],
+      });
+    });
+
+    renderWithRouter(<StudentDashboard />, ["/student/dashboard"]);
+
+    expect(await screen.findByRole("heading", { name: "Academic Journey Map", level: 2 })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /View milestone Bachelor/i }));
+
+    expect(screen.getByText(/Your current milestone is Bachelor/i)).toBeInTheDocument();
+    expect(screen.getByText(/Completed credits/i)).toBeInTheDocument();
+    expect(screen.getByText("90")).toBeInTheDocument();
+    expect(screen.getByText(/What's My Next Step\?/i)).toBeInTheDocument();
+  });
+
+  it("does not default the academic journey to foundation when academic level data is missing or unverified", async () => {
+    localStorage.setItem("studentUser", JSON.stringify({ _id: "student-1", email: "student@example.com", name: "Student User" }));
+    axios.get.mockImplementation((url) => {
+      if (url.includes("/student/notifications")) {
+        return Promise.resolve({ data: { notifications: [] } });
+      }
+
+      return Promise.resolve({
+        data: [{
+          _id: "student-1",
+          name: "Student User",
+          email: "student@example.com",
+          role: "student",
+          program: "Software Engineering",
+        }],
+      });
+    });
+
+    renderWithRouter(<StudentDashboard />, ["/student/dashboard"]);
+
+    expect(await screen.findByRole("heading", { name: "Academic Journey Map", level: 2 })).toBeInTheDocument();
+    expect(screen.queryByText(/% mapped/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Academic data is not verified yet/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Not Verified/i).length).toBeGreaterThan(0);
+    await userEvent.click(screen.getByRole("button", { name: /View milestone Diploma/i }));
+    expect(screen.getByText(/The next milestone is Diploma/i)).toBeInTheDocument();
+  });
+
   it("requires OTP verification before showing the password reset page", async () => {
     axios.post
       .mockResolvedValueOnce({

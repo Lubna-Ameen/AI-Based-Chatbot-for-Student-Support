@@ -27,55 +27,189 @@ const getStoredStudent = () => {
   catch { return null; }
 };
 
-const getJourneyStages = (student) => {
-  const academicLevel = String(student?.academicLevel || student?.currentAcademicLevel || "").trim().toLowerCase();
-  const programName = String(student?.program || "").trim();
-  const defaultStages = [
-    { id: "entry", label: "Foundation / Entry", detail: "Program entry" },
-    { id: "diploma", label: "Diploma", detail: "Core academic foundations" },
-    { id: "advanced", label: "Advanced Diploma", detail: "Specialized learning" },
-    { id: "bachelor", label: "Bachelor", detail: "Degree progression" },
-    { id: "graduation", label: "Graduation", detail: "Final milestone" },
+const ACADEMIC_STAGE_DEFINITIONS = [
+  {
+    id: "foundation",
+    label: "Foundation / Entry",
+    detail: "Program entry and preparatory milestones",
+    summary: "This stage reflects entry into the academic program and any approved preparation requirements.",
+    requirements: [
+      "Complete the verified entry requirements for the program.",
+      "Finish any approved onboarding or placement steps recorded in the academic file.",
+    ],
+  },
+  {
+    id: "diploma",
+    label: "Diploma",
+    detail: "Core academic foundations",
+    summary: "This stage covers the core foundation courses required to progress to the next academic level.",
+    requirements: [
+      "Complete the required foundation and core courses in the approved study plan.",
+      "Maintain the academic standing required to continue this study stage.",
+    ],
+  },
+  {
+    id: "advanced",
+    label: "Advanced Diploma",
+    detail: "Specialized learning and progression",
+    summary: "This stage reflects specialization and the transition to more advanced academic work.",
+    requirements: [
+      "Finish the specialized course sequence for the current program track.",
+      "Meet the verified credit and academic progression requirements before advancing.",
+    ],
+  },
+  {
+    id: "bachelor",
+    label: "Bachelor",
+    detail: "Degree progression",
+    summary: "This stage represents advanced degree study and successful completion of the major requirements.",
+    requirements: [
+      "Complete the approved major, elective, and project requirements.",
+      "Satisfy the remaining verified credit hours and program requirements before graduation.",
+    ],
+  },
+  {
+    id: "graduation",
+    label: "Graduation",
+    detail: "Final milestone",
+    summary: "This stage marks the final academic milestone after all verified requirements are complete.",
+    requirements: [
+      "Complete the final remaining courses, projects, and credit requirements.",
+      "Confirm the approved graduation checklist and all academic records are verified.",
+    ],
+  },
+];
+
+const normalizeStageId = (value = "") => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+
+const getAcademicLevelValue = (student) => {
+  const rawLevel = student?.academicLevel || student?.currentAcademicLevel || student?.academicRecord?.academicLevel || student?.academicRecord?.currentAcademicLevel || student?.level || "";
+  return String(rawLevel).trim();
+};
+
+const getAcademicLevelVerified = (student) => {
+  const verificationValues = [
+    student?.academicLevelVerified,
+    student?.isAcademicLevelVerified,
+    student?.verifiedAcademicLevel,
+    student?.academicRecord?.verified,
+    student?.academicRecord?.isVerified,
+    student?.academicRecord?.academicLevelVerified,
   ];
 
-  if (!academicLevel && !programName) {
-    return defaultStages.map((stage, index) => ({ ...stage, status: index === 0 ? "current" : "upcoming" }));
+  const knownValue = verificationValues.find((value) => value !== undefined && value !== null);
+  return knownValue === undefined ? null : Boolean(knownValue);
+};
+
+const getCompletedStageIds = (student) => {
+  const candidates = [
+    student?.completedStages,
+    student?.completedAcademicStages,
+    student?.verifiedStages,
+    student?.verifiedMilestones,
+    student?.academicRecord?.completedStages,
+    student?.academicRecord?.completedAcademicStages,
+    student?.academicRecord?.verifiedStages,
+  ];
+
+  for (const candidate of candidates) {
+    if (Array.isArray(candidate)) {
+      return candidate.map((item) => normalizeStageId(item)).filter(Boolean);
+    }
+
+    if (typeof candidate === "string") {
+      return candidate.split(",").map((item) => normalizeStageId(item)).filter(Boolean);
+    }
+
+    if (candidate && typeof candidate === "object") {
+      return Object.entries(candidate)
+        .filter(([, value]) => Boolean(value))
+        .map(([key]) => normalizeStageId(key))
+        .filter(Boolean);
+    }
   }
 
-  const normalized = academicLevel
-    .replace(/\s+/g, " ")
-    .replace(/\./g, "")
-    .replace(/academic level/i, "")
-    .trim();
+  return [];
+};
+
+const getStageIndexFromAcademicLevel = (academicLevel) => {
+  const normalized = normalizeStageId(academicLevel);
   const stageIndexMap = {
     foundation: 0,
     entry: 0,
+    "foundation entry": 0,
+    "level 1": 0,
+    "level one": 0,
+    "level 1 academic": 0,
     diploma: 1,
+    "level 2": 1,
+    "level two": 1,
     advanced: 2,
-    advanceddiploma: 2,
+    "advanced diploma": 2,
+    "level 3": 2,
+    "level three": 2,
     bachelor: 3,
+    "level 4": 3,
+    "level four": 3,
     graduation: 4,
+    "final year": 4,
   };
-  const currentIndex = stageIndexMap[normalized] ?? (/bachelor|degree/i.test(programName) ? 3 : 0);
 
-  return defaultStages.map((stage, index) => {
-    if (index < currentIndex) return { ...stage, status: "completed" };
-    if (index === currentIndex) return { ...stage, status: "current" };
+  return stageIndexMap[normalized] ?? null;
+};
+
+const getJourneyStages = (student) => {
+  const academicLevel = getAcademicLevelValue(student);
+  const verified = getAcademicLevelVerified(student);
+  const currentIndex = getStageIndexFromAcademicLevel(academicLevel);
+  const completedStageIds = getCompletedStageIds(student);
+
+  if (!academicLevel || verified === false) {
+    return ACADEMIC_STAGE_DEFINITIONS.map((stage) => ({ ...stage, status: "not-verified" }));
+  }
+
+  return ACADEMIC_STAGE_DEFINITIONS.map((stage, index) => {
+    if (completedStageIds.includes(stage.id)) {
+      return { ...stage, status: "completed" };
+    }
+
+    if (currentIndex === index) {
+      return { ...stage, status: "current" };
+    }
+
+    if (currentIndex !== null && index > currentIndex) {
+      return { ...stage, status: "upcoming" };
+    }
+
     return { ...stage, status: "upcoming" };
   });
 };
 
 const AcademicJourneyMap = ({ student }) => {
   const stages = useMemo(() => getJourneyStages(student), [student]);
-  const activeStage = stages.find((stage) => stage.status === "current") || stages[0];
-  const completionValue = Math.round(
-    ((stages.filter((stage) => stage.status === "completed").length + (stages.some((stage) => stage.status === "current") ? 0.5 : 0)) /
-      stages.length) *
-      100
-  );
-  const creditsCompleted = student?.completedCredits ?? student?.creditsPassed ?? student?.credits ?? null;
-  const totalCredits = student?.totalCredits ?? student?.requiredCredits ?? null;
-  const goalText = student?.program ? `Continue your ${student.program} progression with the next academic milestone.` : "Update your academic record to view the next milestone.";
+  const [selectedStageId, setSelectedStageId] = useState(null);
+
+  useEffect(() => {
+    if (!stages.length) return;
+    const preferredStage = stages.find((stage) => stage.status === "current") || stages.find((stage) => stage.status === "not-verified") || stages[0];
+    setSelectedStageId((currentId) => currentId && stages.some((stage) => stage.id === currentId) ? currentId : preferredStage.id);
+  }, [stages]);
+
+  const selectedStage = stages.find((stage) => stage.id === selectedStageId) || stages[0];
+  const currentAcademicLevel = getAcademicLevelValue(student) || "Not verified yet";
+  const verifiedStatus = getAcademicLevelVerified(student);
+  const completedCredits = Number(student?.completedCredits ?? student?.creditsPassed ?? student?.creditsCompleted ?? student?.academicRecord?.completedCredits ?? student?.academicRecord?.creditsPassed ?? 0);
+  const totalCredits = Number(student?.totalCredits ?? student?.requiredCredits ?? student?.academicRecord?.totalCredits ?? student?.academicRecord?.requiredCredits ?? 0);
+  const remainingCredits = totalCredits > 0 ? Math.max(totalCredits - completedCredits, 0) : null;
+  const progressValue = Number(student?.graduationProgress ?? student?.academicProgress ?? student?.progressPercentage ?? student?.academicRecord?.graduationProgress ?? NaN);
+  const hasReliableProgress = Number.isFinite(progressValue) && progressValue >= 0 && progressValue <= 100;
+  const nextStepText = selectedStage?.status === "completed"
+    ? `This milestone is complete. Continue following the verified study plan and progression requirements for the next stage.`
+    : selectedStage?.status === "current"
+      ? `Your current milestone is ${selectedStage.label}. Continue by fulfilling the prerequisites below and keeping your academic record up to date.`
+      : selectedStage?.status === "upcoming"
+        ? `The next milestone is ${selectedStage.label}. Work toward the requirements below to progress to the next stage in your study plan.`
+        : "Academic data is not verified yet. Once the academic record is confirmed, the next milestone and requirements will be displayed here.";
 
   return (
     <section className="student-dashboard-section student-journey-section" id="academic-journey" aria-labelledby="academic-journey-title">
@@ -84,13 +218,18 @@ const AcademicJourneyMap = ({ student }) => {
           <span className="student-section-kicker">Academic journey</span>
           <h2 id="academic-journey-title">Academic Journey Map</h2>
         </div>
-        <div className="student-journey-badge">{completionValue}% mapped</div>
       </div>
 
       <div className="student-journey-layout">
         <div className="student-journey-timeline" aria-label="Academic progression">
           {stages.map((stage, index) => (
-            <div key={stage.id} className={`student-journey-step ${stage.status}`}>
+            <button
+              key={stage.id}
+              type="button"
+              className={`student-journey-step ${stage.status} ${selectedStageId === stage.id ? "is-selected" : ""}`}
+              onClick={() => setSelectedStageId(stage.id)}
+              aria-label={`View milestone ${stage.label}`} 
+            >
               <div className="student-journey-node">
                 {stage.status === "completed" ? <FaCheckCircle /> : <FaMapMarkedAlt />}
               </div>
@@ -99,29 +238,65 @@ const AcademicJourneyMap = ({ student }) => {
                 <strong>{stage.label}</strong>
                 <small>{stage.detail}</small>
               </div>
-            </div>
+              <span className={`student-journey-status-badge ${stage.status}`}>
+                {stage.status === "completed" ? "Completed" : stage.status === "current" ? "Current" : stage.status === "upcoming" ? "Upcoming" : "Not Verified"}
+              </span>
+            </button>
           ))}
         </div>
 
         <div className="student-journey-panel">
           <div className="student-journey-panel-header">
-            <span className="student-section-kicker">Current milestone</span>
-            <h3>{activeStage.label}</h3>
+            <span className="student-section-kicker">Selected milestone</span>
+            <h3>{selectedStage.label}</h3>
           </div>
-          <div className="student-journey-metrics">
+
+          <div className="student-journey-status-row">
+            <span className={`student-journey-status-pill ${selectedStage.status}`}>
+              {selectedStage.status === "completed" ? "Completed" : selectedStage.status === "current" ? "Current" : selectedStage.status === "upcoming" ? "Upcoming" : "Not Verified"}
+            </span>
+          </div>
+
+          <p className="student-journey-summary">{selectedStage.summary}</p>
+
+          <dl className="student-journey-detail-list">
             <div>
-              <span>Credits completed</span>
-              <strong>{displayValue(creditsCompleted, "Not available yet")}</strong>
+              <dt>Academic level</dt>
+              <dd>{currentAcademicLevel}</dd>
             </div>
             <div>
-              <span>Credits remaining</span>
-              <strong>{displayValue(totalCredits ? Math.max((Number(totalCredits) || 0) - (Number(creditsCompleted) || 0), 0) : null, "Not available yet")}</strong>
+              <dt>Verified record</dt>
+              <dd>{verifiedStatus === null ? "Not assessed" : verifiedStatus ? "Yes" : "No"}</dd>
             </div>
+            <div>
+              <dt>Completed credits</dt>
+              <dd>{completedCredits > 0 ? completedCredits : "Not available yet"}</dd>
+            </div>
+            <div>
+              <dt>Credits remaining</dt>
+              <dd>{remainingCredits !== null ? remainingCredits : "Not available yet"}</dd>
+            </div>
+            <div>
+              <dt>Study plan</dt>
+              <dd>{student?.program || "Not available yet"}</dd>
+            </div>
+            {hasReliableProgress && (
+              <div>
+                <dt>Progress</dt>
+                <dd>{`${progressValue}%`}</dd>
+              </div>
+            )}
+          </dl>
+
+          <div className="student-journey-next-step">
+            <h4>What&apos;s My Next Step?</h4>
+            <p>{nextStepText}</p>
+            <ul>
+              {selectedStage.requirements.map((requirement) => (
+                <li key={`${selectedStage.id}-${requirement}`}>{requirement}</li>
+              ))}
+            </ul>
           </div>
-          <div className="student-journey-progress">
-            <div className="student-journey-progress-bar" style={{ width: `${completionValue}%` }} />
-          </div>
-          <p className="student-journey-goal"><FaCompass />{goalText}</p>
         </div>
       </div>
     </section>
