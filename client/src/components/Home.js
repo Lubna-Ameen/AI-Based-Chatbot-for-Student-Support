@@ -1,7 +1,6 @@
-import { FaArrowLeft, FaCheckCircle } from "react-icons/fa";
+import { FaArrowLeft, FaCheckCircle, FaCommentDots, FaUserGraduate } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
-import BrandLogo from "./BrandLogo";
 import "./Style.css";
 
 const Home = () => {
@@ -37,11 +36,26 @@ const Home = () => {
           </button>
         </section>
 
-        <section className="home-logo-hero" aria-label="AI Based Chatbot for Student Support logo">
-          <div className="home-logo-orbit orbit-one"></div>
-          <div className="home-logo-orbit orbit-two"></div>
-          <div className="home-logo-orbit orbit-three"></div>
-          <BrandLogo className="home-hero-logo" size="large" />
+        <section className="home-chat-preview" aria-label="Academic chatbot preview">
+          <div className="home-chat-preview-header">
+            <span className="home-chat-preview-icon"><FaCommentDots aria-hidden="true" /></span>
+            <div>
+              <strong>Academic Advisor</strong>
+              <span>Student support chatbot</span>
+            </div>
+            <span className="home-chat-status" aria-label="Available" />
+          </div>
+          <div className="home-chat-preview-body">
+            <div className="home-chat-message advisor">
+              <FaCommentDots aria-hidden="true" />
+              <p>Ask about courses, your study plan, or academic progress.</p>
+            </div>
+            <div className="home-chat-message student">
+              <FaUserGraduate aria-hidden="true" />
+              <p>Can you help me plan my next semester?</p>
+            </div>
+            <div className="home-chat-prompt">Start a conversation to get guidance based on your academic information.</div>
+          </div>
         </section>
       </main>
 

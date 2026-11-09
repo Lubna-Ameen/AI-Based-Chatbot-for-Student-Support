@@ -45,48 +45,42 @@ const AdminSupportRequests = () => {
   };
 
   return (
-    <div style={{ display: "grid", gap: "1.2rem", padding: "1.5rem" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+    <section className="admin-support-requests admin-student-management admin-section-card">
+      <div className="admin-support-header">
         <div>
-          <div style={{ fontSize: "0.72rem", fontWeight: 800, letterSpacing: "0.08em", color: "#17663f", textTransform: "uppercase" }}>
-            Student support
-          </div>
-          <h2 style={{ margin: "0.4rem 0 0", fontSize: "1.9rem", color: "#173c2a" }}>Academic Support Requests</h2>
+          <p className="admin-eyebrow">STUDENT SUPPORT</p>
+          <h2>Academic Support Requests</h2>
         </div>
-        <button type="button" onClick={fetchRequests} style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", border: "none", borderRadius: "12px", padding: "0.8rem 1rem", background: "linear-gradient(135deg, #0d6d3c, #24b86a)", color: "#fff", cursor: "pointer", fontWeight: 700 }}>
+        <button type="button" className="admin-primary-button admin-support-refresh" onClick={fetchRequests}>
           <FaSyncAlt /> Refresh
         </button>
       </div>
 
-      {error && (
-        <div role="alert" style={{ padding: "0.8rem 1rem", borderRadius: "12px", background: "rgba(210, 59, 59, 0.08)", color: "#a12c2c", border: "1px solid rgba(210, 59, 59, 0.2)" }}>
-          {error}
-        </div>
-      )}
+      {error && <p className="admin-auth-error" role="alert">{error}</p>}
 
       {loading ? (
-        <div style={{ padding: "1rem", borderRadius: "16px", background: "#f3faf5", color: "#173c2a" }}>Loading support requests...</div>
+        <div className="admin-support-loading" role="status">Loading support requests...</div>
       ) : requests.length === 0 ? (
-        <div style={{ padding: "2rem", borderRadius: "18px", background: "#f3faf5", border: "1px solid rgba(17, 84, 50, 0.12)", color: "#5f7870", textAlign: "center" }}>
-          <FaClipboardList style={{ fontSize: "1.6rem", marginBottom: "0.5rem" }} />
+        <div className="admin-support-empty">
+          <FaClipboardList aria-hidden="true" />
           <div>No academic support requests have been submitted yet.</div>
         </div>
       ) : (
-        <div style={{ display: "grid", gap: "1rem" }}>
+        <div className="admin-support-request-list">
           {requests.map((request) => (
-            <div key={request._id} style={{ border: "1px solid rgba(17, 84, 50, 0.12)", borderRadius: "18px", background: "#fff", padding: "1.1rem" }}>
-              <div style={{ display: "flex", gap: "0.75rem", justifyContent: "space-between", flexWrap: "wrap", marginBottom: "0.8rem" }}>
+            <article className="admin-support-request-card" key={request._id}>
+              <div className="admin-support-request-head">
                 <div>
-                  <div style={{ fontSize: "0.72rem", fontWeight: 800, letterSpacing: "0.08em", color: "#17663f", textTransform: "uppercase" }}>{request.category}</div>
-                  <h3 style={{ margin: "0.45rem 0 0", color: "#173c2a", fontSize: "1.25rem" }}>{request.subject}</h3>
+                  <p className="admin-support-category">{request.category}</p>
+                  <h3>{request.subject}</h3>
                 </div>
-                <div style={{ minWidth: "180px" }}>
-                  <label style={{ display: "block", fontSize: "0.72rem", color: "#5f7870", fontWeight: 700, marginBottom: "0.35rem" }}>Status</label>
+                <div className="admin-support-status-control">
+                  <label htmlFor={`support-status-${request._id}`}>Status</label>
                   <select
+                    id={`support-status-${request._id}`}
                     value={request.status || "New"}
                     onChange={(event) => handleStatusChange(request._id, event.target.value)}
                     disabled={updatingId === request._id}
-                    style={{ width: "100%", border: "1px solid rgba(17, 84, 50, 0.12)", borderRadius: "10px", padding: "0.7rem 0.8rem", background: "#f9fcfa" }}
                   >
                     {statusOptions.map((status) => (
                       <option key={status} value={status}>{status}</option>
@@ -95,23 +89,23 @@ const AdminSupportRequests = () => {
                 </div>
               </div>
 
-              <div style={{ display: "grid", gap: "0.5rem", color: "#173c2a", fontSize: "0.95rem" }}>
+              <div className="admin-support-details">
                 <div><strong>Student:</strong> {request.studentName || request.studentEmail}</div>
                 <div><strong>Email:</strong> {request.studentEmail}</div>
                 <div><strong>Student ID:</strong> {request.studentId || "Unavailable"}</div>
                 <div><strong>Priority:</strong> {request.priority || "Medium"}</div>
                 <div><strong>Preferred contact:</strong> {request.preferredContact || "Email"}</div>
                 <div><strong>Submitted:</strong> {new Date(request.createdAt).toLocaleString()}</div>
-                <div style={{ marginTop: "0.5rem", padding: "0.9rem", borderRadius: "12px", background: "rgba(20, 131, 80, 0.04)", border: "1px solid rgba(20, 131, 80, 0.08)" }}>
+                <div className="admin-support-message">
                   <strong>Message:</strong>
-                  <p style={{ margin: "0.5rem 0 0", color: "#5f7870", lineHeight: 1.6 }}>{request.message}</p>
+                  <p>{request.message}</p>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 };
 

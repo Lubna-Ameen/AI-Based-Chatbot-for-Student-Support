@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import BrandLogo from "./BrandLogo";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -62,6 +63,7 @@ const Navbar = ({ showAdminPortal = false, variant = "default" }) => {
             Admin Portal
           </button>
         )}
+        <ThemeToggle />
       </div>
     </nav>
   );

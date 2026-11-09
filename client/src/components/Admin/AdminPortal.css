@@ -397,7 +397,7 @@
 
 .admin-overview-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
   gap: 16px;
 }
 
@@ -413,13 +413,20 @@
 
 .admin-overview-card {
   display: grid;
-  min-height: 150px;
+  min-height: 156px;
   grid-template-columns: 1fr auto;
   align-content: space-between;
   gap: 8px;
   padding: 19px;
-  border: 1px solid rgba(15, 124, 93, 0.08);
+  border: 1px solid #e1ece5;
   background: linear-gradient(180deg, #ffffff 0%, #fbfefc 100%);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.admin-overview-card:hover {
+  border-color: #b8d8c3;
+  box-shadow: 0 18px 32px rgba(19, 56, 43, .11);
+  transform: translateY(-2px);
 }
 
 .admin-overview-card-top {
@@ -886,15 +893,26 @@
 }
 
 .admin-report-export {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  gap: 18px;
   margin-top: 22px;
   padding: 20px;
   border: 1px solid var(--admin-line);
   border-radius: 11px;
   background: #f9fcfa;
+}
+
+.admin-report-export-heading h3 {
+  margin: 0;
+  color: #294536;
+  font-size: 15px;
+}
+
+.admin-report-export-heading p {
+  margin: 6px 0 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .admin-report-export h3 {
@@ -909,17 +927,118 @@
   font-size: 12px;
 }
 
-.admin-report-filters {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
+.admin-report-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.admin-report-filters label {
+.admin-report-option {
   display: grid;
-  min-width: 190px;
-  gap: 6px;
+  min-height: 112px;
+  align-content: start;
+  gap: 9px;
+  padding: 16px;
+  border: 1px solid #d5e2d9;
+  border-radius: 11px;
+  background: #fff;
+  color: #294536;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
 }
+
+.admin-report-option:hover {
+  border-color: #83b89b;
+}
+
+.admin-report-option:focus-visible {
+  outline: 3px solid rgba(22, 134, 83, .28);
+  outline-offset: 2px;
+}
+
+.admin-report-option.is-selected {
+  border: 2px solid #168653;
+  padding: 15px;
+  background: #f1faf4;
+  box-shadow: 0 0 0 2px rgba(22, 134, 83, .08);
+}
+
+.admin-report-option-title {
+  color: #244c35;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-report-option-description {
+  color: #64766c;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.admin-report-empty-state {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #c9ddd0;
+  border-radius: 9px;
+  background: #f3faf5;
+  color: #355a43;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-report-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-support-requests {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-support-header,
+.admin-support-request-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-support-header h2 {
+  margin: 0;
+  color: #1d382a;
+  font-size: clamp(22px, 2vw, 28px);
+}
+
+.admin-support-header .admin-eyebrow { margin-bottom: 7px; }
+.admin-support-refresh { gap: 8px; }
+.admin-support-request-list { display: grid; gap: 14px; }
+
+.admin-support-request-card {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--admin-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.admin-support-request-head { align-items: flex-start; }
+.admin-support-category { margin: 0; color: var(--admin-green); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.admin-support-request-head h3 { margin: 6px 0 0; color: #1d382a; font-size: 19px; }
+.admin-support-status-control { min-width: 190px; display: grid; gap: 6px; }
+.admin-support-status-control label { color: var(--admin-muted); font-size: 12px; font-weight: 700; }
+.admin-support-status-control select { min-height: 40px; padding: 8px 11px; border: 1px solid var(--admin-line); border-radius: 9px; background: #f9fcfa; color: #263d31; font: inherit; }
+.admin-support-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px 16px; color: #30483a; font-size: 13px; }
+.admin-support-details strong { color: #203c2c; }
+.admin-support-message { grid-column: 1 / -1; margin-top: 4px; padding: 13px; border: 1px solid #dfeae4; border-radius: 11px; background: #f5faf7; line-height: 1.5; }
+.admin-support-message p { margin: 6px 0 0; color: #526d5e; line-height: 1.6; white-space: pre-wrap; }
+.admin-support-loading,
+.admin-support-empty { padding: 20px; border: 1px solid var(--admin-line); border-radius: 13px; background: #f5faf7; color: #30483a; }
+.admin-support-empty { display: grid; justify-items: center; gap: 8px; color: var(--admin-muted); text-align: center; }
+.admin-support-empty svg { color: var(--admin-green); font-size: 24px; }
 
 .admin-profile-summary {
   display: flex;
@@ -1187,7 +1306,7 @@
   }
 
   .admin-overview-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
   }
 
   .admin-overview-card {
@@ -1203,19 +1322,51 @@
     align-items: flex-start;
   }
 
-  .admin-report-export {
-    align-items: stretch;
-    flex-direction: column;
+  .admin-report-options {
+    grid-template-columns: 1fr;
   }
 
-  .admin-report-filters {
-    align-items: stretch;
-    flex-direction: column;
+  .admin-report-option {
+    min-height: auto;
   }
 
-  .admin-report-filters label {
-    min-width: 0;
+  .admin-report-actions {
+    justify-content: stretch;
   }
+
+  .admin-report-actions .admin-primary-button {
+    width: 100%;
+  }
+}
+
+:root[data-theme="dark"] .admin-portal-shell .admin-report-export {
+  border-color: var(--admin-line);
+  background: #183323;
+}
+
+:root[data-theme="dark"] .admin-portal-shell .admin-report-export-heading h3,
+:root[data-theme="dark"] .admin-portal-shell .admin-report-option-title {
+  color: #eff8f1;
+}
+
+:root[data-theme="dark"] .admin-portal-shell .admin-report-export-heading p,
+:root[data-theme="dark"] .admin-portal-shell .admin-report-option-description {
+  color: #c4d6c9;
+}
+
+:root[data-theme="dark"] .admin-portal-shell .admin-report-option {
+  border-color: #42634d;
+  background: #203d2b;
+  color: #eff8f1;
+}
+
+:root[data-theme="dark"] .admin-portal-shell .admin-report-option:hover {
+  border-color: #80c49a;
+}
+
+:root[data-theme="dark"] .admin-portal-shell .admin-report-option.is-selected {
+  border-color: #5bd18b;
+  background: #28523a;
 }
 
 @media (max-width: 480px) {

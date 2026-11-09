@@ -1,6 +1,7 @@
+import AcademicCourses from "../AcademicCourses";
 const AcademicOverview = ({ student, displayValue }) => {
   const fields = [
-    ["Current GPA", student.gpa], ["Semester", student.semester],
+    ["Current GPA", student.gpa], ["Level GPA (LCGPA)", student.lcgpa], ["Semester", student.semester],
     ["Academic Year", student.academicYear], ["Major / Program", student.program],
     ["Department", student.department], ["Registered Courses", student.registeredCoursesCount],
     ["Credits", student.credits],
@@ -11,6 +12,7 @@ const AcademicOverview = ({ student, displayValue }) => {
       <dl className="student-detail-grid compact">
         {fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{displayValue(value)}</dd></div>)}
       </dl>
+      <AcademicCourses courses={student.courses} />
     </section>
   );
 };

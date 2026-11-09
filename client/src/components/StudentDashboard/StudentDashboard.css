@@ -148,6 +148,39 @@
 .student-account-copy strong { color: var(--student-text); font-size: 0.92rem; }
 .student-account-copy span { color: var(--student-muted); font-size: 0.72rem; }
 
+/* Academic Overview course tables */
+.academic-courses-card { display: grid; gap: 1.35rem; min-width: 0; }
+.academic-course-group { min-width: 0; }
+.academic-course-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: .25rem 0 .75rem; }
+.academic-course-heading h4 { margin: 0; color: var(--student-green-800); font-size: 1rem; font-weight: 800; }
+.academic-course-count { flex: none; color: var(--student-muted); font-size: .76rem; font-weight: 700; }
+.academic-course-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--student-line); border-radius: 14px; background: var(--student-surface); -webkit-overflow-scrolling: touch; }
+.academic-course-table { width: 100%; min-width: 680px; border-collapse: separate; border-spacing: 0; table-layout: fixed; color: var(--student-text); }
+.academic-course-table th,
+.academic-course-table td { padding: .85rem .95rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--student-line); overflow-wrap: anywhere; }
+.academic-course-table th { background: var(--student-surface-soft); color: var(--student-green-800); font-size: .72rem; font-weight: 800; letter-spacing: .045em; text-transform: uppercase; white-space: nowrap; }
+.academic-course-table td { color: var(--student-text); font-size: .84rem; line-height: 1.5; }
+.academic-course-table tr:last-child td { border-bottom: 0; }
+.academic-course-table th:nth-child(1) { width: 15%; }
+.academic-course-table th:nth-child(2) { width: 32%; }
+.academic-course-table th:nth-child(3) { width: 20%; }
+.academic-course-table th:nth-child(4) { width: 15%; }
+.academic-course-table th:nth-child(5) { width: 18%; }
+.academic-course-code { font-weight: 800; white-space: nowrap; }
+.academic-course-credits { white-space: nowrap; }
+.academic-course-status { display: inline-flex; max-width: 100%; padding: .25rem .6rem; border: 1px solid var(--student-line); border-radius: 999px; background: var(--student-surface-soft); color: var(--student-green-800); font-size: .73rem; font-weight: 800; overflow-wrap: anywhere; }
+.academic-course-status.is-registered { background: #e8f4eb; color: #175b37; border-color: #c6dfcd; }
+.academic-course-status.is-completed { background: #e8f4eb; color: #175b37; border-color: #c6dfcd; }
+.academic-course-status.is-failed { background: #fff0ee; color: #8a302b; border-color: #efcbc7; }
+.academic-course-expand { justify-self: start; min-height: 38px; margin-top: .7rem; padding: .45rem .85rem; border: 1px solid var(--student-line); border-radius: 10px; background: var(--student-surface-soft); color: var(--student-green-800); font: inherit; font-size: .82rem; font-weight: 800; cursor: pointer; }
+.academic-course-expand:hover { background: var(--student-green-100); }
+.academic-course-expand:focus-visible { outline: 3px solid #69bd8c; outline-offset: 2px; }
+.academic-course-empty { margin: 0; padding: 1rem; border: 1px dashed var(--student-line); border-radius: 12px; background: var(--student-surface-soft); color: var(--student-muted); }
+
+.student-detail-grid.compact > div { min-width: 0; }
+.student-detail-grid.compact dt { color: var(--student-muted); }
+.student-detail-grid.compact dd { color: var(--student-text); overflow-wrap: anywhere; }
+
 .student-logout-button {
   border: 0;
   padding: 0.8rem 1rem;
@@ -428,6 +461,11 @@
   gap: 1rem;
 }
 
+/* Let the existing header account for all edit fields in its normal flow. */
+.student-welcome-section:has(.student-profile-form) .student-welcome-copy {
+  min-height: auto;
+}
+
 .student-profile-form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -447,7 +485,8 @@
   text-transform: uppercase;
 }
 
-.student-form-field input {
+.student-form-field input,
+.student-form-field output {
   width: 100%;
   padding: 0.8rem 0.9rem;
   border: 1px solid rgba(17, 84, 50, 0.12);
@@ -455,6 +494,11 @@
   background: #fff;
   color: var(--student-text);
   font: inherit;
+}
+
+.student-form-field output {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .student-form-field input:focus {

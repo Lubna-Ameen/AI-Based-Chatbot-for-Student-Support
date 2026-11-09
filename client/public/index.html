@@ -5,6 +5,17 @@
     <link rel="icon" href="%PUBLIC_URL%/ai-chatbot-official-logo.png" type="image/png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#12824d" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('student-support-theme');
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+          }
+        } catch (error) {}
+      })();
+    </script>
     <meta
       name="description"
       content="AI Based Chatbot for Student Support"

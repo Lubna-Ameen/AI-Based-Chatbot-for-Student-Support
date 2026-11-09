@@ -6,6 +6,8 @@ import Navbar from "./Navbar";
 import BrandLogo from "./BrandLogo";
 import "./Style.css";
 
+const { isUtasStudentEmail, STUDENT_EMAIL_MESSAGE } = require("../utils/studentEmail");
+
 const Register = () => {
   const navigate = useNavigate();
   const departments = [
@@ -48,7 +50,7 @@ const Register = () => {
         program: data.program,
         academicYear: data.academicYear,
         department: data.department,
-      });
+      }, { withCredentials: true });
 
       if (response.data.success) {
         if (response.data.user) {
@@ -145,10 +147,7 @@ const Register = () => {
             placeholder="Email is required"
             {...register("email", {
               required: "Email is required",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Enter a valid email address",
-              },
+              validate: (value) => isUtasStudentEmail(value) || STUDENT_EMAIL_MESSAGE,
             })}
           />
           {errors.email && (

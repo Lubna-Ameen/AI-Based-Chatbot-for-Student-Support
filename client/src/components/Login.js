@@ -8,6 +8,8 @@ import Navbar from './Navbar';
 import BrandLogo from './BrandLogo';
 import './Style.css';
 
+const { isUtasStudentEmail, STUDENT_EMAIL_MESSAGE } = require("../utils/studentEmail");
+
 const Login = () => {
 
   const navigate = useNavigate();
@@ -32,7 +34,8 @@ const Login = () => {
 
         'http://localhost:3002/login',
 
-        data
+        data,
+        { withCredentials: true }
 
       );
 
@@ -66,9 +69,11 @@ const Login = () => {
 
         message:
 
-          error.response?.data?.message ||
-
-          'Unable to login. Please try again.',
+          !error.response
+            ? 'Cannot connect to the login service. Check that the backend is running and this site is allowed to connect.'
+            : error.response.status >= 500
+              ? 'The login service is temporarily unavailable. Please try again.'
+              : error.response.data?.message || 'Unable to sign in. Please check your details and try again.',
 
       });
 
@@ -115,17 +120,7 @@ const Login = () => {
 
                   'Email is required',
 
-                pattern: {
-
-                  value:
-
-                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-
-                  message:
-
-                    'Enter a valid email address',
-
-                },
+                validate: (value) => isUtasStudentEmail(value) || STUDENT_EMAIL_MESSAGE,
 
               })}
 

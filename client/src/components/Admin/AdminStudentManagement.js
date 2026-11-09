@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { get, put } from "./adminApi";
+const { isAcademicYear, isPhoneNumber } = require("../../utils/profileValidation");
 
 const STUDENT_FIELDS = [
   "name",
@@ -16,6 +17,7 @@ const AdminStudentManagement = () => {
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
+  const [options, setOptions] = useState({ programs: [], departments: [], programsByDepartment: {} });
 
   const loadStudents = async () => {
     try {
@@ -28,12 +30,35 @@ const AdminStudentManagement = () => {
 
   useEffect(() => {
     loadStudents();
+    get("/students/options").then((response) => setOptions(response.data)).catch(() => {
+      setMessage("Unable to load program and department options.");
+    });
   }, []);
 
   const saveStudent = async (event) => {
     event.preventDefault();
+    const original = students.find((student) => student._id === editing._id);
+    const updates = Object.fromEntries(STUDENT_FIELDS
+      .filter((field) => !["studentId", "email"].includes(field) && (editing[field] || "") !== (original[field] || ""))
+      .map((field) => [field, (editing[field] || "").trim()]));
+    if (updates.academicYear !== undefined && !isAcademicYear(updates.academicYear)) {
+      setMessage("Academic year must use YYYY/YYYY with consecutive years, such as 2026/2027");
+      return;
+    }
+    if (updates.phoneNumber !== undefined && !isPhoneNumber(updates.phoneNumber)) {
+      setMessage("Enter a valid phone number or leave it blank.");
+      return;
+    }
+    if (updates.program !== undefined || updates.department !== undefined) {
+      if (!options.departments.includes(editing.department) || !options.programs.includes(editing.program) ||
+          (options.programsByDepartment[editing.department] && !options.programsByDepartment[editing.department].includes(editing.program))) {
+        setMessage("Select a valid program for the selected department");
+        return;
+      }
+    }
+    if (!Object.keys(updates).length) { setEditing(null); return; }
     try {
-      await put(`/students/${editing._id}`, editing);
+      await put(`/students/${editing._id}`, updates);
       setEditing(null);
       setMessage("Student information updated.");
       await loadStudents();
@@ -103,16 +128,34 @@ const AdminStudentManagement = () => {
       {editing && (
         <form className="admin-student-edit" onSubmit={saveStudent}>
           <h3>Edit student details</h3>
-          {STUDENT_FIELDS.map((field) => (
+          {STUDENT_FIELDS.map((field) => {
+            const choices = field === "department" ? options.departments : options.programsByDepartment[editing.department] || options.programs;
+            return (
             <label key={field}>
               {field.replace(/([A-Z])/g, " $1")}
+              {["program", "department"].includes(field) ? (
+                <select value={editing[field] || ""} onChange={(event) => {
+                  const value = event.target.value;
+                  setEditing({ ...editing, [field]: value,
+                    ...(field === "department" && options.programsByDepartment[value] && !options.programsByDepartment[value].includes(editing.program) ? { program: "" } : {}),
+                  });
+                }} disabled={!choices.length}>
+                  <option value="">Select {field === "program" ? "program / major" : "department"}</option>
+                  {editing[field] && !choices.includes(editing[field]) && <option value={editing[field]} disabled>{editing[field]} (current)</option>}
+                  {choices.map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+              ) : (
               <input
+                type={field === "phoneNumber" ? "tel" : field === "email" ? "email" : "text"}
                 value={editing[field] || ""}
+                readOnly={["studentId", "email"].includes(field)}
                 onChange={(event) => setEditing({ ...editing, [field]: event.target.value })}
-                required={["name", "email"].includes(field)}
+                required={field === "name"}
+                maxLength={field === "name" ? 100 : undefined}
               />
+              )}
             </label>
-          ))}
+          ); })}
           <div className="admin-form-actions">
             <button type="submit" className="admin-primary-button">Save changes</button>
             <button type="button" className="admin-secondary-button" onClick={() => setEditing(null)}>Cancel</button>

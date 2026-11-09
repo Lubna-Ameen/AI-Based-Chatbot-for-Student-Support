@@ -1,22 +1,23 @@
 import { useState } from "react";
-import { FaEnvelope, FaEdit, FaIdCard, FaSave, FaTimes, FaUniversity, FaUserGraduate } from "react-icons/fa";
+import { FaEnvelope, FaEdit, FaIdCard, FaLock, FaPhone, FaSave, FaTimes, FaUniversity, FaUserGraduate } from "react-icons/fa";
+const { isPhoneNumber } = require("../../utils/profileValidation");
 
 const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [formValues, setFormValues] = useState({
-    name: student?.name || "",
     phoneNumber: student?.phoneNumber || "",
   });
   const [statusMessage, setStatusMessage] = useState({ type: "", text: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const details = [
-    { label: "Full Name", value: student.name, icon: <FaUserGraduate /> },
-    { label: "Student ID", value: student.studentId, icon: <FaIdCard /> },
-    { label: "Email", value: student.email, icon: <FaEnvelope /> },
-    { label: "Department", value: student.department, icon: <FaUniversity /> },
-    { label: "Major / Program", value: student.program, icon: <FaUserGraduate /> },
-    { label: "Academic Year", value: student.academicYear, icon: <FaIdCard /> },
+    { field: "name", label: "Full Name", value: student.name, icon: <FaUserGraduate /> },
+    { field: "studentId", label: "Student ID", value: student.studentId, icon: <FaIdCard /> },
+    { field: "email", label: "University Email", value: student.email, icon: <FaEnvelope /> },
+    { field: "phoneNumber", label: "Phone Number", value: student.phoneNumber, icon: <FaPhone /> },
+    { field: "department", label: "Department", value: student.department, icon: <FaUniversity /> },
+    { field: "program", label: "Major / Program", value: student.program, icon: <FaUserGraduate /> },
+    { field: "academicYear", label: "Academic Year", value: student.academicYear, icon: <FaIdCard /> },
   ];
 
   const handleFieldChange = (event) => {
@@ -26,7 +27,7 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
 
   const handleCancelEdit = () => {
     setStatusMessage({ type: "", text: "" });
-    setFormValues({ name: student?.name || "", phoneNumber: student?.phoneNumber || "" });
+    setFormValues({ phoneNumber: student?.phoneNumber || "" });
     setIsEditing(false);
   };
 
@@ -34,15 +35,9 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
     event.preventDefault();
     setStatusMessage({ type: "", text: "" });
 
-    const trimmedName = formValues.name.trim();
     const trimmedPhone = formValues.phoneNumber.trim();
 
-    if (!trimmedName) {
-      setStatusMessage({ type: "error", text: "Full name is required." });
-      return;
-    }
-
-    if (trimmedPhone && !/^\+?[0-9()\-\s]{7,20}$/.test(trimmedPhone)) {
+    if (!isPhoneNumber(trimmedPhone)) {
       setStatusMessage({ type: "error", text: "Enter a valid phone number or leave it blank." });
       return;
     }
@@ -55,7 +50,6 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
     try {
       setIsSubmitting(true);
       await onProfileUpdate({
-        name: trimmedName,
         phoneNumber: trimmedPhone,
       });
       setStatusMessage({ type: "success", text: "Profile updated successfully." });
@@ -90,28 +84,22 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
       {isEditing ? (
         <form className="student-profile-form" onSubmit={handleSubmit}>
           <div className="student-profile-form-grid">
-            <div className="student-form-field">
-              <label htmlFor="student-profile-name">Full Name</label>
-              <input
-                id="student-profile-name"
-                name="name"
-                type="text"
-                value={formValues.name}
-                onChange={handleFieldChange}
-                placeholder="Enter your full name"
-              />
-            </div>
-            <div className="student-form-field">
-              <label htmlFor="student-profile-phone">Phone Number</label>
-              <input
-                id="student-profile-phone"
-                name="phoneNumber"
-                type="tel"
-                value={formValues.phoneNumber}
-                onChange={handleFieldChange}
-                placeholder="Enter your phone number"
-              />
-            </div>
+            {details.map(({ field, label, value }) => (
+              <div className="student-form-field" key={field}>
+                <label htmlFor={`student-profile-${field}`}>
+                  {label} {field !== "phoneNumber" && <FaLock aria-label="Read only" size="0.8em" />}
+                </label>
+                <input
+                  id={`student-profile-${field}`}
+                  name={field}
+                  type={field === "phoneNumber" ? "tel" : field === "email" ? "email" : "text"}
+                  value={field === "phoneNumber" ? formValues.phoneNumber : value || ""}
+                  readOnly={field !== "phoneNumber"}
+                  onChange={field === "phoneNumber" ? handleFieldChange : undefined}
+                  placeholder={field === "phoneNumber" ? "Enter your phone number" : undefined}
+                />
+              </div>
+            ))}
           </div>
 
           <div className="student-form-actions">

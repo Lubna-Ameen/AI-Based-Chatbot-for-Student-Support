@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useState } from "react";
 import {
   FaArrowLeft,
@@ -14,6 +15,13 @@ import "./Style.css";
 const Logout = () => {
   const navigate = useNavigate();
   const [loggedOut, setLoggedOut] = useState(false);
+  const [error, setError] = useState("");
+  const logout = async () => {
+    try {
+      await axios.post("http://localhost:3002/student/auth/logout", {}, { withCredentials: true });
+      localStorage.removeItem("studentUser"); setLoggedOut(true); setError("");
+    } catch { setError("Unable to end your session. Please try again."); }
+  };
 
   return (
     <div className="logout-page">
@@ -58,7 +66,7 @@ const Logout = () => {
             <button
               type="button"
               className="logout-primary"
-              onClick={() => setLoggedOut(true)}
+              onClick={logout}
             >
               Log Out
             </button>
@@ -71,6 +79,7 @@ const Logout = () => {
             </button>
           </div>
 
+          {error && <p role="alert">{error}</p>}
           {loggedOut && (
             <div className="logout-success-message">
               <FaCheckCircle />

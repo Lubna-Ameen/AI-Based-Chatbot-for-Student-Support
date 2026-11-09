@@ -20,7 +20,6 @@ const StudentAcademicSupport = ({ student }) => {
     category: supportCategories[0],
     subject: "",
     priority: "Medium",
-    preferredContact: "Email",
     message: "",
   });
   const [transferNotice, setTransferNotice] = useState("");
@@ -39,7 +38,6 @@ const StudentAcademicSupport = ({ student }) => {
         category: supportCategories.includes(transferredIssue.category) ? transferredIssue.category : "Other Academic Issues",
         subject: transferredIssue.subject || current.subject,
         priority: ["Low", "Medium", "High"].includes(transferredIssue.priority) ? transferredIssue.priority : current.priority,
-        preferredContact: ["Email", "Portal message", "Phone"].includes(transferredIssue.preferredContact) ? transferredIssue.preferredContact : current.preferredContact,
         message: transferredIssue.description || current.message,
       }));
       window.history.replaceState({}, "", "/student/dashboard#academic-support");
@@ -98,10 +96,9 @@ const StudentAcademicSupport = ({ student }) => {
     try {
       setIsSubmitting(true);
       const response = await axios.post(`${API_BASE}/student/support-requests`, {
-        email: student.email,
         category: formValues.category,
         subject: trimmedSubject,
-        preferredContact: formValues.preferredContact,
+        preferredContact: "Email",
         priority: formValues.priority,
         message: trimmedMessage,
       }, {
@@ -115,7 +112,6 @@ const StudentAcademicSupport = ({ student }) => {
         category: supportCategories[0],
         subject: "",
         priority: "Medium",
-        preferredContact: "Email",
         message: "",
       });
     } catch (error) {
@@ -161,12 +157,8 @@ const StudentAcademicSupport = ({ student }) => {
             </div>
 
             <div className="student-form-field">
-              <label htmlFor="support-contact">Preferred contact</label>
-              <select id="support-contact" name="preferredContact" value={formValues.preferredContact} onChange={handleInputChange}>
-                <option value="Email">Email</option>
-                <option value="Portal message">Portal message</option>
-                <option value="Phone">Phone</option>
-              </select>
+              <label htmlFor="support-contact">Contact method</label>
+              <output id="support-contact">Email ({student?.email || "Unavailable"})</output>
             </div>
 
             <div className="student-form-field full-width">

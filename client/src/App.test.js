@@ -135,6 +135,7 @@ describe("frontend pages", () => {
       data: {
         progress: {
           available: true,
+          academicJourneyVerified: true,
           academicLevel: "Level 3",
           completedCourses: 16,
           remainingCourses: 4,
@@ -142,7 +143,7 @@ describe("frontend pages", () => {
           remainingCredits: 18,
           graduationProgress: 82,
           milestones: [
-            { label: "Foundation / Entry", status: "completed" },
+            { label: "Advanced Diploma", status: "upcoming" },
             { label: "Diploma", status: "current" },
           ],
           studyPlan: [
@@ -160,6 +161,36 @@ describe("frontend pages", () => {
     expect(screen.getByText(/Graduation Progress/i)).toBeInTheDocument();
     expect(screen.getByText("82%")).toBeInTheDocument();
     expect(screen.queryByText(/Learning activity/i)).not.toBeInTheDocument();
+  });
+
+  it("shows four unverified milestones without inventing progress when academic data is missing", async () => {
+    localStorage.setItem("studentUser", JSON.stringify({ email: "student@example.com" }));
+    axios.get.mockResolvedValue({ data: { progress: { available: false, academicJourneyVerified: false } } });
+    renderWithRouter(<MyProgress />);
+    expect(await screen.findByText("Milestone 1: Diploma")).toBeInTheDocument();
+    expect(screen.getByText("Milestone 2: Advanced Diploma")).toBeInTheDocument();
+    expect(screen.getByText("Milestone 3: Bachelor")).toBeInTheDocument();
+    expect(screen.getByText("Milestone 4: Graduation")).toBeInTheDocument();
+    expect(screen.queryByText(/Foundation \/ Entry/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Current milestone")).not.toBeInTheDocument();
+    expect([...document.querySelectorAll(".progress-milestones small")].every((node) => node.textContent === "Not Verified")).toBe(true);
+  });
+
+  it("displays demo course data without verifying academic milestones", async () => {
+    localStorage.setItem("studentUser", JSON.stringify({ email: "student@example.com" }));
+    axios.get.mockResolvedValue({ data: { progress: {
+      available: true, academicJourneyVerified: false, academicLevel: "Diploma", recordedAcademicLevel: "Diploma", academicLevelVerified: false, completedCredits: 3,
+      provenance: { kind: "demo", label: "DEMO ? NOT OFFICIALLY VERIFIED" },
+      courses: [{ courseCode: "CS101", courseName: "Computing", status: "registered", creditHours: 3, semester: "2026 Fall" }],
+    } } });
+    renderWithRouter(<MyProgress />);
+    expect(await screen.findByText("DEMO ? NOT OFFICIALLY VERIFIED")).toBeInTheDocument();
+    expect(screen.getByText("CS101")).toBeInTheDocument();
+    expect(screen.getByText("Computing")).toBeInTheDocument();
+    expect(screen.getByText("3", { selector: ".academic-course-credits" })).toBeInTheDocument();
+    expect(screen.getByText("Milestone 1: Diploma")).toBeInTheDocument();
+    expect(screen.queryByText("Current milestone")).not.toBeInTheDocument();
+    expect(axios.get).toHaveBeenCalledWith("http://localhost:3002/student/academic-progress", { withCredentials: true });
   });
 
   it("shows all Admin sections and supports sidebar collapse and navigation", async () => {
@@ -320,9 +351,7 @@ describe("frontend pages", () => {
       expect(axios.post).toHaveBeenCalledWith(
         "http://localhost:3002/student/chatbot",
         {
-          email: "test@test.com",
           question: "What is my current CGPA?",
-          pdfName: null,
         },
         expect.objectContaining({ withCredentials: true })
       );
@@ -374,11 +403,28 @@ describe("frontend pages", () => {
     expect(screen.getByTestId("support-category")).toHaveTextContent("GPA / Academic Performance");
   });
 
+  it.each(["student@gmail.com", "student@example.com", "student@utas.edu.om.evil", "student@sub.utas.edu.om"])("rejects non-UTAS student login email %s", async (email) => {
+    const { container } = renderWithRouter(<Login />);
+    await userEvent.type(screen.getByPlaceholderText("Enter your email"), email);
+    await userEvent.type(screen.getByPlaceholderText("Enter your password"), "test-password");
+    await userEvent.click(container.querySelector(".login-btn"));
+    expect(await screen.findByText("Use your @utas.edu.om student email address")).toBeInTheDocument();
+    expect(axios.post).not.toHaveBeenCalled();
+  });
+
+  it("rejects Gmail during student registration", async () => {
+    const { container } = renderWithRouter(<Register />);
+    await userEvent.type(screen.getByPlaceholderText("Email is required"), "student@gmail.com");
+    await userEvent.click(container.querySelector(".register-btn"));
+    expect(await screen.findByText("Use your @utas.edu.om student email address")).toBeInTheDocument();
+    expect(axios.post).not.toHaveBeenCalled();
+  });
+
   it("redirects to /student/dashboard after successful student login", async () => {
     axios.post.mockResolvedValue({
       data: {
         success: true,
-        user: { _id: "user-123", name: "Test User", email: "test@test.com" },
+        user: { _id: "user-123", name: "Test User", email: "test@utas.edu.om" },
       },
     });
 
@@ -392,7 +438,7 @@ describe("frontend pages", () => {
       </MemoryRouter>
     );
 
-    await userEvent.type(screen.getByPlaceholderText("Enter your email"), "test@test.com");
+    await userEvent.type(screen.getByPlaceholderText("Enter your email"), "test@utas.edu.om");
     await userEvent.type(screen.getByPlaceholderText("Enter your password"), "password123");
     await userEvent.click(container.querySelector(".login-btn"));
 
@@ -401,11 +447,48 @@ describe("frontend pages", () => {
     });
   });
 
+  it.each([
+    [{ code: "ERR_NETWORK" }, "Cannot connect to the login service."],
+    [{ code: "ECONNABORTED" }, "Cannot connect to the login service."],
+    [{ response: { status: 503, data: { message: "Database not connected" } } }, "The login service is temporarily unavailable."],
+    [{ response: { status: 500, data: {} } }, "The login service is temporarily unavailable."],
+  ])("distinguishes student connection/service errors from invalid credentials (%j)", async (error, message) => {
+    axios.post.mockRejectedValue(error);
+    const { container } = renderWithRouter(<><Login /><LocationDisplay /></>, ["/login"]);
+    await userEvent.type(screen.getByPlaceholderText("Enter your email"), "test@utas.edu.om");
+    await userEvent.type(screen.getByPlaceholderText("Enter your password"), "test-only-password");
+    await userEvent.click(container.querySelector(".login-btn"));
+    expect(await screen.findByText((text) => text.startsWith(message))).toBeInTheDocument();
+    expect(screen.queryByText("Invalid Password")).not.toBeInTheDocument();
+    expect(screen.getByTestId("location")).toHaveTextContent("/login");
+    expect(localStorage.getItem("studentUser")).toBeNull();
+  });
+
+  it("shows an invalid-password response and stays on student login", async () => {
+    axios.post.mockRejectedValue({
+      response: { status: 401, data: { success: false, message: "Invalid Password" } },
+    });
+    const { container } = renderWithRouter(<><Login /><LocationDisplay /></>, ["/login"]);
+
+    await userEvent.type(screen.getByPlaceholderText("Enter your email"), "test@utas.edu.om");
+    await userEvent.type(screen.getByPlaceholderText("Enter your password"), "incorrect-test-password");
+    await userEvent.click(container.querySelector(".login-btn"));
+
+    expect(await screen.findByText("Invalid Password")).toBeInTheDocument();
+    expect(screen.getByTestId("location")).toHaveTextContent("/login");
+    expect(localStorage.getItem("studentUser")).toBeNull();
+    expect(axios.post).toHaveBeenCalledWith(
+      "http://localhost:3002/login",
+      expect.objectContaining({ email: "test@utas.edu.om", password: "incorrect-test-password" }),
+      { withCredentials: true }
+    );
+  });
+
   it("redirects to /student/dashboard after successful student registration", async () => {
     axios.post.mockResolvedValue({
       data: {
         success: true,
-        user: { _id: "user-456", name: "New Student", email: "newstudent@test.com" },
+        user: { _id: "user-456", name: "New Student", email: "newstudent@utas.edu.om" },
       },
     });
 
@@ -420,7 +503,7 @@ describe("frontend pages", () => {
     );
 
     await userEvent.type(screen.getByPlaceholderText("Name is required"), "New Student");
-    await userEvent.type(screen.getByPlaceholderText("Email is required"), "newstudent@test.com");
+    await userEvent.type(screen.getByPlaceholderText("Email is required"), "newstudent@utas.edu.om");
     await userEvent.type(screen.getByPlaceholderText("Student ID"), "STU-1001");
     await userEvent.type(screen.getByPlaceholderText("Phone number"), "5551234567");
     await userEvent.type(screen.getByPlaceholderText("Program"), "Computer Science");
@@ -435,7 +518,8 @@ describe("frontend pages", () => {
     });
     expect(axios.post).toHaveBeenCalledWith(
       "http://localhost:3002/register",
-      expect.objectContaining({ department: "Engineering" })
+      expect.objectContaining({ department: "Engineering" }),
+      { withCredentials: true }
     );
   });
 
@@ -445,20 +529,18 @@ describe("frontend pages", () => {
       JSON.stringify({ _id: "student-1", email: "student@example.com" })
     );
     axios.get.mockResolvedValue({
-      data: [
-        {
+      data: { student: {
           _id: "student-1",
           name: "Test Student",
           email: "student@example.com",
           role: "student",
           department: "Information Technology (IT)",
-        },
-      ],
+        } },
     });
 
     renderWithRouter(<StudentDashboard />, ["/student/dashboard"]);
 
-    expect(axios.get).toHaveBeenCalledWith("http://localhost:3002/getUsers");
+    expect(axios.get).toHaveBeenCalledWith("http://localhost:3002/student/me", { withCredentials: true });
 
     const profileHeading = await screen.findByRole("heading", {
       name: "Test Student",
@@ -470,14 +552,13 @@ describe("frontend pages", () => {
     ).toBeInTheDocument();
   });
 
-  it("allows a student to edit their profile details from the dashboard", async () => {
+  it("allows only a student phone update from the dashboard", async () => {
     localStorage.setItem(
       "studentUser",
       JSON.stringify({ _id: "student-1", email: "student@example.com", name: "Old Name" })
     );
     axios.get.mockResolvedValue({
-      data: [
-        {
+      data: { student: {
           _id: "student-1",
           name: "Old Name",
           email: "student@example.com",
@@ -485,15 +566,14 @@ describe("frontend pages", () => {
           department: "Information Technology (IT)",
           phoneNumber: "",
           program: "Software Engineering",
-        },
-      ],
+        } },
     });
     axios.put.mockResolvedValue({
       data: {
         success: true,
         user: {
           _id: "student-1",
-          name: "Updated Name",
+          name: "Old Name",
           email: "student@example.com",
           phoneNumber: "5551234567",
           department: "Information Technology (IT)",
@@ -506,19 +586,21 @@ describe("frontend pages", () => {
 
     await screen.findByRole("heading", { name: "Old Name", level: 2 });
     await userEvent.click(screen.getByRole("button", { name: /edit profile/i }));
-    await userEvent.clear(screen.getByLabelText("Full Name"));
-    await userEvent.type(screen.getByLabelText("Full Name"), "Updated Name");
+    expect(screen.getByLabelText(/Full Name/)).toHaveAttribute("readonly");
+    expect(screen.getByLabelText(/Student ID/)).toHaveAttribute("readonly");
+    expect(screen.getByLabelText(/University Email/)).toHaveAttribute("readonly");
+    expect(screen.getByLabelText(/Major \/ Program/)).toHaveAttribute("readonly");
+    expect(screen.getByLabelText(/Department/)).toHaveAttribute("readonly");
+    expect(screen.getByLabelText(/Academic Year/)).toHaveAttribute("readonly");
     await userEvent.type(screen.getByLabelText("Phone Number"), "5551234567");
     await userEvent.click(screen.getByRole("button", { name: /save changes/i }));
 
     await waitFor(() => {
       expect(axios.put).toHaveBeenCalledWith(
         "http://localhost:3002/student/profile",
-        expect.objectContaining({
-          email: "student@example.com",
-          name: "Updated Name",
+        {
           phoneNumber: "5551234567",
-          }),
+          },
           expect.objectContaining({ withCredentials: true })
         );
     });
@@ -533,7 +615,7 @@ describe("frontend pages", () => {
       }
 
       return Promise.resolve({
-        data: [{
+        data: { student: {
           _id: "student-1",
           name: "Verified Student",
           email: "student@example.com",
@@ -544,7 +626,7 @@ describe("frontend pages", () => {
           completedCredits: 90,
           totalCredits: 120,
           completedStages: ["foundation", "diploma", "advanced"],
-        }],
+        } },
       });
     });
 
@@ -555,12 +637,14 @@ describe("frontend pages", () => {
     await userEvent.click(screen.getByRole("button", { name: /View milestone Bachelor/i }));
 
     expect(screen.getByText(/Your current milestone is Bachelor/i)).toBeInTheDocument();
+    expect(screen.getByText("Milestone 4")).toBeInTheDocument();
+    expect(screen.queryByText("Milestone 5")).not.toBeInTheDocument();
     expect(screen.getByText(/Completed credits/i)).toBeInTheDocument();
     expect(screen.getByText("90")).toBeInTheDocument();
     expect(screen.getByText(/What's My Next Step\?/i)).toBeInTheDocument();
   });
 
-  it("does not default the academic journey to foundation when academic level data is missing or unverified", async () => {
+  it("does not guess an academic level when the student record has no level", async () => {
     localStorage.setItem("studentUser", JSON.stringify({ _id: "student-1", email: "student@example.com", name: "Student User" }));
     axios.get.mockImplementation((url) => {
       if (url.includes("/student/notifications")) {
@@ -568,13 +652,13 @@ describe("frontend pages", () => {
       }
 
       return Promise.resolve({
-        data: [{
+        data: { student: {
           _id: "student-1",
           name: "Student User",
           email: "student@example.com",
           role: "student",
           program: "Software Engineering",
-        }],
+        } },
       });
     });
 
@@ -582,10 +666,45 @@ describe("frontend pages", () => {
 
     expect(await screen.findByRole("heading", { name: "Academic Journey Map", level: 2 })).toBeInTheDocument();
     expect(screen.queryByText(/% mapped/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/Academic data is not verified yet/i)).toBeInTheDocument();
+    expect(screen.getByText("Academic Level Unavailable")).toBeInTheDocument();
     expect(screen.getAllByText(/Not Verified/i).length).toBeGreaterThan(0);
     await userEvent.click(screen.getByRole("button", { name: /View milestone Diploma/i }));
-    expect(screen.getByText(/The next milestone is Diploma/i)).toBeInTheDocument();
+    expect(screen.getByText(/academic level is unavailable or unverified/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /View milestone Foundation/i })).not.toBeInTheDocument();
+    expect(document.querySelectorAll(".student-journey-step")).toHaveLength(4);
+  });
+
+  it("uses only the authenticated dashboard response and never displays cached predictions", async () => {
+    localStorage.setItem("studentUser", JSON.stringify({ email: "cached@example.test", gpa: 4, aiPrediction: "Invented success" }));
+    axios.get.mockImplementation((url) => Promise.resolve({ data: url.endsWith("/student/me") ? { student: {
+      _id: "owner", email: "owner@example.test", name: "Authenticated Owner", role: "student", gpa: 2.5,
+      courses: [], aiPrediction: "", predictionStatus: "Unavailable ? no trained prediction model is configured.",
+      provenance: { label: "DEMO ? NOT OFFICIALLY VERIFIED" }, academicLevelVerified: false,
+    } } : { notifications: [] } }));
+    renderWithRouter(<StudentDashboard />, ["/student/dashboard"]);
+    expect(await screen.findByRole("heading", { name: "Academic Journey Map" })).toBeInTheDocument();
+    expect(screen.getByText(/no trained prediction model/i)).toBeInTheDocument();
+    expect(screen.queryByText("Invented success")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Authenticated Owner" })).toBeInTheDocument();
+    expect(axios.get.mock.calls.some(([url]) => url.endsWith("/getUsers"))).toBe(false);
+  });
+
+  it("shows an unverified demo Diploma as current without marking any stage complete", async () => {
+    localStorage.setItem("studentUser", JSON.stringify({ email: "demo@utas.edu.om" }));
+    axios.get.mockImplementation((url) => Promise.resolve({ data: url.endsWith("/student/me") ? { student: {
+      _id: "demo-student", email: "demo@utas.edu.om", name: "Demo Student", role: "student",
+      academicLevel: "Diploma", academicLevelVerified: false,
+      academicRecord: { academicLevel: "Diploma", verified: false },
+      provenance: { kind: "demo", label: "DEMO ? NOT OFFICIALLY VERIFIED" },
+    } } : { notifications: [] } }));
+    renderWithRouter(<StudentDashboard />, ["/student/dashboard"]);
+    const diplomaStage = await screen.findByRole("button", { name: /View milestone Diploma/i });
+    expect(diplomaStage).toHaveClass("current");
+    expect(within(diplomaStage).getByText("Current")).toBeInTheDocument();
+    expect(screen.getAllByText("Academic level", { selector: "dt" })[0].nextElementSibling).toHaveTextContent("Diploma");
+    expect(screen.getByText("Verification Status", { selector: "dt" }).nextElementSibling).toHaveTextContent("Not Verified");
+    expect(screen.getByText("Data Source", { selector: "dt" }).nextElementSibling).toHaveTextContent("Demo Dataset");
+    expect(document.querySelectorAll(".student-journey-step.completed")).toHaveLength(0);
   });
 
   it("requires OTP verification before showing the password reset page", async () => {

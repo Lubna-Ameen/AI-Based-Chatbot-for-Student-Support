@@ -596,7 +596,8 @@ form p{
  margin-bottom:30px;
 }
 /* Inputs */
-form input{
+form input,
+.admin-student-edit select{
  width:100%;
  height:58px;
  border:none;
@@ -3709,7 +3710,6 @@ form input::placeholder{
 
 .brand-logo:hover img,
 .site-navbar-brand:hover .brand-logo img,
-.home-logo-hero:hover .brand-logo img,
 .logout-shield-core:hover .brand-logo img,
 .intro-image:hover .brand-logo img,
 .footer:hover .brand-logo img {
@@ -3882,6 +3882,7 @@ form p,
 .message-bubble,
 .chat-input,
 form input,
+.admin-student-edit select,
 .register-card input,
 .forget-form input {
   border: 1px solid var(--surface-line);
@@ -4850,67 +4851,48 @@ form input,
   font-size: 16px;
 }
 
-.home-logo-hero {
-  min-height: clamp(320px, 44vw, 520px);
-  position: relative;
+.home-chat-preview {
+  width: min(100%, 440px);
+  justify-self: center;
+  overflow: hidden;
+  border: 1px solid #d5e5da;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 52px rgba(17, 84, 50, .12);
+}
+
+.home-chat-preview-header {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
+  padding: 17px 19px;
+  border-bottom: 1px solid #e0ebe4;
+  background: #f5faf7;
 }
 
-.home-logo-hero::before {
-  content: "";
-  position: absolute;
-  width: min(460px, 88vw);
-  height: min(460px, 88vw);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 34%, rgba(237, 249, 242, 0.62) 35% 56%, transparent 57%);
-  box-shadow: inset 0 0 80px rgba(18, 130, 77, 0.08);
+.home-chat-preview-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: #168653;
+  color: #fff;
 }
 
-.home-logo-orbit {
-  position: absolute;
-  border: 1px solid rgba(18, 130, 77, 0.18);
-  border-radius: 50%;
-  animation: homeOrbitFloat 7s ease-in-out infinite;
-}
+.home-chat-preview-header > div { display: grid; gap: 3px; }
+.home-chat-preview-header strong { color: #183b2a; font-size: 14px; }
+.home-chat-preview-header > div > span { color: #5c7567; font-size: 12px; }
+.home-chat-status { width: 9px; height: 9px; margin-left: auto; border-radius: 50%; background: #2d9b5d; }
 
-.orbit-one {
-  width: min(420px, 80vw);
-  height: min(420px, 80vw);
-}
-
-.orbit-two {
-  width: min(330px, 66vw);
-  height: min(330px, 66vw);
-  transform: rotate(18deg) scaleY(0.82);
-  animation-delay: -1.5s;
-}
-
-.orbit-three {
-  width: min(250px, 52vw);
-  height: min(250px, 52vw);
-  border-style: dashed;
-  transform: rotate(-22deg) scaleY(0.72);
-  animation-delay: -3s;
-}
-
-.home-hero-logo {
-  width: clamp(180px, 30vw, 310px);
-  height: auto;
-  position: relative;
-  z-index: 1;
-  display: block;
-  object-fit: contain;
-  filter: drop-shadow(0 28px 42px rgba(18, 130, 77, 0.22));
-  transition: transform 0.32s ease, filter 0.32s ease;
-}
-
-.home-logo-hero:hover .home-hero-logo {
-  transform: scale(1.045);
-  filter: drop-shadow(0 34px 52px rgba(18, 130, 77, 0.28));
-}
+.home-chat-preview-body { display: grid; gap: 15px; padding: 22px 19px; }
+.home-chat-message { max-width: 88%; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; }
+.home-chat-message svg { flex: 0 0 auto; margin-top: 3px; color: #168653; }
+.home-chat-message p { margin: 0; color: #294536; font-size: 13px; line-height: 1.5; }
+.home-chat-message.advisor { background: #f0f7f2; border: 1px solid #e0ebe4; }
+.home-chat-message.student { justify-self: end; background: #e4f3e9; border: 1px solid #d2e9da; }
+.home-chat-prompt { padding-top: 12px; border-top: 1px solid #e0ebe4; color: #5c7567; font-size: 12px; line-height: 1.5; }
 
 .home-feature-strip {
   width: min(1180px, 100%);
@@ -4950,18 +4932,6 @@ form input,
 .home-feature-item:hover {
   background: #edf9f2;
   transform: translateY(-2px);
-}
-
-@keyframes homeOrbitFloat {
-  0%,
-  100% {
-    opacity: 0.65;
-    translate: 0 0;
-  }
-  50% {
-    opacity: 1;
-    translate: 0 -8px;
-  }
 }
 
 @media (max-width: 960px) {
@@ -5027,9 +4997,7 @@ form input,
     font-size: 40px;
   }
 
-  .home-logo-hero {
-    min-height: 280px;
-  }
+  .home-chat-preview { width: min(100%, 440px); }
 
   .home-feature-strip {
     grid-template-columns: 1fr;
@@ -7388,15 +7356,13 @@ form input,
 .forget-reset-content .brand-logo img,
 .emailver-page .verification-logo img,
 .change-password-logo img,
-.home-hero-logo img,
 .logout-core-logo img {
   background: #f7fdf9;
   box-shadow: inset 0 0 0 1px rgba(18, 130, 77, 0.08);
 }
 
 .emailver-page .verification-logo,
-.change-password-logo,
-.home-hero-logo {
+.change-password-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7406,12 +7372,6 @@ form input,
 .change-password-logo {
   width: auto;
   height: auto;
-}
-
-.home-hero-logo {
-  width: auto;
-  height: auto;
-  max-width: min(46vw, 260px);
 }
 
 .logout-core-logo {
@@ -7619,6 +7579,27 @@ form input,
   margin: 0 auto;
   padding: clamp(54px, 8vh, 92px) 8px clamp(76px, 10vh, 118px);
 }
+
+.admin-login-shell {
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(34px, 6vh, 68px);
+  padding-bottom: clamp(48px, 8vh, 90px);
+}
+
+.admin-login-shell .admin-auth-card {
+  width: min(460px, 100%);
+  padding: clamp(28px, 4vw, 38px);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 22px 60px rgba(17, 84, 50, .12);
+  backdrop-filter: none;
+}
+
+.admin-login-shell .admin-auth-card::before { display: none; }
+.admin-login-shell .admin-portal-badge { margin-bottom: 16px; }
+.admin-login-shell .admin-auth-form h1 { font-size: clamp(30px, 4vw, 38px); }
+.admin-login-shell .admin-auth-form > p { margin-bottom: 22px; }
 
 .admin-visual-panel {
   min-height: clamp(430px, 48vw, 600px);
@@ -8454,6 +8435,148 @@ form input,
 
   .admin-dashboard-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Admin Login keeps the restored security visual beside the existing form. */
+.admin-login-shell.admin-auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+  align-items: center;
+  justify-content: stretch;
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(28px, 5vh, 56px) 8px clamp(38px, 7vh, 70px);
+}
+
+.admin-login-shell .admin-login-visual {
+  min-height: clamp(350px, 40vw, 500px);
+  overflow: visible;
+  order: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.admin-login-shell .admin-visual-panel::before {
+  width: min(450px, 38vw);
+  height: min(450px, 38vw);
+  border-radius: 50%;
+  border-color: rgba(18, 130, 77, 0.22);
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.76), transparent 45%),
+    linear-gradient(145deg, rgba(230, 249, 237, 0.68), rgba(205, 240, 219, 0.22));
+  box-shadow:
+    inset 0 0 72px rgba(18, 130, 77, 0.08),
+    0 30px 80px rgba(17, 84, 50, 0.11);
+}
+
+.admin-login-shell .admin-security-ring.ring-one {
+  width: min(370px, 34vw);
+  height: min(370px, 34vw);
+  border-color: rgba(18, 130, 77, 0.25);
+}
+
+.admin-login-shell .admin-security-ring.ring-two {
+  width: min(290px, 27vw);
+  height: min(290px, 27vw);
+  border-color: rgba(43, 187, 115, 0.34);
+  animation: adminLoginOrbit 34s linear infinite;
+}
+
+.admin-login-shell .admin-security-core {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #e9f8ee);
+  box-shadow:
+    0 20px 56px rgba(17, 84, 50, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.admin-login-shell .admin-floating-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+}
+
+.admin-login-shell .admin-icon-lock { left: 13%; top: 23%; }
+.admin-login-shell .admin-icon-key { right: 13%; bottom: 21%; }
+.admin-login-shell .admin-icon-fingerprint { right: 15%; top: 18%; }
+.admin-login-shell .admin-leaf-one { right: 31%; top: 8%; }
+.admin-login-shell .admin-leaf-two { left: 19%; bottom: 14%; }
+
+@keyframes adminLoginOrbit {
+  from { transform: rotate(24deg) scaleY(0.82); }
+  to { transform: rotate(384deg) scaleY(0.82); }
+}
+
+@media (max-width: 900px) {
+  .admin-login-shell.admin-auth-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 24px;
+  }
+
+  .admin-login-shell .admin-login-visual {
+    min-height: 300px;
+    order: 0;
+  }
+
+  .admin-login-shell .admin-visual-panel::before {
+    width: min(290px, 62vw);
+    height: min(290px, 62vw);
+  }
+
+  .admin-login-shell .admin-security-ring.ring-one {
+    width: min(260px, 56vw);
+    height: min(260px, 56vw);
+  }
+
+  .admin-login-shell .admin-security-ring.ring-two {
+    width: min(210px, 46vw);
+    height: min(210px, 46vw);
+  }
+
+  .admin-login-shell .admin-auth-card {
+    order: 1;
+    width: min(460px, 100%);
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-login-shell.admin-auth-shell {
+    gap: 0;
+    padding: 18px 0 84px;
+  }
+
+  .admin-login-shell .admin-login-visual {
+    min-height: 230px;
+  }
+
+  .admin-login-shell .admin-security-core {
+    width: 118px;
+    height: 118px;
+  }
+
+  .admin-login-shell .admin-core-logo {
+    --logo-size: 84px;
+  }
+
+  .admin-login-shell .admin-floating-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-shell .admin-security-ring,
+  .admin-login-shell .admin-security-core,
+  .admin-login-shell .admin-floating-icon,
+  .admin-login-shell .admin-leaf-detail {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

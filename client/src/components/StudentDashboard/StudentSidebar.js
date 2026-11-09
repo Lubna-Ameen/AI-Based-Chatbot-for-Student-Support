@@ -48,18 +48,14 @@ const StudentSidebar = ({ isOpen, onClose, onLogout }) => {
         <div className="student-sidebar-title"><span>Student Portal</span><small>Academic services</small></div>
         <nav className="student-sidebar-navigation" aria-label="Student portal navigation">
           {navigation.map((item) => {
-            const href = item.to || item.href;
+            const href = item.to || `/student/dashboard${item.href}`;
             const isActive =
               href === currentPath ||
-              (href === "/student/dashboard" && currentPath === "/student/dashboard") ||
-              (href === "#dashboard" && currentPath === "/student/dashboard") ||
-              (href === "/student/dashboard#academic-support" && (currentPath === "/student/dashboard#academic-support" || currentPath === "/student/dashboard"));
+              (item.href === "#dashboard" && currentPath === "/student/dashboard");
             const className = isActive ? "student-sidebar-link is-active" : "student-sidebar-link";
 
-            return item.to ? (
-              <Link key={item.label} to={item.to} onClick={onClose} className={className}>{item.icon}<span>{item.label}</span></Link>
-            ) : (
-              <a key={item.label} href={item.href} onClick={onClose} className={className}>{item.icon}<span>{item.label}</span></a>
+            return (
+              <Link key={item.label} to={href} onClick={onClose} className={className} aria-current={isActive ? "location" : undefined}>{item.icon}<span>{item.label}</span></Link>
             );
           })}
         </nav>

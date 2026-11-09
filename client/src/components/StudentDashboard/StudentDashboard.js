@@ -1,8 +1,9 @@
 import axios from "axios";
 import { useEffect, useMemo, useState } from "react";
 import { FaBars, FaBell, FaBookReader, FaCheckCircle, FaCompass, FaLightbulb, FaMapMarkedAlt, FaRobot, FaShieldAlt, FaSignOutAlt, FaUserGraduate } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import BrandLogo from "../BrandLogo";
+import ThemeToggle from "../ThemeToggle";
 import AcademicOverview from "./AcademicOverview";
 import OverviewCards from "./OverviewCards";
 import ProgressSummary from "./ProgressSummary";
@@ -12,6 +13,8 @@ import StudentAcademicSupport from "./StudentAcademicSupport";
 import StudentProfileSummary from "./StudentProfileSummary";
 import StudentSidebar from "./StudentSidebar";
 import "./StudentDashboard.css";
+
+const academicJourney = require("../../utils/academicJourney.js");
 
 const API_BASE = "http://localhost:3002";
 const campusImageUrl = "https://www.utas.edu.om/portals/2/Images/utas-muscat.jpg";
@@ -28,16 +31,6 @@ const getStoredStudent = () => {
 };
 
 const ACADEMIC_STAGE_DEFINITIONS = [
-  {
-    id: "foundation",
-    label: "Foundation / Entry",
-    detail: "Program entry and preparatory milestones",
-    summary: "This stage reflects entry into the academic program and any approved preparation requirements.",
-    requirements: [
-      "Complete the verified entry requirements for the program.",
-      "Finish any approved onboarding or placement steps recorded in the academic file.",
-    ],
-  },
   {
     id: "diploma",
     label: "Diploma",
@@ -80,110 +73,21 @@ const ACADEMIC_STAGE_DEFINITIONS = [
   },
 ];
 
-const normalizeStageId = (value = "") => String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
-
 const getAcademicLevelValue = (student) => {
-  const rawLevel = student?.academicLevel || student?.currentAcademicLevel || student?.academicRecord?.academicLevel || student?.academicRecord?.currentAcademicLevel || student?.level || "";
-  return String(rawLevel).trim();
+  return academicJourney.getRecordedAcademicLevel(student) || "Academic Level Unavailable";
 };
 
-const getAcademicLevelVerified = (student) => {
-  const verificationValues = [
-    student?.academicLevelVerified,
-    student?.isAcademicLevelVerified,
-    student?.verifiedAcademicLevel,
-    student?.academicRecord?.verified,
-    student?.academicRecord?.isVerified,
-    student?.academicRecord?.academicLevelVerified,
-  ];
+const getAcademicLevelVerified = (student) => academicJourney.getVerificationStatus(student);
 
-  const knownValue = verificationValues.find((value) => value !== undefined && value !== null);
-  return knownValue === undefined ? null : Boolean(knownValue);
+const getAcademicDataSource = (student) => {
+  if (student?.provenance?.kind === "demo") return "Demo Dataset";
+  if (student?.provenance?.kind === "academic-record") return "Academic Record";
+  return "Unavailable";
 };
 
-const getCompletedStageIds = (student) => {
-  const candidates = [
-    student?.completedStages,
-    student?.completedAcademicStages,
-    student?.verifiedStages,
-    student?.verifiedMilestones,
-    student?.academicRecord?.completedStages,
-    student?.academicRecord?.completedAcademicStages,
-    student?.academicRecord?.verifiedStages,
-  ];
-
-  for (const candidate of candidates) {
-    if (Array.isArray(candidate)) {
-      return candidate.map((item) => normalizeStageId(item)).filter(Boolean);
-    }
-
-    if (typeof candidate === "string") {
-      return candidate.split(",").map((item) => normalizeStageId(item)).filter(Boolean);
-    }
-
-    if (candidate && typeof candidate === "object") {
-      return Object.entries(candidate)
-        .filter(([, value]) => Boolean(value))
-        .map(([key]) => normalizeStageId(key))
-        .filter(Boolean);
-    }
-  }
-
-  return [];
-};
-
-const getStageIndexFromAcademicLevel = (academicLevel) => {
-  const normalized = normalizeStageId(academicLevel);
-  const stageIndexMap = {
-    foundation: 0,
-    entry: 0,
-    "foundation entry": 0,
-    "level 1": 0,
-    "level one": 0,
-    "level 1 academic": 0,
-    diploma: 1,
-    "level 2": 1,
-    "level two": 1,
-    advanced: 2,
-    "advanced diploma": 2,
-    "level 3": 2,
-    "level three": 2,
-    bachelor: 3,
-    "level 4": 3,
-    "level four": 3,
-    graduation: 4,
-    "final year": 4,
-  };
-
-  return stageIndexMap[normalized] ?? null;
-};
-
-const getJourneyStages = (student) => {
-  const academicLevel = getAcademicLevelValue(student);
-  const verified = getAcademicLevelVerified(student);
-  const currentIndex = getStageIndexFromAcademicLevel(academicLevel);
-  const completedStageIds = getCompletedStageIds(student);
-
-  if (!academicLevel || verified === false) {
-    return ACADEMIC_STAGE_DEFINITIONS.map((stage) => ({ ...stage, status: "not-verified" }));
-  }
-
-  return ACADEMIC_STAGE_DEFINITIONS.map((stage, index) => {
-    if (completedStageIds.includes(stage.id)) {
-      return { ...stage, status: "completed" };
-    }
-
-    if (currentIndex === index) {
-      return { ...stage, status: "current" };
-    }
-
-    if (currentIndex !== null && index > currentIndex) {
-      return { ...stage, status: "upcoming" };
-    }
-
-    return { ...stage, status: "upcoming" };
-  });
-};
+const getJourneyStages = (student) => academicJourney.getJourneyMilestones(student).map((milestone, index) => ({
+  ...ACADEMIC_STAGE_DEFINITIONS[index], ...milestone,
+}));
 
 const AcademicJourneyMap = ({ student }) => {
   const stages = useMemo(() => getJourneyStages(student), [student]);
@@ -191,25 +95,27 @@ const AcademicJourneyMap = ({ student }) => {
 
   useEffect(() => {
     if (!stages.length) return;
-    const preferredStage = stages.find((stage) => stage.status === "current") || stages.find((stage) => stage.status === "not-verified") || stages[0];
-    setSelectedStageId((currentId) => currentId && stages.some((stage) => stage.id === currentId) ? currentId : preferredStage.id);
+    const preferredStage = stages.find((stage) => stage.status === "current");
+    setSelectedStageId(preferredStage?.id || null);
   }, [stages]);
 
-  const selectedStage = stages.find((stage) => stage.id === selectedStageId) || stages[0];
+  const selectedStage = stages.find((stage) => stage.id === selectedStageId) || stages.find((stage) => stage.status === "current") || null;
   const currentAcademicLevel = getAcademicLevelValue(student) || "Not verified yet";
   const verifiedStatus = getAcademicLevelVerified(student);
   const completedCredits = Number(student?.completedCredits ?? student?.creditsPassed ?? student?.creditsCompleted ?? student?.academicRecord?.completedCredits ?? student?.academicRecord?.creditsPassed ?? 0);
   const totalCredits = Number(student?.totalCredits ?? student?.requiredCredits ?? student?.academicRecord?.totalCredits ?? student?.academicRecord?.requiredCredits ?? 0);
   const remainingCredits = totalCredits > 0 ? Math.max(totalCredits - completedCredits, 0) : null;
   const progressValue = Number(student?.graduationProgress ?? student?.academicProgress ?? student?.progressPercentage ?? student?.academicRecord?.graduationProgress ?? NaN);
-  const hasReliableProgress = Number.isFinite(progressValue) && progressValue >= 0 && progressValue <= 100;
+  const hasReliableProgress = verifiedStatus && Number.isFinite(progressValue) && progressValue >= 0 && progressValue <= 100;
   const nextStepText = selectedStage?.status === "completed"
     ? `This milestone is complete. Continue following the verified study plan and progression requirements for the next stage.`
     : selectedStage?.status === "current"
-      ? `Your current milestone is ${selectedStage.label}. Continue by fulfilling the prerequisites below and keeping your academic record up to date.`
+      ? verifiedStatus
+        ? `Your current milestone is ${selectedStage.label}. Continue by fulfilling the prerequisites below and keeping your academic record up to date.`
+        : `Your academic record lists ${selectedStage.label} as your current level, but the record is not verified. Confirm the stage and its requirements with the academic office.`
       : selectedStage?.status === "upcoming"
         ? `The next milestone is ${selectedStage.label}. Work toward the requirements below to progress to the next stage in your study plan.`
-        : "Academic data is not verified yet. Once the academic record is confirmed, the next milestone and requirements will be displayed here.";
+        : "The academic level is unavailable or unverified. No stage is assumed complete; confirm the academic record and progression requirements with the academic office.";
 
   return (
     <section className="student-dashboard-section student-journey-section" id="academic-journey" aria-labelledby="academic-journey-title">
@@ -245,7 +151,7 @@ const AcademicJourneyMap = ({ student }) => {
           ))}
         </div>
 
-        <div className="student-journey-panel">
+        {selectedStage ? <div className="student-journey-panel">
           <div className="student-journey-panel-header">
             <span className="student-section-kicker">Selected milestone</span>
             <h3>{selectedStage.label}</h3>
@@ -265,16 +171,20 @@ const AcademicJourneyMap = ({ student }) => {
               <dd>{currentAcademicLevel}</dd>
             </div>
             <div>
-              <dt>Verified record</dt>
-              <dd>{verifiedStatus === null ? "Not assessed" : verifiedStatus ? "Yes" : "No"}</dd>
+              <dt>Verification Status</dt>
+              <dd>{verifiedStatus ? "Verified" : "Not Verified"}</dd>
+            </div>
+            <div>
+              <dt>Data Source</dt>
+              <dd>{getAcademicDataSource(student)}</dd>
             </div>
             <div>
               <dt>Completed credits</dt>
-              <dd>{completedCredits > 0 ? completedCredits : "Not available yet"}</dd>
+              <dd>{verifiedStatus && completedCredits > 0 ? completedCredits : "Not Verified"}</dd>
             </div>
             <div>
               <dt>Credits remaining</dt>
-              <dd>{remainingCredits !== null ? remainingCredits : "Not available yet"}</dd>
+              <dd>{verifiedStatus && remainingCredits !== null ? remainingCredits : "Not Verified"}</dd>
             </div>
             <div>
               <dt>Study plan</dt>
@@ -297,7 +207,20 @@ const AcademicJourneyMap = ({ student }) => {
               ))}
             </ul>
           </div>
-        </div>
+        </div> : <div className="student-journey-panel">
+          <div className="student-journey-panel-header">
+            <span className="student-section-kicker">Academic journey</span>
+            <h3>Academic Level Unavailable</h3>
+          </div>
+          <div className="student-journey-status-row">
+            <span className="student-journey-status-pill not-verified">Not Verified</span>
+          </div>
+          <p className="student-journey-summary">The authenticated student record does not contain a recognized academic level. No current stage is assumed. Select a stage to review its general requirements, or contact the academic office to confirm your record.</p>
+          <dl className="student-journey-detail-list">
+            <div><dt>Verification Status</dt><dd>Not Verified</dd></div>
+            <div><dt>Data Source</dt><dd>{getAcademicDataSource(student)}</dd></div>
+          </dl>
+        </div>}
       </div>
     </section>
   );
@@ -333,7 +256,7 @@ const AIIntelligenceHub = ({ student }) => {
                   )}
                 </>
               ) : (
-                <p>AI prediction is not available yet.</p>
+                <p>{student?.predictionStatus || "Unavailable ? no trained prediction model is configured."}</p>
               )}
             </div>
           </article>
@@ -376,6 +299,7 @@ const AIIntelligenceHub = ({ student }) => {
 
 const StudentDashboard = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [student, setStudent] = useState(null);
   const [notificationCount, setNotificationCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -384,21 +308,26 @@ const StudentDashboard = () => {
   const [photoFailed, setPhotoFailed] = useState(false);
 
   useEffect(() => {
+    // Router links update the hash without native anchor scrolling. Wait for the
+    // authenticated dashboard sections to mount before resolving deep links.
+    if (loading || !student || !location.hash) return;
+    document.getElementById(location.hash.slice(1))?.scrollIntoView?.({ block: "start" });
+  }, [location.hash, location.key, loading, student]);
+
+  useEffect(() => {
     const storedStudent = getStoredStudent();
     if (!storedStudent?.email) { navigate("/login", { replace: true }); return; }
 
     const fetchStudent = async () => {
       try {
-        const response = await axios.get(`${API_BASE}/getUsers`);
-        const currentStudent = (Array.isArray(response.data) ? response.data : []).find((entry) =>
-          storedStudent._id
-            ? String(entry._id) === String(storedStudent._id)
-            : entry.email?.toLowerCase() === String(storedStudent.email).toLowerCase()
-        );
+        const response = await axios.get(`${API_BASE}/student/me`, { withCredentials: true });
+        const currentStudent = response.data.student;
         if (!currentStudent || currentStudent.role === "admin") { localStorage.removeItem("studentUser"); navigate("/login", { replace: true }); return; }
         setStudent(currentStudent);
-        localStorage.setItem("studentUser", JSON.stringify(currentStudent));
+        localStorage.setItem("studentUser", JSON.stringify(Object.fromEntries(["_id", "name", "email", "studentId", "phoneNumber", "program", "academicYear", "department", "role"].map((key) => [key, currentStudent[key]]))));
       } catch (fetchError) {
+        setStudent(null);
+        if (fetchError.response?.status === 401) { localStorage.removeItem("studentUser"); navigate("/login", { replace: true }); }
         setError(fetchError.response?.data?.message || "Unable to load your student record.");
       } finally { setLoading(false); }
     };
@@ -424,8 +353,6 @@ const StudentDashboard = () => {
     }
 
     const response = await axios.put(`${API_BASE}/student/profile`, {
-      email: currentStudent.email,
-      name: profileData.name,
       phoneNumber: profileData.phoneNumber,
     }, {
       withCredentials: true,
@@ -438,7 +365,7 @@ const StudentDashboard = () => {
       _id: currentStudent._id,
     };
 
-    setStudent(updatedStudent);
+    setStudent((previous) => ({ ...previous, ...updatedStudent }));
     localStorage.setItem("studentUser", JSON.stringify(updatedStudent));
     return response.data;
   };
@@ -467,7 +394,11 @@ const StudentDashboard = () => {
     }
   }, [student?.email]);
 
-  const handleLogout = () => { localStorage.removeItem("studentUser"); navigate("/login"); };
+  const handleLogout = async () => {
+    try { await axios.post(`${API_BASE}/student/auth/logout`, {}, { withCredentials: true }); }
+    catch { setError("Unable to end your server session. Please try again."); return; }
+    localStorage.removeItem("studentUser"); navigate("/login");
+  };
 
   return (
     <main className={`student-dashboard-page ${isSidebarOpen ? "sidebar-open" : ""}`} id="dashboard">
@@ -478,6 +409,7 @@ const StudentDashboard = () => {
           <button type="button" className="student-brand-button" onClick={() => navigate("/student/dashboard")} aria-label="Go to student dashboard"><BrandLogo variant="full" size="nav" /></button>
         </div>
         <div className="student-navbar-account">
+          <ThemeToggle />
           <Link to="/notifications" className="student-notification-button" aria-label="View notifications">
             <FaBell />
             {notificationCount > 0 && <span className="student-notification-count">{notificationCount}</span>}
@@ -519,6 +451,7 @@ const StudentDashboard = () => {
           <p className="student-message">Loading your dashboard...</p>
         ) : student ? (
           <>
+            {student.provenance && <p className="student-message" role="status">{student.provenance.label}</p>}
             <OverviewCards student={student} displayValue={displayValue} />
             <AcademicOverview student={student} displayValue={displayValue} />
             <StudentAcademicSupport student={student} />

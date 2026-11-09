@@ -17,6 +17,7 @@ import {
 } from "react-icons/fa";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import BrandLogo from "../BrandLogo";
+import ThemeToggle from "../ThemeToggle";
 import { get, post } from "./adminApi";
 import "./AdminPortal.css";
 
@@ -171,6 +172,7 @@ const AdminPortalNav = ({ collapsed = false, onCollapsedChange = () => {} }) => 
           >
             <FaBell aria-hidden="true" />
           </button>
+          <ThemeToggle />
           <button type="button" className="admin-topbar-logout" onClick={logout}>
             <FaSignOutAlt aria-hidden="true" />
             <span>Logout</span>
