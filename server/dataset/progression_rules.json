@@ -1,0 +1,38 @@
+{
+  "title": "DEMO academic progression settings — not an official eligibility engine",
+  "isDemo": true,
+  "levels": [
+    "Diploma",
+    "Advanced Diploma",
+    "Bachelor"
+  ],
+  "noFoundationStage": true,
+  "minimumGraduationCGPA": 2.0,
+  "diplomaGraduationCondition": "CGPA >= 2.00 plus completion of graduation requirements",
+  "diplomaToAdvancedDiploma": {
+    "minimumLCGPA": 2.5,
+    "allLevelCoursesCompleted": true,
+    "englishRequirementMustBeMet": true
+  },
+  "advancedDiplomaToBachelor": {
+    "minimumLCGPA": 2.75,
+    "allLevelCoursesCompleted": true,
+    "englishRequirementMustBeMet": true
+  },
+  "bachelorGraduation": {
+    "minimumCGPA": 2.0,
+    "allProgramRequirementsCompleted": true
+  },
+  "creditsTargetsForDemo": {
+    "Diploma": 60,
+    "Advanced Diploma": 90,
+    "Bachelor": 120
+  },
+  "progressionBasis": "LCGPA (academic-level cumulative GPA), not CGPA alone",
+  "officialDecision": false,
+  "notice": "Demo approximation. Verify current program-specific requirements, language conditions, and approved study plans before using for real eligibility.",
+  "sources": [
+    "https://www.utas.edu.om/Portals/0/Pdf/Approved%20Academic%20Regulation-English.pdf",
+    "https://www.utas.edu.om/muscat/en-us/about/about-utas-muscat"
+  ]
+}

@@ -1,0 +1,1161 @@
+﻿courseCode,courseName,majorId,department,major,level,credits,semesterSuggested,prerequisites,isDemo,isOfficialCourse
+DEMO-0101-01,Academic Communication,DEMOM0101,Information Technology,Software Engineering,Diploma,3,1,[],True,False
+DEMO-0101-02,Quantitative Skills,DEMOM0101,Information Technology,Software Engineering,Diploma,3,1,[],True,False
+DEMO-0101-03,Research Methods,DEMOM0101,Information Technology,Software Engineering,Diploma,3,1,[],True,False
+DEMO-0101-04,Professional Ethics,DEMOM0101,Information Technology,Software Engineering,Diploma,3,1,[],True,False
+DEMO-0101-05,Digital Literacy,DEMOM0101,Information Technology,Software Engineering,Diploma,3,1,"[""DEMO-0101-04""]",True,False
+DEMO-0101-06,Project Skills,DEMOM0101,Information Technology,Software Engineering,Diploma,3,2,[],True,False
+DEMO-0101-07,Technical Writing,DEMOM0101,Information Technology,Software Engineering,Diploma,3,2,[],True,False
+DEMO-0101-08,Applied Mathematics,DEMOM0101,Information Technology,Software Engineering,Diploma,3,2,[],True,False
+DEMO-0101-09,Teamwork and Leadership,DEMOM0101,Information Technology,Software Engineering,Diploma,3,2,"[""DEMO-0101-08""]",True,False
+DEMO-0101-10,Workplace Skills,DEMOM0101,Information Technology,Software Engineering,Diploma,3,2,[],True,False
+DEMO-0101-11,Programming Fundamentals,DEMOM0101,Information Technology,Software Engineering,Diploma,3,3,[],True,False
+DEMO-0101-12,Object-Oriented Programming,DEMOM0101,Information Technology,Software Engineering,Diploma,3,3,[],True,False
+DEMO-0101-13,Database Systems,DEMOM0101,Information Technology,Software Engineering,Diploma,3,3,"[""DEMO-0101-12""]",True,False
+DEMO-0101-14,Data Structures,DEMOM0101,Information Technology,Software Engineering,Diploma,3,3,[],True,False
+DEMO-0101-15,Web Development,DEMOM0101,Information Technology,Software Engineering,Diploma,3,3,[],True,False
+DEMO-0101-16,Software Testing,DEMOM0101,Information Technology,Software Engineering,Diploma,3,4,[],True,False
+DEMO-0101-17,Algorithms,DEMOM0101,Information Technology,Software Engineering,Diploma,3,4,"[""DEMO-0101-16""]",True,False
+DEMO-0101-18,Mobile Application Development,DEMOM0101,Information Technology,Software Engineering,Diploma,3,4,[],True,False
+DEMO-0101-19,Software Architecture,DEMOM0101,Information Technology,Software Engineering,Diploma,3,4,[],True,False
+DEMO-0101-20,Machine Learning,DEMOM0101,Information Technology,Software Engineering,Diploma,3,4,[],True,False
+DEMO-0101-21,Advanced Programming Fundamentals,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0101-22,Advanced Object-Oriented Programming,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0101-23,Advanced Database Systems,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0101-24,Advanced Data Structures,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0101-25,Advanced Web Development,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,5,"[""DEMO-0101-24""]",True,False
+DEMO-0101-26,Advanced Software Testing,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0101-27,Advanced Algorithms,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0101-28,Advanced Mobile Application Development,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0101-29,Advanced Software Architecture,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,6,"[""DEMO-0101-28""]",True,False
+DEMO-0101-30,Advanced Machine Learning,DEMOM0101,Information Technology,Software Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0101-31,Programming Fundamentals Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,7,[],True,False
+DEMO-0101-32,Object-Oriented Programming Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,7,[],True,False
+DEMO-0101-33,Database Systems Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,7,"[""DEMO-0101-32""]",True,False
+DEMO-0101-34,Data Structures Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,7,[],True,False
+DEMO-0101-35,Web Development Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,7,[],True,False
+DEMO-0101-36,Software Testing Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,8,[],True,False
+DEMO-0101-37,Algorithms Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,8,"[""DEMO-0101-36""]",True,False
+DEMO-0101-38,Mobile Application Development Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,8,[],True,False
+DEMO-0101-39,Software Architecture Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,8,[],True,False
+DEMO-0101-40,Machine Learning Applications and Project,DEMOM0101,Information Technology,Software Engineering,Bachelor,3,8,[],True,False
+DEMO-0102-01,Academic Communication,DEMOM0102,Information Technology,Information Systems,Diploma,3,1,[],True,False
+DEMO-0102-02,Quantitative Skills,DEMOM0102,Information Technology,Information Systems,Diploma,3,1,[],True,False
+DEMO-0102-03,Research Methods,DEMOM0102,Information Technology,Information Systems,Diploma,3,1,[],True,False
+DEMO-0102-04,Professional Ethics,DEMOM0102,Information Technology,Information Systems,Diploma,3,1,[],True,False
+DEMO-0102-05,Digital Literacy,DEMOM0102,Information Technology,Information Systems,Diploma,3,1,"[""DEMO-0102-04""]",True,False
+DEMO-0102-06,Project Skills,DEMOM0102,Information Technology,Information Systems,Diploma,3,2,[],True,False
+DEMO-0102-07,Technical Writing,DEMOM0102,Information Technology,Information Systems,Diploma,3,2,[],True,False
+DEMO-0102-08,Applied Mathematics,DEMOM0102,Information Technology,Information Systems,Diploma,3,2,[],True,False
+DEMO-0102-09,Teamwork and Leadership,DEMOM0102,Information Technology,Information Systems,Diploma,3,2,"[""DEMO-0102-08""]",True,False
+DEMO-0102-10,Workplace Skills,DEMOM0102,Information Technology,Information Systems,Diploma,3,2,[],True,False
+DEMO-0102-11,Information Systems Fundamentals,DEMOM0102,Information Technology,Information Systems,Diploma,3,3,[],True,False
+DEMO-0102-12,Business Process Modeling,DEMOM0102,Information Technology,Information Systems,Diploma,3,3,[],True,False
+DEMO-0102-13,Database Systems,DEMOM0102,Information Technology,Information Systems,Diploma,3,3,"[""DEMO-0102-12""]",True,False
+DEMO-0102-14,Systems Analysis,DEMOM0102,Information Technology,Information Systems,Diploma,3,3,[],True,False
+DEMO-0102-15,Enterprise Applications,DEMOM0102,Information Technology,Information Systems,Diploma,3,3,[],True,False
+DEMO-0102-16,IT Project Management,DEMOM0102,Information Technology,Information Systems,Diploma,3,4,[],True,False
+DEMO-0102-17,Data Analytics,DEMOM0102,Information Technology,Information Systems,Diploma,3,4,"[""DEMO-0102-16""]",True,False
+DEMO-0102-18,Information Governance,DEMOM0102,Information Technology,Information Systems,Diploma,3,4,[],True,False
+DEMO-0102-19,Decision Support Systems,DEMOM0102,Information Technology,Information Systems,Diploma,3,4,[],True,False
+DEMO-0102-20,Digital Transformation,DEMOM0102,Information Technology,Information Systems,Diploma,3,4,[],True,False
+DEMO-0102-21,Advanced Information Systems Fundamentals,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,5,[],True,False
+DEMO-0102-22,Advanced Business Process Modeling,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,5,[],True,False
+DEMO-0102-23,Advanced Database Systems,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,5,[],True,False
+DEMO-0102-24,Advanced Systems Analysis,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,5,[],True,False
+DEMO-0102-25,Advanced Enterprise Applications,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,5,"[""DEMO-0102-24""]",True,False
+DEMO-0102-26,Advanced IT Project Management,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,6,[],True,False
+DEMO-0102-27,Advanced Data Analytics,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,6,[],True,False
+DEMO-0102-28,Advanced Information Governance,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,6,[],True,False
+DEMO-0102-29,Advanced Decision Support Systems,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,6,"[""DEMO-0102-28""]",True,False
+DEMO-0102-30,Advanced Digital Transformation,DEMOM0102,Information Technology,Information Systems,Advanced Diploma,3,6,[],True,False
+DEMO-0102-31,Information Systems Fundamentals Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,7,[],True,False
+DEMO-0102-32,Business Process Modeling Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,7,[],True,False
+DEMO-0102-33,Database Systems Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,7,"[""DEMO-0102-32""]",True,False
+DEMO-0102-34,Systems Analysis Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,7,[],True,False
+DEMO-0102-35,Enterprise Applications Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,7,[],True,False
+DEMO-0102-36,IT Project Management Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,8,[],True,False
+DEMO-0102-37,Data Analytics Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,8,"[""DEMO-0102-36""]",True,False
+DEMO-0102-38,Information Governance Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,8,[],True,False
+DEMO-0102-39,Decision Support Systems Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,8,[],True,False
+DEMO-0102-40,Digital Transformation Applications and Project,DEMOM0102,Information Technology,Information Systems,Bachelor,3,8,[],True,False
+DEMO-0103-01,Academic Communication,DEMOM0103,Information Technology,Database,Diploma,3,1,[],True,False
+DEMO-0103-02,Quantitative Skills,DEMOM0103,Information Technology,Database,Diploma,3,1,[],True,False
+DEMO-0103-03,Research Methods,DEMOM0103,Information Technology,Database,Diploma,3,1,[],True,False
+DEMO-0103-04,Professional Ethics,DEMOM0103,Information Technology,Database,Diploma,3,1,[],True,False
+DEMO-0103-05,Digital Literacy,DEMOM0103,Information Technology,Database,Diploma,3,1,"[""DEMO-0103-04""]",True,False
+DEMO-0103-06,Project Skills,DEMOM0103,Information Technology,Database,Diploma,3,2,[],True,False
+DEMO-0103-07,Technical Writing,DEMOM0103,Information Technology,Database,Diploma,3,2,[],True,False
+DEMO-0103-08,Applied Mathematics,DEMOM0103,Information Technology,Database,Diploma,3,2,[],True,False
+DEMO-0103-09,Teamwork and Leadership,DEMOM0103,Information Technology,Database,Diploma,3,2,"[""DEMO-0103-08""]",True,False
+DEMO-0103-10,Workplace Skills,DEMOM0103,Information Technology,Database,Diploma,3,2,[],True,False
+DEMO-0103-11,Database Fundamentals,DEMOM0103,Information Technology,Database,Diploma,3,3,[],True,False
+DEMO-0103-12,SQL Programming,DEMOM0103,Information Technology,Database,Diploma,3,3,[],True,False
+DEMO-0103-13,Database Design,DEMOM0103,Information Technology,Database,Diploma,3,3,"[""DEMO-0103-12""]",True,False
+DEMO-0103-14,Database Administration,DEMOM0103,Information Technology,Database,Diploma,3,3,[],True,False
+DEMO-0103-15,Data Warehousing,DEMOM0103,Information Technology,Database,Diploma,3,3,[],True,False
+DEMO-0103-16,NoSQL Databases,DEMOM0103,Information Technology,Database,Diploma,3,4,[],True,False
+DEMO-0103-17,Data Modeling,DEMOM0103,Information Technology,Database,Diploma,3,4,"[""DEMO-0103-16""]",True,False
+DEMO-0103-18,Database Security,DEMOM0103,Information Technology,Database,Diploma,3,4,[],True,False
+DEMO-0103-19,Business Intelligence,DEMOM0103,Information Technology,Database,Diploma,3,4,[],True,False
+DEMO-0103-20,Big Data Processing,DEMOM0103,Information Technology,Database,Diploma,3,4,[],True,False
+DEMO-0103-21,Advanced Database Fundamentals,DEMOM0103,Information Technology,Database,Advanced Diploma,3,5,[],True,False
+DEMO-0103-22,Advanced SQL Programming,DEMOM0103,Information Technology,Database,Advanced Diploma,3,5,[],True,False
+DEMO-0103-23,Advanced Database Design,DEMOM0103,Information Technology,Database,Advanced Diploma,3,5,[],True,False
+DEMO-0103-24,Advanced Database Administration,DEMOM0103,Information Technology,Database,Advanced Diploma,3,5,[],True,False
+DEMO-0103-25,Advanced Data Warehousing,DEMOM0103,Information Technology,Database,Advanced Diploma,3,5,"[""DEMO-0103-24""]",True,False
+DEMO-0103-26,Advanced NoSQL Databases,DEMOM0103,Information Technology,Database,Advanced Diploma,3,6,[],True,False
+DEMO-0103-27,Advanced Data Modeling,DEMOM0103,Information Technology,Database,Advanced Diploma,3,6,[],True,False
+DEMO-0103-28,Advanced Database Security,DEMOM0103,Information Technology,Database,Advanced Diploma,3,6,[],True,False
+DEMO-0103-29,Advanced Business Intelligence,DEMOM0103,Information Technology,Database,Advanced Diploma,3,6,"[""DEMO-0103-28""]",True,False
+DEMO-0103-30,Advanced Big Data Processing,DEMOM0103,Information Technology,Database,Advanced Diploma,3,6,[],True,False
+DEMO-0103-31,Database Fundamentals Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,7,[],True,False
+DEMO-0103-32,SQL Programming Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,7,[],True,False
+DEMO-0103-33,Database Design Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,7,"[""DEMO-0103-32""]",True,False
+DEMO-0103-34,Database Administration Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,7,[],True,False
+DEMO-0103-35,Data Warehousing Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,7,[],True,False
+DEMO-0103-36,NoSQL Databases Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,8,[],True,False
+DEMO-0103-37,Data Modeling Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,8,"[""DEMO-0103-36""]",True,False
+DEMO-0103-38,Database Security Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,8,[],True,False
+DEMO-0103-39,Business Intelligence Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,8,[],True,False
+DEMO-0103-40,Big Data Processing Applications and Project,DEMOM0103,Information Technology,Database,Bachelor,3,8,[],True,False
+DEMO-0104-01,Academic Communication,DEMOM0104,Information Technology,Networking,Diploma,3,1,[],True,False
+DEMO-0104-02,Quantitative Skills,DEMOM0104,Information Technology,Networking,Diploma,3,1,[],True,False
+DEMO-0104-03,Research Methods,DEMOM0104,Information Technology,Networking,Diploma,3,1,[],True,False
+DEMO-0104-04,Professional Ethics,DEMOM0104,Information Technology,Networking,Diploma,3,1,[],True,False
+DEMO-0104-05,Digital Literacy,DEMOM0104,Information Technology,Networking,Diploma,3,1,"[""DEMO-0104-04""]",True,False
+DEMO-0104-06,Project Skills,DEMOM0104,Information Technology,Networking,Diploma,3,2,[],True,False
+DEMO-0104-07,Technical Writing,DEMOM0104,Information Technology,Networking,Diploma,3,2,[],True,False
+DEMO-0104-08,Applied Mathematics,DEMOM0104,Information Technology,Networking,Diploma,3,2,[],True,False
+DEMO-0104-09,Teamwork and Leadership,DEMOM0104,Information Technology,Networking,Diploma,3,2,"[""DEMO-0104-08""]",True,False
+DEMO-0104-10,Workplace Skills,DEMOM0104,Information Technology,Networking,Diploma,3,2,[],True,False
+DEMO-0104-11,Computer Networks,DEMOM0104,Information Technology,Networking,Diploma,3,3,[],True,False
+DEMO-0104-12,Routing and Switching,DEMOM0104,Information Technology,Networking,Diploma,3,3,[],True,False
+DEMO-0104-13,Network Administration,DEMOM0104,Information Technology,Networking,Diploma,3,3,"[""DEMO-0104-12""]",True,False
+DEMO-0104-14,Wireless Networks,DEMOM0104,Information Technology,Networking,Diploma,3,3,[],True,False
+DEMO-0104-15,Network Security,DEMOM0104,Information Technology,Networking,Diploma,3,3,[],True,False
+DEMO-0104-16,Network Troubleshooting,DEMOM0104,Information Technology,Networking,Diploma,3,4,[],True,False
+DEMO-0104-17,Cloud Networking,DEMOM0104,Information Technology,Networking,Diploma,3,4,"[""DEMO-0104-16""]",True,False
+DEMO-0104-18,Network Automation,DEMOM0104,Information Technology,Networking,Diploma,3,4,[],True,False
+DEMO-0104-19,Linux Administration,DEMOM0104,Information Technology,Networking,Diploma,3,4,[],True,False
+DEMO-0104-20,Enterprise Networks,DEMOM0104,Information Technology,Networking,Diploma,3,4,[],True,False
+DEMO-0104-21,Advanced Computer Networks,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,5,[],True,False
+DEMO-0104-22,Advanced Routing and Switching,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,5,[],True,False
+DEMO-0104-23,Advanced Network Administration,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,5,[],True,False
+DEMO-0104-24,Advanced Wireless Networks,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,5,[],True,False
+DEMO-0104-25,Advanced Network Security,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,5,"[""DEMO-0104-24""]",True,False
+DEMO-0104-26,Advanced Network Troubleshooting,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,6,[],True,False
+DEMO-0104-27,Advanced Cloud Networking,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,6,[],True,False
+DEMO-0104-28,Advanced Network Automation,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,6,[],True,False
+DEMO-0104-29,Advanced Linux Administration,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,6,"[""DEMO-0104-28""]",True,False
+DEMO-0104-30,Advanced Enterprise Networks,DEMOM0104,Information Technology,Networking,Advanced Diploma,3,6,[],True,False
+DEMO-0104-31,Computer Networks Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,7,[],True,False
+DEMO-0104-32,Routing and Switching Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,7,[],True,False
+DEMO-0104-33,Network Administration Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,7,"[""DEMO-0104-32""]",True,False
+DEMO-0104-34,Wireless Networks Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,7,[],True,False
+DEMO-0104-35,Network Security Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,7,[],True,False
+DEMO-0104-36,Network Troubleshooting Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,8,[],True,False
+DEMO-0104-37,Cloud Networking Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,8,"[""DEMO-0104-36""]",True,False
+DEMO-0104-38,Network Automation Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,8,[],True,False
+DEMO-0104-39,Linux Administration Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,8,[],True,False
+DEMO-0104-40,Enterprise Networks Applications and Project,DEMOM0104,Information Technology,Networking,Bachelor,3,8,[],True,False
+DEMO-0105-01,Academic Communication,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,1,[],True,False
+DEMO-0105-02,Quantitative Skills,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,1,[],True,False
+DEMO-0105-03,Research Methods,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,1,[],True,False
+DEMO-0105-04,Professional Ethics,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,1,[],True,False
+DEMO-0105-05,Digital Literacy,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,1,"[""DEMO-0105-04""]",True,False
+DEMO-0105-06,Project Skills,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,2,[],True,False
+DEMO-0105-07,Technical Writing,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,2,[],True,False
+DEMO-0105-08,Applied Mathematics,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,2,[],True,False
+DEMO-0105-09,Teamwork and Leadership,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,2,"[""DEMO-0105-08""]",True,False
+DEMO-0105-10,Workplace Skills,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,2,[],True,False
+DEMO-0105-11,Cybersecurity Fundamentals,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,3,[],True,False
+DEMO-0105-12,Network Defense,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,3,[],True,False
+DEMO-0105-13,Secure Web Development,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,3,"[""DEMO-0105-12""]",True,False
+DEMO-0105-14,Ethical Hacking Fundamentals,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,3,[],True,False
+DEMO-0105-15,Digital Forensics,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,3,[],True,False
+DEMO-0105-16,Cryptography,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,4,[],True,False
+DEMO-0105-17,Incident Response,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,4,"[""DEMO-0105-16""]",True,False
+DEMO-0105-18,Security Operations,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,4,[],True,False
+DEMO-0105-19,Identity and Access Management,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,4,[],True,False
+DEMO-0105-20,Cloud Security,DEMOM0105,Information Technology,Internet and E-Security,Diploma,3,4,[],True,False
+DEMO-0105-21,Advanced Cybersecurity Fundamentals,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,5,[],True,False
+DEMO-0105-22,Advanced Network Defense,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,5,[],True,False
+DEMO-0105-23,Advanced Secure Web Development,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,5,[],True,False
+DEMO-0105-24,Advanced Ethical Hacking Fundamentals,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,5,[],True,False
+DEMO-0105-25,Advanced Digital Forensics,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,5,"[""DEMO-0105-24""]",True,False
+DEMO-0105-26,Advanced Cryptography,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,6,[],True,False
+DEMO-0105-27,Advanced Incident Response,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,6,[],True,False
+DEMO-0105-28,Advanced Security Operations,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,6,[],True,False
+DEMO-0105-29,Advanced Identity and Access Management,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,6,"[""DEMO-0105-28""]",True,False
+DEMO-0105-30,Advanced Cloud Security,DEMOM0105,Information Technology,Internet and E-Security,Advanced Diploma,3,6,[],True,False
+DEMO-0105-31,Cybersecurity Fundamentals Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,7,[],True,False
+DEMO-0105-32,Network Defense Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,7,[],True,False
+DEMO-0105-33,Secure Web Development Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,7,"[""DEMO-0105-32""]",True,False
+DEMO-0105-34,Ethical Hacking Fundamentals Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,7,[],True,False
+DEMO-0105-35,Digital Forensics Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,7,[],True,False
+DEMO-0105-36,Cryptography Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,8,[],True,False
+DEMO-0105-37,Incident Response Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,8,"[""DEMO-0105-36""]",True,False
+DEMO-0105-38,Security Operations Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,8,[],True,False
+DEMO-0105-39,Identity and Access Management Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,8,[],True,False
+DEMO-0105-40,Cloud Security Applications and Project,DEMOM0105,Information Technology,Internet and E-Security,Bachelor,3,8,[],True,False
+DEMO-0106-01,Academic Communication,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,1,[],True,False
+DEMO-0106-02,Quantitative Skills,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,1,[],True,False
+DEMO-0106-03,Research Methods,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,1,[],True,False
+DEMO-0106-04,Professional Ethics,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,1,[],True,False
+DEMO-0106-05,Digital Literacy,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,1,"[""DEMO-0106-04""]",True,False
+DEMO-0106-06,Project Skills,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,2,[],True,False
+DEMO-0106-07,Technical Writing,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,2,[],True,False
+DEMO-0106-08,Applied Mathematics,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,2,[],True,False
+DEMO-0106-09,Teamwork and Leadership,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,2,"[""DEMO-0106-08""]",True,False
+DEMO-0106-10,Workplace Skills,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,2,[],True,False
+DEMO-0106-11,Python for Data Analysis,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,3,[],True,False
+DEMO-0106-12,Statistics for Computing,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,3,[],True,False
+DEMO-0106-13,Machine Learning,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,3,"[""DEMO-0106-12""]",True,False
+DEMO-0106-14,Data Visualization,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,3,[],True,False
+DEMO-0106-15,Database Systems,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,3,[],True,False
+DEMO-0106-16,Deep Learning,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,4,[],True,False
+DEMO-0106-17,Data Mining,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,4,"[""DEMO-0106-16""]",True,False
+DEMO-0106-18,Natural Language Processing,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,4,[],True,False
+DEMO-0106-19,AI Ethics,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,4,[],True,False
+DEMO-0106-20,Applied Predictive Analytics,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Diploma,3,4,[],True,False
+DEMO-0106-21,Advanced Python for Data Analysis,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,5,[],True,False
+DEMO-0106-22,Advanced Statistics for Computing,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,5,[],True,False
+DEMO-0106-23,Advanced Machine Learning,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,5,[],True,False
+DEMO-0106-24,Advanced Data Visualization,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,5,[],True,False
+DEMO-0106-25,Advanced Database Systems,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,5,"[""DEMO-0106-24""]",True,False
+DEMO-0106-26,Advanced Deep Learning,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,6,[],True,False
+DEMO-0106-27,Advanced Data Mining,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,6,[],True,False
+DEMO-0106-28,Advanced Natural Language Processing,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,6,[],True,False
+DEMO-0106-29,Advanced AI Ethics,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,6,"[""DEMO-0106-28""]",True,False
+DEMO-0106-30,Advanced Applied Predictive Analytics,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Advanced Diploma,3,6,[],True,False
+DEMO-0106-31,Python for Data Analysis Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,7,[],True,False
+DEMO-0106-32,Statistics for Computing Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,7,[],True,False
+DEMO-0106-33,Machine Learning Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,7,"[""DEMO-0106-32""]",True,False
+DEMO-0106-34,Data Visualization Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,7,[],True,False
+DEMO-0106-35,Database Systems Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,7,[],True,False
+DEMO-0106-36,Deep Learning Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,8,[],True,False
+DEMO-0106-37,Data Mining Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,8,"[""DEMO-0106-36""]",True,False
+DEMO-0106-38,Natural Language Processing Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,8,[],True,False
+DEMO-0106-39,AI Ethics Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,8,[],True,False
+DEMO-0106-40,Applied Predictive Analytics Applications and Project,DEMOM0106,Information Technology,Data Science and Artificial Intelligence,Bachelor,3,8,[],True,False
+DEMO-0201-01,Academic Communication,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,1,[],True,False
+DEMO-0201-02,Quantitative Skills,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,1,[],True,False
+DEMO-0201-03,Research Methods,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,1,[],True,False
+DEMO-0201-04,Professional Ethics,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,1,[],True,False
+DEMO-0201-05,Digital Literacy,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,1,"[""DEMO-0201-04""]",True,False
+DEMO-0201-06,Project Skills,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,2,[],True,False
+DEMO-0201-07,Technical Writing,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,2,[],True,False
+DEMO-0201-08,Applied Mathematics,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,2,[],True,False
+DEMO-0201-09,Teamwork and Leadership,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,2,"[""DEMO-0201-08""]",True,False
+DEMO-0201-10,Workplace Skills,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,2,[],True,False
+DEMO-0201-11,Architectural Drawing,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,3,[],True,False
+DEMO-0201-12,Building Materials,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,3,[],True,False
+DEMO-0201-13,Architectural Design,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,3,"[""DEMO-0201-12""]",True,False
+DEMO-0201-14,Building Systems,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,3,[],True,False
+DEMO-0201-15,Structural Concepts,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,3,[],True,False
+DEMO-0201-16,CAD for Architecture,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,4,[],True,False
+DEMO-0201-17,Building Codes,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,4,"[""DEMO-0201-16""]",True,False
+DEMO-0201-18,Sustainable Design,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,4,[],True,False
+DEMO-0201-19,Urban Planning,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,4,[],True,False
+DEMO-0201-20,Building Information Modeling,DEMOM0201,Engineering,Architectural Engineering,Diploma,3,4,[],True,False
+DEMO-0201-21,Advanced Architectural Drawing,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0201-22,Advanced Building Materials,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0201-23,Advanced Architectural Design,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0201-24,Advanced Building Systems,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0201-25,Advanced Structural Concepts,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,5,"[""DEMO-0201-24""]",True,False
+DEMO-0201-26,Advanced CAD for Architecture,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0201-27,Advanced Building Codes,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0201-28,Advanced Sustainable Design,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0201-29,Advanced Urban Planning,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,6,"[""DEMO-0201-28""]",True,False
+DEMO-0201-30,Advanced Building Information Modeling,DEMOM0201,Engineering,Architectural Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0201-31,Architectural Drawing Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,7,[],True,False
+DEMO-0201-32,Building Materials Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,7,[],True,False
+DEMO-0201-33,Architectural Design Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,7,"[""DEMO-0201-32""]",True,False
+DEMO-0201-34,Building Systems Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,7,[],True,False
+DEMO-0201-35,Structural Concepts Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,7,[],True,False
+DEMO-0201-36,CAD for Architecture Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,8,[],True,False
+DEMO-0201-37,Building Codes Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,8,"[""DEMO-0201-36""]",True,False
+DEMO-0201-38,Sustainable Design Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,8,[],True,False
+DEMO-0201-39,Urban Planning Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,8,[],True,False
+DEMO-0201-40,Building Information Modeling Applications and Project,DEMOM0201,Engineering,Architectural Engineering,Bachelor,3,8,[],True,False
+DEMO-0202-01,Academic Communication,DEMOM0202,Engineering,Civil Engineering,Diploma,3,1,[],True,False
+DEMO-0202-02,Quantitative Skills,DEMOM0202,Engineering,Civil Engineering,Diploma,3,1,[],True,False
+DEMO-0202-03,Research Methods,DEMOM0202,Engineering,Civil Engineering,Diploma,3,1,[],True,False
+DEMO-0202-04,Professional Ethics,DEMOM0202,Engineering,Civil Engineering,Diploma,3,1,[],True,False
+DEMO-0202-05,Digital Literacy,DEMOM0202,Engineering,Civil Engineering,Diploma,3,1,"[""DEMO-0202-04""]",True,False
+DEMO-0202-06,Project Skills,DEMOM0202,Engineering,Civil Engineering,Diploma,3,2,[],True,False
+DEMO-0202-07,Technical Writing,DEMOM0202,Engineering,Civil Engineering,Diploma,3,2,[],True,False
+DEMO-0202-08,Applied Mathematics,DEMOM0202,Engineering,Civil Engineering,Diploma,3,2,[],True,False
+DEMO-0202-09,Teamwork and Leadership,DEMOM0202,Engineering,Civil Engineering,Diploma,3,2,"[""DEMO-0202-08""]",True,False
+DEMO-0202-10,Workplace Skills,DEMOM0202,Engineering,Civil Engineering,Diploma,3,2,[],True,False
+DEMO-0202-11,Engineering Surveying,DEMOM0202,Engineering,Civil Engineering,Diploma,3,3,[],True,False
+DEMO-0202-12,Statics,DEMOM0202,Engineering,Civil Engineering,Diploma,3,3,[],True,False
+DEMO-0202-13,Concrete Technology,DEMOM0202,Engineering,Civil Engineering,Diploma,3,3,"[""DEMO-0202-12""]",True,False
+DEMO-0202-14,Structural Analysis,DEMOM0202,Engineering,Civil Engineering,Diploma,3,3,[],True,False
+DEMO-0202-15,Geotechnical Engineering,DEMOM0202,Engineering,Civil Engineering,Diploma,3,3,[],True,False
+DEMO-0202-16,Transportation Engineering,DEMOM0202,Engineering,Civil Engineering,Diploma,3,4,[],True,False
+DEMO-0202-17,Hydraulics,DEMOM0202,Engineering,Civil Engineering,Diploma,3,4,"[""DEMO-0202-16""]",True,False
+DEMO-0202-18,Construction Management,DEMOM0202,Engineering,Civil Engineering,Diploma,3,4,[],True,False
+DEMO-0202-19,Reinforced Concrete,DEMOM0202,Engineering,Civil Engineering,Diploma,3,4,[],True,False
+DEMO-0202-20,Environmental Engineering,DEMOM0202,Engineering,Civil Engineering,Diploma,3,4,[],True,False
+DEMO-0202-21,Advanced Engineering Surveying,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0202-22,Advanced Statics,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0202-23,Advanced Concrete Technology,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0202-24,Advanced Structural Analysis,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0202-25,Advanced Geotechnical Engineering,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,5,"[""DEMO-0202-24""]",True,False
+DEMO-0202-26,Advanced Transportation Engineering,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0202-27,Advanced Hydraulics,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0202-28,Advanced Construction Management,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0202-29,Advanced Reinforced Concrete,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,6,"[""DEMO-0202-28""]",True,False
+DEMO-0202-30,Advanced Environmental Engineering,DEMOM0202,Engineering,Civil Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0202-31,Engineering Surveying Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,7,[],True,False
+DEMO-0202-32,Statics Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,7,[],True,False
+DEMO-0202-33,Concrete Technology Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,7,"[""DEMO-0202-32""]",True,False
+DEMO-0202-34,Structural Analysis Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,7,[],True,False
+DEMO-0202-35,Geotechnical Engineering Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,7,[],True,False
+DEMO-0202-36,Transportation Engineering Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,8,[],True,False
+DEMO-0202-37,Hydraulics Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,8,"[""DEMO-0202-36""]",True,False
+DEMO-0202-38,Construction Management Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,8,[],True,False
+DEMO-0202-39,Reinforced Concrete Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,8,[],True,False
+DEMO-0202-40,Environmental Engineering Applications and Project,DEMOM0202,Engineering,Civil Engineering,Bachelor,3,8,[],True,False
+DEMO-0203-01,Academic Communication,DEMOM0203,Engineering,Land Surveying,Diploma,3,1,[],True,False
+DEMO-0203-02,Quantitative Skills,DEMOM0203,Engineering,Land Surveying,Diploma,3,1,[],True,False
+DEMO-0203-03,Research Methods,DEMOM0203,Engineering,Land Surveying,Diploma,3,1,[],True,False
+DEMO-0203-04,Professional Ethics,DEMOM0203,Engineering,Land Surveying,Diploma,3,1,[],True,False
+DEMO-0203-05,Digital Literacy,DEMOM0203,Engineering,Land Surveying,Diploma,3,1,"[""DEMO-0203-04""]",True,False
+DEMO-0203-06,Project Skills,DEMOM0203,Engineering,Land Surveying,Diploma,3,2,[],True,False
+DEMO-0203-07,Technical Writing,DEMOM0203,Engineering,Land Surveying,Diploma,3,2,[],True,False
+DEMO-0203-08,Applied Mathematics,DEMOM0203,Engineering,Land Surveying,Diploma,3,2,[],True,False
+DEMO-0203-09,Teamwork and Leadership,DEMOM0203,Engineering,Land Surveying,Diploma,3,2,"[""DEMO-0203-08""]",True,False
+DEMO-0203-10,Workplace Skills,DEMOM0203,Engineering,Land Surveying,Diploma,3,2,[],True,False
+DEMO-0203-11,Surveying Fundamentals,DEMOM0203,Engineering,Land Surveying,Diploma,3,3,[],True,False
+DEMO-0203-12,Engineering Mathematics,DEMOM0203,Engineering,Land Surveying,Diploma,3,3,[],True,False
+DEMO-0203-13,GIS Basics,DEMOM0203,Engineering,Land Surveying,Diploma,3,3,"[""DEMO-0203-12""]",True,False
+DEMO-0203-14,Geodesy,DEMOM0203,Engineering,Land Surveying,Diploma,3,3,[],True,False
+DEMO-0203-15,Topographic Mapping,DEMOM0203,Engineering,Land Surveying,Diploma,3,3,[],True,False
+DEMO-0203-16,Remote Sensing,DEMOM0203,Engineering,Land Surveying,Diploma,3,4,[],True,False
+DEMO-0203-17,Survey Instruments,DEMOM0203,Engineering,Land Surveying,Diploma,3,4,"[""DEMO-0203-16""]",True,False
+DEMO-0203-18,Land Information Systems,DEMOM0203,Engineering,Land Surveying,Diploma,3,4,[],True,False
+DEMO-0203-19,Digital Cartography,DEMOM0203,Engineering,Land Surveying,Diploma,3,4,[],True,False
+DEMO-0203-20,Survey Project,DEMOM0203,Engineering,Land Surveying,Diploma,3,4,[],True,False
+DEMO-0203-21,Advanced Surveying Fundamentals,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0203-22,Advanced Engineering Mathematics,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0203-23,Advanced GIS Basics,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0203-24,Advanced Geodesy,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0203-25,Advanced Topographic Mapping,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,5,"[""DEMO-0203-24""]",True,False
+DEMO-0203-26,Advanced Remote Sensing,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0203-27,Advanced Survey Instruments,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0203-28,Advanced Land Information Systems,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0203-29,Advanced Digital Cartography,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,6,"[""DEMO-0203-28""]",True,False
+DEMO-0203-30,Advanced Survey Project,DEMOM0203,Engineering,Land Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0203-31,Surveying Fundamentals Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,7,[],True,False
+DEMO-0203-32,Engineering Mathematics Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,7,[],True,False
+DEMO-0203-33,GIS Basics Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,7,"[""DEMO-0203-32""]",True,False
+DEMO-0203-34,Geodesy Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,7,[],True,False
+DEMO-0203-35,Topographic Mapping Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,7,[],True,False
+DEMO-0203-36,Remote Sensing Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,8,[],True,False
+DEMO-0203-37,Survey Instruments Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,8,"[""DEMO-0203-36""]",True,False
+DEMO-0203-38,Land Information Systems Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,8,[],True,False
+DEMO-0203-39,Digital Cartography Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,8,[],True,False
+DEMO-0203-40,Survey Project Applications and Project,DEMOM0203,Engineering,Land Surveying,Bachelor,3,8,[],True,False
+DEMO-0204-01,Academic Communication,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,1,[],True,False
+DEMO-0204-02,Quantitative Skills,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,1,[],True,False
+DEMO-0204-03,Research Methods,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,1,[],True,False
+DEMO-0204-04,Professional Ethics,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,1,[],True,False
+DEMO-0204-05,Digital Literacy,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,1,"[""DEMO-0204-04""]",True,False
+DEMO-0204-06,Project Skills,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,2,[],True,False
+DEMO-0204-07,Technical Writing,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,2,[],True,False
+DEMO-0204-08,Applied Mathematics,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,2,[],True,False
+DEMO-0204-09,Teamwork and Leadership,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,2,"[""DEMO-0204-08""]",True,False
+DEMO-0204-10,Workplace Skills,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,2,[],True,False
+DEMO-0204-11,Construction Measurement,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,3,[],True,False
+DEMO-0204-12,Construction Materials,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,3,[],True,False
+DEMO-0204-13,Cost Estimation,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,3,"[""DEMO-0204-12""]",True,False
+DEMO-0204-14,Contracts Administration,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,3,[],True,False
+DEMO-0204-15,Quantity Takeoff,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,3,[],True,False
+DEMO-0204-16,Tendering,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,4,[],True,False
+DEMO-0204-17,Project Cost Control,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,4,"[""DEMO-0204-16""]",True,False
+DEMO-0204-18,Building Economics,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,4,[],True,False
+DEMO-0204-19,Construction Law,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,4,[],True,False
+DEMO-0204-20,Professional Practice,DEMOM0204,Engineering,Quantity Surveying,Diploma,3,4,[],True,False
+DEMO-0204-21,Advanced Construction Measurement,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0204-22,Advanced Construction Materials,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0204-23,Advanced Cost Estimation,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0204-24,Advanced Contracts Administration,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,5,[],True,False
+DEMO-0204-25,Advanced Quantity Takeoff,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,5,"[""DEMO-0204-24""]",True,False
+DEMO-0204-26,Advanced Tendering,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0204-27,Advanced Project Cost Control,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0204-28,Advanced Building Economics,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0204-29,Advanced Construction Law,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,6,"[""DEMO-0204-28""]",True,False
+DEMO-0204-30,Advanced Professional Practice,DEMOM0204,Engineering,Quantity Surveying,Advanced Diploma,3,6,[],True,False
+DEMO-0204-31,Construction Measurement Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,7,[],True,False
+DEMO-0204-32,Construction Materials Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,7,[],True,False
+DEMO-0204-33,Cost Estimation Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,7,"[""DEMO-0204-32""]",True,False
+DEMO-0204-34,Contracts Administration Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,7,[],True,False
+DEMO-0204-35,Quantity Takeoff Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,7,[],True,False
+DEMO-0204-36,Tendering Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,8,[],True,False
+DEMO-0204-37,Project Cost Control Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,8,"[""DEMO-0204-36""]",True,False
+DEMO-0204-38,Building Economics Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,8,[],True,False
+DEMO-0204-39,Construction Law Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,8,[],True,False
+DEMO-0204-40,Professional Practice Applications and Project,DEMOM0204,Engineering,Quantity Surveying,Bachelor,3,8,[],True,False
+DEMO-0205-01,Academic Communication,DEMOM0205,Engineering,Computer Engineering,Diploma,3,1,[],True,False
+DEMO-0205-02,Quantitative Skills,DEMOM0205,Engineering,Computer Engineering,Diploma,3,1,[],True,False
+DEMO-0205-03,Research Methods,DEMOM0205,Engineering,Computer Engineering,Diploma,3,1,[],True,False
+DEMO-0205-04,Professional Ethics,DEMOM0205,Engineering,Computer Engineering,Diploma,3,1,[],True,False
+DEMO-0205-05,Digital Literacy,DEMOM0205,Engineering,Computer Engineering,Diploma,3,1,"[""DEMO-0205-04""]",True,False
+DEMO-0205-06,Project Skills,DEMOM0205,Engineering,Computer Engineering,Diploma,3,2,[],True,False
+DEMO-0205-07,Technical Writing,DEMOM0205,Engineering,Computer Engineering,Diploma,3,2,[],True,False
+DEMO-0205-08,Applied Mathematics,DEMOM0205,Engineering,Computer Engineering,Diploma,3,2,[],True,False
+DEMO-0205-09,Teamwork and Leadership,DEMOM0205,Engineering,Computer Engineering,Diploma,3,2,"[""DEMO-0205-08""]",True,False
+DEMO-0205-10,Workplace Skills,DEMOM0205,Engineering,Computer Engineering,Diploma,3,2,[],True,False
+DEMO-0205-11,Digital Logic,DEMOM0205,Engineering,Computer Engineering,Diploma,3,3,[],True,False
+DEMO-0205-12,Computer Architecture,DEMOM0205,Engineering,Computer Engineering,Diploma,3,3,[],True,False
+DEMO-0205-13,Microprocessors,DEMOM0205,Engineering,Computer Engineering,Diploma,3,3,"[""DEMO-0205-12""]",True,False
+DEMO-0205-14,Embedded Systems,DEMOM0205,Engineering,Computer Engineering,Diploma,3,3,[],True,False
+DEMO-0205-15,Computer Networks,DEMOM0205,Engineering,Computer Engineering,Diploma,3,3,[],True,False
+DEMO-0205-16,Electronics,DEMOM0205,Engineering,Computer Engineering,Diploma,3,4,[],True,False
+DEMO-0205-17,Operating Systems,DEMOM0205,Engineering,Computer Engineering,Diploma,3,4,"[""DEMO-0205-16""]",True,False
+DEMO-0205-18,Digital Signal Processing,DEMOM0205,Engineering,Computer Engineering,Diploma,3,4,[],True,False
+DEMO-0205-19,Internet of Things,DEMOM0205,Engineering,Computer Engineering,Diploma,3,4,[],True,False
+DEMO-0205-20,Computer Engineering Project,DEMOM0205,Engineering,Computer Engineering,Diploma,3,4,[],True,False
+DEMO-0205-21,Advanced Digital Logic,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0205-22,Advanced Computer Architecture,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0205-23,Advanced Microprocessors,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0205-24,Advanced Embedded Systems,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0205-25,Advanced Computer Networks,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,5,"[""DEMO-0205-24""]",True,False
+DEMO-0205-26,Advanced Electronics,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0205-27,Advanced Operating Systems,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0205-28,Advanced Digital Signal Processing,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0205-29,Advanced Internet of Things,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,6,"[""DEMO-0205-28""]",True,False
+DEMO-0205-30,Advanced Computer Engineering Project,DEMOM0205,Engineering,Computer Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0205-31,Digital Logic Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,7,[],True,False
+DEMO-0205-32,Computer Architecture Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,7,[],True,False
+DEMO-0205-33,Microprocessors Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,7,"[""DEMO-0205-32""]",True,False
+DEMO-0205-34,Embedded Systems Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,7,[],True,False
+DEMO-0205-35,Computer Networks Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,7,[],True,False
+DEMO-0205-36,Electronics Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,8,[],True,False
+DEMO-0205-37,Operating Systems Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,8,"[""DEMO-0205-36""]",True,False
+DEMO-0205-38,Digital Signal Processing Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,8,[],True,False
+DEMO-0205-39,Internet of Things Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,8,[],True,False
+DEMO-0205-40,Computer Engineering Project Applications and Project,DEMOM0205,Engineering,Computer Engineering,Bachelor,3,8,[],True,False
+DEMO-0206-01,Academic Communication,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,1,[],True,False
+DEMO-0206-02,Quantitative Skills,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,1,[],True,False
+DEMO-0206-03,Research Methods,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,1,[],True,False
+DEMO-0206-04,Professional Ethics,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,1,[],True,False
+DEMO-0206-05,Digital Literacy,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,1,"[""DEMO-0206-04""]",True,False
+DEMO-0206-06,Project Skills,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,2,[],True,False
+DEMO-0206-07,Technical Writing,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,2,[],True,False
+DEMO-0206-08,Applied Mathematics,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,2,[],True,False
+DEMO-0206-09,Teamwork and Leadership,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,2,"[""DEMO-0206-08""]",True,False
+DEMO-0206-10,Workplace Skills,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,2,[],True,False
+DEMO-0206-11,Electrical Circuits,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,3,[],True,False
+DEMO-0206-12,Power Systems,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,3,[],True,False
+DEMO-0206-13,Electrical Machines,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,3,"[""DEMO-0206-12""]",True,False
+DEMO-0206-14,Power Electronics,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,3,[],True,False
+DEMO-0206-15,Protection Systems,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,3,[],True,False
+DEMO-0206-16,Renewable Energy,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,4,[],True,False
+DEMO-0206-17,Control Systems,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,4,"[""DEMO-0206-16""]",True,False
+DEMO-0206-18,High Voltage Engineering,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,4,[],True,False
+DEMO-0206-19,Electrical Installation,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,4,[],True,False
+DEMO-0206-20,Power Distribution,DEMOM0206,Engineering,Electrical Power Engineering,Diploma,3,4,[],True,False
+DEMO-0206-21,Advanced Electrical Circuits,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0206-22,Advanced Power Systems,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0206-23,Advanced Electrical Machines,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0206-24,Advanced Power Electronics,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0206-25,Advanced Protection Systems,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,5,"[""DEMO-0206-24""]",True,False
+DEMO-0206-26,Advanced Renewable Energy,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0206-27,Advanced Control Systems,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0206-28,Advanced High Voltage Engineering,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0206-29,Advanced Electrical Installation,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,6,"[""DEMO-0206-28""]",True,False
+DEMO-0206-30,Advanced Power Distribution,DEMOM0206,Engineering,Electrical Power Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0206-31,Electrical Circuits Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,7,[],True,False
+DEMO-0206-32,Power Systems Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,7,[],True,False
+DEMO-0206-33,Electrical Machines Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,7,"[""DEMO-0206-32""]",True,False
+DEMO-0206-34,Power Electronics Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,7,[],True,False
+DEMO-0206-35,Protection Systems Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,7,[],True,False
+DEMO-0206-36,Renewable Energy Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,8,[],True,False
+DEMO-0206-37,Control Systems Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,8,"[""DEMO-0206-36""]",True,False
+DEMO-0206-38,High Voltage Engineering Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,8,[],True,False
+DEMO-0206-39,Electrical Installation Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,8,[],True,False
+DEMO-0206-40,Power Distribution Applications and Project,DEMOM0206,Engineering,Electrical Power Engineering,Bachelor,3,8,[],True,False
+DEMO-0207-01,Academic Communication,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,1,[],True,False
+DEMO-0207-02,Quantitative Skills,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,1,[],True,False
+DEMO-0207-03,Research Methods,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,1,[],True,False
+DEMO-0207-04,Professional Ethics,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,1,[],True,False
+DEMO-0207-05,Digital Literacy,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,1,"[""DEMO-0207-04""]",True,False
+DEMO-0207-06,Project Skills,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,2,[],True,False
+DEMO-0207-07,Technical Writing,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,2,[],True,False
+DEMO-0207-08,Applied Mathematics,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,2,[],True,False
+DEMO-0207-09,Teamwork and Leadership,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,2,"[""DEMO-0207-08""]",True,False
+DEMO-0207-10,Workplace Skills,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,2,[],True,False
+DEMO-0207-11,Electronic Circuits,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,3,[],True,False
+DEMO-0207-12,Digital Communications,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,3,[],True,False
+DEMO-0207-13,Signals and Systems,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,3,"[""DEMO-0207-12""]",True,False
+DEMO-0207-14,Microelectronics,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,3,[],True,False
+DEMO-0207-15,Antennas,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,3,[],True,False
+DEMO-0207-16,Communication Networks,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,4,[],True,False
+DEMO-0207-17,Digital Signal Processing,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,4,"[""DEMO-0207-16""]",True,False
+DEMO-0207-18,Embedded Electronics,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,4,[],True,False
+DEMO-0207-19,Microwave Systems,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,4,[],True,False
+DEMO-0207-20,Wireless Communications,DEMOM0207,Engineering,Electronics and Communications Engineering,Diploma,3,4,[],True,False
+DEMO-0207-21,Advanced Electronic Circuits,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0207-22,Advanced Digital Communications,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0207-23,Advanced Signals and Systems,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0207-24,Advanced Microelectronics,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0207-25,Advanced Antennas,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,5,"[""DEMO-0207-24""]",True,False
+DEMO-0207-26,Advanced Communication Networks,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0207-27,Advanced Digital Signal Processing,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0207-28,Advanced Embedded Electronics,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0207-29,Advanced Microwave Systems,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,6,"[""DEMO-0207-28""]",True,False
+DEMO-0207-30,Advanced Wireless Communications,DEMOM0207,Engineering,Electronics and Communications Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0207-31,Electronic Circuits Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,7,[],True,False
+DEMO-0207-32,Digital Communications Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,7,[],True,False
+DEMO-0207-33,Signals and Systems Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,7,"[""DEMO-0207-32""]",True,False
+DEMO-0207-34,Microelectronics Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,7,[],True,False
+DEMO-0207-35,Antennas Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,7,[],True,False
+DEMO-0207-36,Communication Networks Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,8,[],True,False
+DEMO-0207-37,Digital Signal Processing Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,8,"[""DEMO-0207-36""]",True,False
+DEMO-0207-38,Embedded Electronics Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,8,[],True,False
+DEMO-0207-39,Microwave Systems Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,8,[],True,False
+DEMO-0207-40,Wireless Communications Applications and Project,DEMOM0207,Engineering,Electronics and Communications Engineering,Bachelor,3,8,[],True,False
+DEMO-0208-01,Academic Communication,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,1,[],True,False
+DEMO-0208-02,Quantitative Skills,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,1,[],True,False
+DEMO-0208-03,Research Methods,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,1,[],True,False
+DEMO-0208-04,Professional Ethics,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,1,[],True,False
+DEMO-0208-05,Digital Literacy,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,1,"[""DEMO-0208-04""]",True,False
+DEMO-0208-06,Project Skills,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,2,[],True,False
+DEMO-0208-07,Technical Writing,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,2,[],True,False
+DEMO-0208-08,Applied Mathematics,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,2,[],True,False
+DEMO-0208-09,Teamwork and Leadership,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,2,"[""DEMO-0208-08""]",True,False
+DEMO-0208-10,Workplace Skills,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,2,[],True,False
+DEMO-0208-11,Thermodynamics,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,3,[],True,False
+DEMO-0208-12,Refrigeration Principles,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,3,[],True,False
+DEMO-0208-13,HVAC Systems,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,3,"[""DEMO-0208-12""]",True,False
+DEMO-0208-14,Fluid Mechanics,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,3,[],True,False
+DEMO-0208-15,Cooling Load Calculation,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,3,[],True,False
+DEMO-0208-16,HVAC Controls,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,4,[],True,False
+DEMO-0208-17,Energy Efficiency,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,4,"[""DEMO-0208-16""]",True,False
+DEMO-0208-18,Refrigerant Handling,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,4,[],True,False
+DEMO-0208-19,Ventilation Design,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,4,[],True,False
+DEMO-0208-20,HVAC Maintenance,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Diploma,3,4,[],True,False
+DEMO-0208-21,Advanced Thermodynamics,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,5,[],True,False
+DEMO-0208-22,Advanced Refrigeration Principles,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,5,[],True,False
+DEMO-0208-23,Advanced HVAC Systems,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,5,[],True,False
+DEMO-0208-24,Advanced Fluid Mechanics,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,5,[],True,False
+DEMO-0208-25,Advanced Cooling Load Calculation,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,5,"[""DEMO-0208-24""]",True,False
+DEMO-0208-26,Advanced HVAC Controls,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,6,[],True,False
+DEMO-0208-27,Advanced Energy Efficiency,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,6,[],True,False
+DEMO-0208-28,Advanced Refrigerant Handling,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,6,[],True,False
+DEMO-0208-29,Advanced Ventilation Design,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,6,"[""DEMO-0208-28""]",True,False
+DEMO-0208-30,Advanced HVAC Maintenance,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Advanced Diploma,3,6,[],True,False
+DEMO-0208-31,Thermodynamics Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,7,[],True,False
+DEMO-0208-32,Refrigeration Principles Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,7,[],True,False
+DEMO-0208-33,HVAC Systems Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,7,"[""DEMO-0208-32""]",True,False
+DEMO-0208-34,Fluid Mechanics Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,7,[],True,False
+DEMO-0208-35,Cooling Load Calculation Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,7,[],True,False
+DEMO-0208-36,HVAC Controls Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,8,[],True,False
+DEMO-0208-37,Energy Efficiency Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,8,"[""DEMO-0208-36""]",True,False
+DEMO-0208-38,Refrigerant Handling Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,8,[],True,False
+DEMO-0208-39,Ventilation Design Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,8,[],True,False
+DEMO-0208-40,HVAC Maintenance Applications and Project,DEMOM0208,Engineering,Air Conditioning and Refrigeration,Bachelor,3,8,[],True,False
+DEMO-0209-01,Academic Communication,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,1,[],True,False
+DEMO-0209-02,Quantitative Skills,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,1,[],True,False
+DEMO-0209-03,Research Methods,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,1,[],True,False
+DEMO-0209-04,Professional Ethics,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,1,[],True,False
+DEMO-0209-05,Digital Literacy,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,1,"[""DEMO-0209-04""]",True,False
+DEMO-0209-06,Project Skills,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,2,[],True,False
+DEMO-0209-07,Technical Writing,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,2,[],True,False
+DEMO-0209-08,Applied Mathematics,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,2,[],True,False
+DEMO-0209-09,Teamwork and Leadership,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,2,"[""DEMO-0209-08""]",True,False
+DEMO-0209-10,Workplace Skills,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,2,[],True,False
+DEMO-0209-11,General Chemistry,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,3,[],True,False
+DEMO-0209-12,Chemical Process Principles,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,3,[],True,False
+DEMO-0209-13,Fluid Flow,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,3,"[""DEMO-0209-12""]",True,False
+DEMO-0209-14,Heat Transfer,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,3,[],True,False
+DEMO-0209-15,Mass Transfer,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,3,[],True,False
+DEMO-0209-16,Chemical Reaction Engineering,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,4,[],True,False
+DEMO-0209-17,Process Control,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,4,"[""DEMO-0209-16""]",True,False
+DEMO-0209-18,Separation Processes,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,4,[],True,False
+DEMO-0209-19,Process Safety,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,4,[],True,False
+DEMO-0209-20,Plant Design,DEMOM0209,Engineering,Chemical Engineering,Diploma,3,4,[],True,False
+DEMO-0209-21,Advanced General Chemistry,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0209-22,Advanced Chemical Process Principles,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0209-23,Advanced Fluid Flow,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0209-24,Advanced Heat Transfer,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0209-25,Advanced Mass Transfer,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,5,"[""DEMO-0209-24""]",True,False
+DEMO-0209-26,Advanced Chemical Reaction Engineering,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0209-27,Advanced Process Control,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0209-28,Advanced Separation Processes,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0209-29,Advanced Process Safety,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,6,"[""DEMO-0209-28""]",True,False
+DEMO-0209-30,Advanced Plant Design,DEMOM0209,Engineering,Chemical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0209-31,General Chemistry Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,7,[],True,False
+DEMO-0209-32,Chemical Process Principles Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,7,[],True,False
+DEMO-0209-33,Fluid Flow Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,7,"[""DEMO-0209-32""]",True,False
+DEMO-0209-34,Heat Transfer Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,7,[],True,False
+DEMO-0209-35,Mass Transfer Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,7,[],True,False
+DEMO-0209-36,Chemical Reaction Engineering Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,8,[],True,False
+DEMO-0209-37,Process Control Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,8,"[""DEMO-0209-36""]",True,False
+DEMO-0209-38,Separation Processes Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,8,[],True,False
+DEMO-0209-39,Process Safety Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,8,[],True,False
+DEMO-0209-40,Plant Design Applications and Project,DEMOM0209,Engineering,Chemical Engineering,Bachelor,3,8,[],True,False
+DEMO-0210-01,Academic Communication,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,1,[],True,False
+DEMO-0210-02,Quantitative Skills,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,1,[],True,False
+DEMO-0210-03,Research Methods,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,1,[],True,False
+DEMO-0210-04,Professional Ethics,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,1,[],True,False
+DEMO-0210-05,Digital Literacy,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,1,"[""DEMO-0210-04""]",True,False
+DEMO-0210-06,Project Skills,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,2,[],True,False
+DEMO-0210-07,Technical Writing,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,2,[],True,False
+DEMO-0210-08,Applied Mathematics,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,2,[],True,False
+DEMO-0210-09,Teamwork and Leadership,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,2,"[""DEMO-0210-08""]",True,False
+DEMO-0210-10,Workplace Skills,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,2,[],True,False
+DEMO-0210-11,Engineering Mechanics,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,3,[],True,False
+DEMO-0210-12,Engineering Drawing,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,3,[],True,False
+DEMO-0210-13,Thermodynamics,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,3,"[""DEMO-0210-12""]",True,False
+DEMO-0210-14,Fluid Mechanics,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,3,[],True,False
+DEMO-0210-15,Machine Design,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,3,[],True,False
+DEMO-0210-16,Manufacturing Processes,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,4,[],True,False
+DEMO-0210-17,Materials Engineering,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,4,"[""DEMO-0210-16""]",True,False
+DEMO-0210-18,Heat Transfer,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,4,[],True,False
+DEMO-0210-19,Control Systems,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,4,[],True,False
+DEMO-0210-20,Mechanical Systems Design,DEMOM0210,Engineering,Mechanical Engineering,Diploma,3,4,[],True,False
+DEMO-0210-21,Advanced Engineering Mechanics,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0210-22,Advanced Engineering Drawing,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0210-23,Advanced Thermodynamics,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0210-24,Advanced Fluid Mechanics,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0210-25,Advanced Machine Design,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,5,"[""DEMO-0210-24""]",True,False
+DEMO-0210-26,Advanced Manufacturing Processes,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0210-27,Advanced Materials Engineering,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0210-28,Advanced Heat Transfer,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0210-29,Advanced Control Systems,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,6,"[""DEMO-0210-28""]",True,False
+DEMO-0210-30,Advanced Mechanical Systems Design,DEMOM0210,Engineering,Mechanical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0210-31,Engineering Mechanics Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,7,[],True,False
+DEMO-0210-32,Engineering Drawing Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,7,[],True,False
+DEMO-0210-33,Thermodynamics Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,7,"[""DEMO-0210-32""]",True,False
+DEMO-0210-34,Fluid Mechanics Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,7,[],True,False
+DEMO-0210-35,Machine Design Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,7,[],True,False
+DEMO-0210-36,Manufacturing Processes Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,8,[],True,False
+DEMO-0210-37,Materials Engineering Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,8,"[""DEMO-0210-36""]",True,False
+DEMO-0210-38,Heat Transfer Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,8,[],True,False
+DEMO-0210-39,Control Systems Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,8,[],True,False
+DEMO-0210-40,Mechanical Systems Design Applications and Project,DEMOM0210,Engineering,Mechanical Engineering,Bachelor,3,8,[],True,False
+DEMO-0211-01,Academic Communication,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,1,[],True,False
+DEMO-0211-02,Quantitative Skills,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,1,[],True,False
+DEMO-0211-03,Research Methods,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,1,[],True,False
+DEMO-0211-04,Professional Ethics,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,1,[],True,False
+DEMO-0211-05,Digital Literacy,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,1,"[""DEMO-0211-04""]",True,False
+DEMO-0211-06,Project Skills,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,2,[],True,False
+DEMO-0211-07,Technical Writing,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,2,[],True,False
+DEMO-0211-08,Applied Mathematics,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,2,[],True,False
+DEMO-0211-09,Teamwork and Leadership,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,2,"[""DEMO-0211-08""]",True,False
+DEMO-0211-10,Workplace Skills,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,2,[],True,False
+DEMO-0211-11,Petroleum Fundamentals,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,3,[],True,False
+DEMO-0211-12,Reservoir Engineering,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,3,[],True,False
+DEMO-0211-13,Drilling Fundamentals,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,3,"[""DEMO-0211-12""]",True,False
+DEMO-0211-14,Production Operations,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,3,[],True,False
+DEMO-0211-15,Petroleum Geology,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,3,[],True,False
+DEMO-0211-16,Pipeline Systems,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,4,[],True,False
+DEMO-0211-17,Process Safety,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,4,"[""DEMO-0211-16""]",True,False
+DEMO-0211-18,Oil and Gas Instrumentation,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,4,[],True,False
+DEMO-0211-19,Well Testing,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,4,[],True,False
+DEMO-0211-20,Energy Operations,DEMOM0211,Engineering,Oil and Gas Engineering,Diploma,3,4,[],True,False
+DEMO-0211-21,Advanced Petroleum Fundamentals,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0211-22,Advanced Reservoir Engineering,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0211-23,Advanced Drilling Fundamentals,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0211-24,Advanced Production Operations,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0211-25,Advanced Petroleum Geology,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,5,"[""DEMO-0211-24""]",True,False
+DEMO-0211-26,Advanced Pipeline Systems,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0211-27,Advanced Process Safety,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0211-28,Advanced Oil and Gas Instrumentation,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0211-29,Advanced Well Testing,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,6,"[""DEMO-0211-28""]",True,False
+DEMO-0211-30,Advanced Energy Operations,DEMOM0211,Engineering,Oil and Gas Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0211-31,Petroleum Fundamentals Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,7,[],True,False
+DEMO-0211-32,Reservoir Engineering Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,7,[],True,False
+DEMO-0211-33,Drilling Fundamentals Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,7,"[""DEMO-0211-32""]",True,False
+DEMO-0211-34,Production Operations Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,7,[],True,False
+DEMO-0211-35,Petroleum Geology Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,7,[],True,False
+DEMO-0211-36,Pipeline Systems Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,8,[],True,False
+DEMO-0211-37,Process Safety Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,8,"[""DEMO-0211-36""]",True,False
+DEMO-0211-38,Oil and Gas Instrumentation Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,8,[],True,False
+DEMO-0211-39,Well Testing Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,8,[],True,False
+DEMO-0211-40,Energy Operations Applications and Project,DEMOM0211,Engineering,Oil and Gas Engineering,Bachelor,3,8,[],True,False
+DEMO-0212-01,Academic Communication,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,1,[],True,False
+DEMO-0212-02,Quantitative Skills,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,1,[],True,False
+DEMO-0212-03,Research Methods,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,1,[],True,False
+DEMO-0212-04,Professional Ethics,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,1,[],True,False
+DEMO-0212-05,Digital Literacy,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,1,"[""DEMO-0212-04""]",True,False
+DEMO-0212-06,Project Skills,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,2,[],True,False
+DEMO-0212-07,Technical Writing,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,2,[],True,False
+DEMO-0212-08,Applied Mathematics,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,2,[],True,False
+DEMO-0212-09,Teamwork and Leadership,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,2,"[""DEMO-0212-08""]",True,False
+DEMO-0212-10,Workplace Skills,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,2,[],True,False
+DEMO-0212-11,Circuit Analysis,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,3,[],True,False
+DEMO-0212-12,Electromagnetics,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,3,[],True,False
+DEMO-0212-13,Electrical Machines,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,3,"[""DEMO-0212-12""]",True,False
+DEMO-0212-14,Control Systems,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,3,[],True,False
+DEMO-0212-15,Digital Electronics,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,3,[],True,False
+DEMO-0212-16,Power Electronics,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,4,[],True,False
+DEMO-0212-17,Electrical Installations,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,4,"[""DEMO-0212-16""]",True,False
+DEMO-0212-18,Power Distribution,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,4,[],True,False
+DEMO-0212-19,Renewable Energy Systems,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,4,[],True,False
+DEMO-0212-20,Electrical Project,DEMOM0212,Engineering,Electrical Engineering,Diploma,3,4,[],True,False
+DEMO-0212-21,Advanced Circuit Analysis,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0212-22,Advanced Electromagnetics,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0212-23,Advanced Electrical Machines,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0212-24,Advanced Control Systems,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,5,[],True,False
+DEMO-0212-25,Advanced Digital Electronics,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,5,"[""DEMO-0212-24""]",True,False
+DEMO-0212-26,Advanced Power Electronics,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0212-27,Advanced Electrical Installations,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0212-28,Advanced Power Distribution,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0212-29,Advanced Renewable Energy Systems,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,6,"[""DEMO-0212-28""]",True,False
+DEMO-0212-30,Advanced Electrical Project,DEMOM0212,Engineering,Electrical Engineering,Advanced Diploma,3,6,[],True,False
+DEMO-0212-31,Circuit Analysis Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,7,[],True,False
+DEMO-0212-32,Electromagnetics Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,7,[],True,False
+DEMO-0212-33,Electrical Machines Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,7,"[""DEMO-0212-32""]",True,False
+DEMO-0212-34,Control Systems Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,7,[],True,False
+DEMO-0212-35,Digital Electronics Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,7,[],True,False
+DEMO-0212-36,Power Electronics Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,8,[],True,False
+DEMO-0212-37,Electrical Installations Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,8,"[""DEMO-0212-36""]",True,False
+DEMO-0212-38,Power Distribution Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,8,[],True,False
+DEMO-0212-39,Renewable Energy Systems Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,8,[],True,False
+DEMO-0212-40,Electrical Project Applications and Project,DEMOM0212,Engineering,Electrical Engineering,Bachelor,3,8,[],True,False
+DEMO-0301-01,Academic Communication,DEMOM0301,Business Studies,Accounting,Diploma,3,1,[],True,False
+DEMO-0301-02,Quantitative Skills,DEMOM0301,Business Studies,Accounting,Diploma,3,1,[],True,False
+DEMO-0301-03,Research Methods,DEMOM0301,Business Studies,Accounting,Diploma,3,1,[],True,False
+DEMO-0301-04,Professional Ethics,DEMOM0301,Business Studies,Accounting,Diploma,3,1,[],True,False
+DEMO-0301-05,Digital Literacy,DEMOM0301,Business Studies,Accounting,Diploma,3,1,"[""DEMO-0301-04""]",True,False
+DEMO-0301-06,Project Skills,DEMOM0301,Business Studies,Accounting,Diploma,3,2,[],True,False
+DEMO-0301-07,Technical Writing,DEMOM0301,Business Studies,Accounting,Diploma,3,2,[],True,False
+DEMO-0301-08,Applied Mathematics,DEMOM0301,Business Studies,Accounting,Diploma,3,2,[],True,False
+DEMO-0301-09,Teamwork and Leadership,DEMOM0301,Business Studies,Accounting,Diploma,3,2,"[""DEMO-0301-08""]",True,False
+DEMO-0301-10,Workplace Skills,DEMOM0301,Business Studies,Accounting,Diploma,3,2,[],True,False
+DEMO-0301-11,Financial Accounting,DEMOM0301,Business Studies,Accounting,Diploma,3,3,[],True,False
+DEMO-0301-12,Managerial Accounting,DEMOM0301,Business Studies,Accounting,Diploma,3,3,[],True,False
+DEMO-0301-13,Business Mathematics,DEMOM0301,Business Studies,Accounting,Diploma,3,3,"[""DEMO-0301-12""]",True,False
+DEMO-0301-14,Cost Accounting,DEMOM0301,Business Studies,Accounting,Diploma,3,3,[],True,False
+DEMO-0301-15,Auditing,DEMOM0301,Business Studies,Accounting,Diploma,3,3,[],True,False
+DEMO-0301-16,Taxation Fundamentals,DEMOM0301,Business Studies,Accounting,Diploma,3,4,[],True,False
+DEMO-0301-17,Accounting Information Systems,DEMOM0301,Business Studies,Accounting,Diploma,3,4,"[""DEMO-0301-16""]",True,False
+DEMO-0301-18,Financial Reporting,DEMOM0301,Business Studies,Accounting,Diploma,3,4,[],True,False
+DEMO-0301-19,Corporate Finance,DEMOM0301,Business Studies,Accounting,Diploma,3,4,[],True,False
+DEMO-0301-20,Budgeting,DEMOM0301,Business Studies,Accounting,Diploma,3,4,[],True,False
+DEMO-0301-21,Advanced Financial Accounting,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,5,[],True,False
+DEMO-0301-22,Advanced Managerial Accounting,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,5,[],True,False
+DEMO-0301-23,Advanced Business Mathematics,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,5,[],True,False
+DEMO-0301-24,Advanced Cost Accounting,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,5,[],True,False
+DEMO-0301-25,Advanced Auditing,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,5,"[""DEMO-0301-24""]",True,False
+DEMO-0301-26,Advanced Taxation Fundamentals,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,6,[],True,False
+DEMO-0301-27,Advanced Accounting Information Systems,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,6,[],True,False
+DEMO-0301-28,Advanced Financial Reporting,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,6,[],True,False
+DEMO-0301-29,Advanced Corporate Finance,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,6,"[""DEMO-0301-28""]",True,False
+DEMO-0301-30,Advanced Budgeting,DEMOM0301,Business Studies,Accounting,Advanced Diploma,3,6,[],True,False
+DEMO-0301-31,Financial Accounting Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,7,[],True,False
+DEMO-0301-32,Managerial Accounting Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,7,[],True,False
+DEMO-0301-33,Business Mathematics Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,7,"[""DEMO-0301-32""]",True,False
+DEMO-0301-34,Cost Accounting Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,7,[],True,False
+DEMO-0301-35,Auditing Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,7,[],True,False
+DEMO-0301-36,Taxation Fundamentals Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,8,[],True,False
+DEMO-0301-37,Accounting Information Systems Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,8,"[""DEMO-0301-36""]",True,False
+DEMO-0301-38,Financial Reporting Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,8,[],True,False
+DEMO-0301-39,Corporate Finance Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,8,[],True,False
+DEMO-0301-40,Budgeting Applications and Project,DEMOM0301,Business Studies,Accounting,Bachelor,3,8,[],True,False
+DEMO-0302-01,Academic Communication,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,1,[],True,False
+DEMO-0302-02,Quantitative Skills,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,1,[],True,False
+DEMO-0302-03,Research Methods,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,1,[],True,False
+DEMO-0302-04,Professional Ethics,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,1,[],True,False
+DEMO-0302-05,Digital Literacy,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,1,"[""DEMO-0302-04""]",True,False
+DEMO-0302-06,Project Skills,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,2,[],True,False
+DEMO-0302-07,Technical Writing,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,2,[],True,False
+DEMO-0302-08,Applied Mathematics,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,2,[],True,False
+DEMO-0302-09,Teamwork and Leadership,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,2,"[""DEMO-0302-08""]",True,False
+DEMO-0302-10,Workplace Skills,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,2,[],True,False
+DEMO-0302-11,Principles of Management,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,3,[],True,False
+DEMO-0302-12,Organizational Behavior,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,3,[],True,False
+DEMO-0302-13,Recruitment and Selection,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,3,"[""DEMO-0302-12""]",True,False
+DEMO-0302-14,Training and Development,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,3,[],True,False
+DEMO-0302-15,Performance Management,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,3,[],True,False
+DEMO-0302-16,Employment Law,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,4,[],True,False
+DEMO-0302-17,Compensation Management,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,4,"[""DEMO-0302-16""]",True,False
+DEMO-0302-18,HR Analytics,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,4,[],True,False
+DEMO-0302-19,Strategic HRM,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,4,[],True,False
+DEMO-0302-20,Workforce Planning,DEMOM0302,Business Studies,Human Resource Management,Diploma,3,4,[],True,False
+DEMO-0302-21,Advanced Principles of Management,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,5,[],True,False
+DEMO-0302-22,Advanced Organizational Behavior,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,5,[],True,False
+DEMO-0302-23,Advanced Recruitment and Selection,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,5,[],True,False
+DEMO-0302-24,Advanced Training and Development,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,5,[],True,False
+DEMO-0302-25,Advanced Performance Management,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,5,"[""DEMO-0302-24""]",True,False
+DEMO-0302-26,Advanced Employment Law,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,6,[],True,False
+DEMO-0302-27,Advanced Compensation Management,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,6,[],True,False
+DEMO-0302-28,Advanced HR Analytics,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,6,[],True,False
+DEMO-0302-29,Advanced Strategic HRM,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,6,"[""DEMO-0302-28""]",True,False
+DEMO-0302-30,Advanced Workforce Planning,DEMOM0302,Business Studies,Human Resource Management,Advanced Diploma,3,6,[],True,False
+DEMO-0302-31,Principles of Management Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,7,[],True,False
+DEMO-0302-32,Organizational Behavior Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,7,[],True,False
+DEMO-0302-33,Recruitment and Selection Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,7,"[""DEMO-0302-32""]",True,False
+DEMO-0302-34,Training and Development Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,7,[],True,False
+DEMO-0302-35,Performance Management Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,7,[],True,False
+DEMO-0302-36,Employment Law Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,8,[],True,False
+DEMO-0302-37,Compensation Management Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,8,"[""DEMO-0302-36""]",True,False
+DEMO-0302-38,HR Analytics Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,8,[],True,False
+DEMO-0302-39,Strategic HRM Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,8,[],True,False
+DEMO-0302-40,Workforce Planning Applications and Project,DEMOM0302,Business Studies,Human Resource Management,Bachelor,3,8,[],True,False
+DEMO-0303-01,Academic Communication,DEMOM0303,Business Studies,Office Management,Diploma,3,1,[],True,False
+DEMO-0303-02,Quantitative Skills,DEMOM0303,Business Studies,Office Management,Diploma,3,1,[],True,False
+DEMO-0303-03,Research Methods,DEMOM0303,Business Studies,Office Management,Diploma,3,1,[],True,False
+DEMO-0303-04,Professional Ethics,DEMOM0303,Business Studies,Office Management,Diploma,3,1,[],True,False
+DEMO-0303-05,Digital Literacy,DEMOM0303,Business Studies,Office Management,Diploma,3,1,"[""DEMO-0303-04""]",True,False
+DEMO-0303-06,Project Skills,DEMOM0303,Business Studies,Office Management,Diploma,3,2,[],True,False
+DEMO-0303-07,Technical Writing,DEMOM0303,Business Studies,Office Management,Diploma,3,2,[],True,False
+DEMO-0303-08,Applied Mathematics,DEMOM0303,Business Studies,Office Management,Diploma,3,2,[],True,False
+DEMO-0303-09,Teamwork and Leadership,DEMOM0303,Business Studies,Office Management,Diploma,3,2,"[""DEMO-0303-08""]",True,False
+DEMO-0303-10,Workplace Skills,DEMOM0303,Business Studies,Office Management,Diploma,3,2,[],True,False
+DEMO-0303-11,Office Administration,DEMOM0303,Business Studies,Office Management,Diploma,3,3,[],True,False
+DEMO-0303-12,Business Communication,DEMOM0303,Business Studies,Office Management,Diploma,3,3,[],True,False
+DEMO-0303-13,Document Management,DEMOM0303,Business Studies,Office Management,Diploma,3,3,"[""DEMO-0303-12""]",True,False
+DEMO-0303-14,Office Technology,DEMOM0303,Business Studies,Office Management,Diploma,3,3,[],True,False
+DEMO-0303-15,Business Ethics,DEMOM0303,Business Studies,Office Management,Diploma,3,3,[],True,False
+DEMO-0303-16,Meeting Management,DEMOM0303,Business Studies,Office Management,Diploma,3,4,[],True,False
+DEMO-0303-17,Customer Service,DEMOM0303,Business Studies,Office Management,Diploma,3,4,"[""DEMO-0303-16""]",True,False
+DEMO-0303-18,Records Management,DEMOM0303,Business Studies,Office Management,Diploma,3,4,[],True,False
+DEMO-0303-19,Administrative Practice,DEMOM0303,Business Studies,Office Management,Diploma,3,4,[],True,False
+DEMO-0303-20,Project Coordination,DEMOM0303,Business Studies,Office Management,Diploma,3,4,[],True,False
+DEMO-0303-21,Advanced Office Administration,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,5,[],True,False
+DEMO-0303-22,Advanced Business Communication,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,5,[],True,False
+DEMO-0303-23,Advanced Document Management,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,5,[],True,False
+DEMO-0303-24,Advanced Office Technology,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,5,[],True,False
+DEMO-0303-25,Advanced Business Ethics,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,5,"[""DEMO-0303-24""]",True,False
+DEMO-0303-26,Advanced Meeting Management,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,6,[],True,False
+DEMO-0303-27,Advanced Customer Service,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,6,[],True,False
+DEMO-0303-28,Advanced Records Management,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,6,[],True,False
+DEMO-0303-29,Advanced Administrative Practice,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,6,"[""DEMO-0303-28""]",True,False
+DEMO-0303-30,Advanced Project Coordination,DEMOM0303,Business Studies,Office Management,Advanced Diploma,3,6,[],True,False
+DEMO-0303-31,Office Administration Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,7,[],True,False
+DEMO-0303-32,Business Communication Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,7,[],True,False
+DEMO-0303-33,Document Management Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,7,"[""DEMO-0303-32""]",True,False
+DEMO-0303-34,Office Technology Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,7,[],True,False
+DEMO-0303-35,Business Ethics Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,7,[],True,False
+DEMO-0303-36,Meeting Management Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,8,[],True,False
+DEMO-0303-37,Customer Service Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,8,"[""DEMO-0303-36""]",True,False
+DEMO-0303-38,Records Management Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,8,[],True,False
+DEMO-0303-39,Administrative Practice Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,8,[],True,False
+DEMO-0303-40,Project Coordination Applications and Project,DEMOM0303,Business Studies,Office Management,Bachelor,3,8,[],True,False
+DEMO-0304-01,Academic Communication,DEMOM0304,Business Studies,E-Business,Diploma,3,1,[],True,False
+DEMO-0304-02,Quantitative Skills,DEMOM0304,Business Studies,E-Business,Diploma,3,1,[],True,False
+DEMO-0304-03,Research Methods,DEMOM0304,Business Studies,E-Business,Diploma,3,1,[],True,False
+DEMO-0304-04,Professional Ethics,DEMOM0304,Business Studies,E-Business,Diploma,3,1,[],True,False
+DEMO-0304-05,Digital Literacy,DEMOM0304,Business Studies,E-Business,Diploma,3,1,"[""DEMO-0304-04""]",True,False
+DEMO-0304-06,Project Skills,DEMOM0304,Business Studies,E-Business,Diploma,3,2,[],True,False
+DEMO-0304-07,Technical Writing,DEMOM0304,Business Studies,E-Business,Diploma,3,2,[],True,False
+DEMO-0304-08,Applied Mathematics,DEMOM0304,Business Studies,E-Business,Diploma,3,2,[],True,False
+DEMO-0304-09,Teamwork and Leadership,DEMOM0304,Business Studies,E-Business,Diploma,3,2,"[""DEMO-0304-08""]",True,False
+DEMO-0304-10,Workplace Skills,DEMOM0304,Business Studies,E-Business,Diploma,3,2,[],True,False
+DEMO-0304-11,Principles of Marketing,DEMOM0304,Business Studies,E-Business,Diploma,3,3,[],True,False
+DEMO-0304-12,E-Commerce,DEMOM0304,Business Studies,E-Business,Diploma,3,3,[],True,False
+DEMO-0304-13,Digital Business,DEMOM0304,Business Studies,E-Business,Diploma,3,3,"[""DEMO-0304-12""]",True,False
+DEMO-0304-14,Web Business Applications,DEMOM0304,Business Studies,E-Business,Diploma,3,3,[],True,False
+DEMO-0304-15,Consumer Behavior,DEMOM0304,Business Studies,E-Business,Diploma,3,3,[],True,False
+DEMO-0304-16,Digital Payments,DEMOM0304,Business Studies,E-Business,Diploma,3,4,[],True,False
+DEMO-0304-17,Business Analytics,DEMOM0304,Business Studies,E-Business,Diploma,3,4,"[""DEMO-0304-16""]",True,False
+DEMO-0304-18,Digital Marketing,DEMOM0304,Business Studies,E-Business,Diploma,3,4,[],True,False
+DEMO-0304-19,Entrepreneurship,DEMOM0304,Business Studies,E-Business,Diploma,3,4,[],True,False
+DEMO-0304-20,E-Business Strategy,DEMOM0304,Business Studies,E-Business,Diploma,3,4,[],True,False
+DEMO-0304-21,Advanced Principles of Marketing,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,5,[],True,False
+DEMO-0304-22,Advanced E-Commerce,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,5,[],True,False
+DEMO-0304-23,Advanced Digital Business,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,5,[],True,False
+DEMO-0304-24,Advanced Web Business Applications,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,5,[],True,False
+DEMO-0304-25,Advanced Consumer Behavior,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,5,"[""DEMO-0304-24""]",True,False
+DEMO-0304-26,Advanced Digital Payments,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,6,[],True,False
+DEMO-0304-27,Advanced Business Analytics,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,6,[],True,False
+DEMO-0304-28,Advanced Digital Marketing,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,6,[],True,False
+DEMO-0304-29,Advanced Entrepreneurship,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,6,"[""DEMO-0304-28""]",True,False
+DEMO-0304-30,Advanced E-Business Strategy,DEMOM0304,Business Studies,E-Business,Advanced Diploma,3,6,[],True,False
+DEMO-0304-31,Principles of Marketing Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,7,[],True,False
+DEMO-0304-32,E-Commerce Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,7,[],True,False
+DEMO-0304-33,Digital Business Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,7,"[""DEMO-0304-32""]",True,False
+DEMO-0304-34,Web Business Applications Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,7,[],True,False
+DEMO-0304-35,Consumer Behavior Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,7,[],True,False
+DEMO-0304-36,Digital Payments Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,8,[],True,False
+DEMO-0304-37,Business Analytics Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,8,"[""DEMO-0304-36""]",True,False
+DEMO-0304-38,Digital Marketing Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,8,[],True,False
+DEMO-0304-39,Entrepreneurship Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,8,[],True,False
+DEMO-0304-40,E-Business Strategy Applications and Project,DEMOM0304,Business Studies,E-Business,Bachelor,3,8,[],True,False
+DEMO-0305-01,Academic Communication,DEMOM0305,Business Studies,Marketing,Diploma,3,1,[],True,False
+DEMO-0305-02,Quantitative Skills,DEMOM0305,Business Studies,Marketing,Diploma,3,1,[],True,False
+DEMO-0305-03,Research Methods,DEMOM0305,Business Studies,Marketing,Diploma,3,1,[],True,False
+DEMO-0305-04,Professional Ethics,DEMOM0305,Business Studies,Marketing,Diploma,3,1,[],True,False
+DEMO-0305-05,Digital Literacy,DEMOM0305,Business Studies,Marketing,Diploma,3,1,"[""DEMO-0305-04""]",True,False
+DEMO-0305-06,Project Skills,DEMOM0305,Business Studies,Marketing,Diploma,3,2,[],True,False
+DEMO-0305-07,Technical Writing,DEMOM0305,Business Studies,Marketing,Diploma,3,2,[],True,False
+DEMO-0305-08,Applied Mathematics,DEMOM0305,Business Studies,Marketing,Diploma,3,2,[],True,False
+DEMO-0305-09,Teamwork and Leadership,DEMOM0305,Business Studies,Marketing,Diploma,3,2,"[""DEMO-0305-08""]",True,False
+DEMO-0305-10,Workplace Skills,DEMOM0305,Business Studies,Marketing,Diploma,3,2,[],True,False
+DEMO-0305-11,Marketing Principles,DEMOM0305,Business Studies,Marketing,Diploma,3,3,[],True,False
+DEMO-0305-12,Consumer Behavior,DEMOM0305,Business Studies,Marketing,Diploma,3,3,[],True,False
+DEMO-0305-13,Market Research,DEMOM0305,Business Studies,Marketing,Diploma,3,3,"[""DEMO-0305-12""]",True,False
+DEMO-0305-14,Digital Marketing,DEMOM0305,Business Studies,Marketing,Diploma,3,3,[],True,False
+DEMO-0305-15,Brand Management,DEMOM0305,Business Studies,Marketing,Diploma,3,3,[],True,False
+DEMO-0305-16,Sales Management,DEMOM0305,Business Studies,Marketing,Diploma,3,4,[],True,False
+DEMO-0305-17,Marketing Analytics,DEMOM0305,Business Studies,Marketing,Diploma,3,4,"[""DEMO-0305-16""]",True,False
+DEMO-0305-18,Advertising,DEMOM0305,Business Studies,Marketing,Diploma,3,4,[],True,False
+DEMO-0305-19,Integrated Marketing Communications,DEMOM0305,Business Studies,Marketing,Diploma,3,4,[],True,False
+DEMO-0305-20,Marketing Strategy,DEMOM0305,Business Studies,Marketing,Diploma,3,4,[],True,False
+DEMO-0305-21,Advanced Marketing Principles,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,5,[],True,False
+DEMO-0305-22,Advanced Consumer Behavior,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,5,[],True,False
+DEMO-0305-23,Advanced Market Research,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,5,[],True,False
+DEMO-0305-24,Advanced Digital Marketing,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,5,[],True,False
+DEMO-0305-25,Advanced Brand Management,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,5,"[""DEMO-0305-24""]",True,False
+DEMO-0305-26,Advanced Sales Management,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,6,[],True,False
+DEMO-0305-27,Advanced Marketing Analytics,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,6,[],True,False
+DEMO-0305-28,Advanced Advertising,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,6,[],True,False
+DEMO-0305-29,Advanced Integrated Marketing Communications,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,6,"[""DEMO-0305-28""]",True,False
+DEMO-0305-30,Advanced Marketing Strategy,DEMOM0305,Business Studies,Marketing,Advanced Diploma,3,6,[],True,False
+DEMO-0305-31,Marketing Principles Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,7,[],True,False
+DEMO-0305-32,Consumer Behavior Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,7,[],True,False
+DEMO-0305-33,Market Research Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,7,"[""DEMO-0305-32""]",True,False
+DEMO-0305-34,Digital Marketing Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,7,[],True,False
+DEMO-0305-35,Brand Management Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,7,[],True,False
+DEMO-0305-36,Sales Management Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,8,[],True,False
+DEMO-0305-37,Marketing Analytics Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,8,"[""DEMO-0305-36""]",True,False
+DEMO-0305-38,Advertising Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,8,[],True,False
+DEMO-0305-39,Integrated Marketing Communications Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,8,[],True,False
+DEMO-0305-40,Marketing Strategy Applications and Project,DEMOM0305,Business Studies,Marketing,Bachelor,3,8,[],True,False
+DEMO-0401-01,Academic Communication,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,1,[],True,False
+DEMO-0401-02,Quantitative Skills,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,1,[],True,False
+DEMO-0401-03,Research Methods,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,1,[],True,False
+DEMO-0401-04,Professional Ethics,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,1,[],True,False
+DEMO-0401-05,Digital Literacy,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,1,"[""DEMO-0401-04""]",True,False
+DEMO-0401-06,Project Skills,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,2,[],True,False
+DEMO-0401-07,Technical Writing,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,2,[],True,False
+DEMO-0401-08,Applied Mathematics,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,2,[],True,False
+DEMO-0401-09,Teamwork and Leadership,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,2,"[""DEMO-0401-08""]",True,False
+DEMO-0401-10,Workplace Skills,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,2,[],True,False
+DEMO-0401-11,Cell Biology,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,3,[],True,False
+DEMO-0401-12,Biochemistry,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,3,[],True,False
+DEMO-0401-13,Microbiology,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,3,"[""DEMO-0401-12""]",True,False
+DEMO-0401-14,Genetics,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,3,[],True,False
+DEMO-0401-15,Ecology,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,3,[],True,False
+DEMO-0401-16,Molecular Biology,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,4,[],True,False
+DEMO-0401-17,Biostatistics,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,4,"[""DEMO-0401-16""]",True,False
+DEMO-0401-18,Laboratory Techniques,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,4,[],True,False
+DEMO-0401-19,Immunology,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,4,[],True,False
+DEMO-0401-20,Applied Biology Project,DEMOM0401,Applied Sciences,Applied Biology,Diploma,3,4,[],True,False
+DEMO-0401-21,Advanced Cell Biology,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,5,[],True,False
+DEMO-0401-22,Advanced Biochemistry,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,5,[],True,False
+DEMO-0401-23,Advanced Microbiology,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,5,[],True,False
+DEMO-0401-24,Advanced Genetics,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,5,[],True,False
+DEMO-0401-25,Advanced Ecology,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,5,"[""DEMO-0401-24""]",True,False
+DEMO-0401-26,Advanced Molecular Biology,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,6,[],True,False
+DEMO-0401-27,Advanced Biostatistics,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,6,[],True,False
+DEMO-0401-28,Advanced Laboratory Techniques,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,6,[],True,False
+DEMO-0401-29,Advanced Immunology,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,6,"[""DEMO-0401-28""]",True,False
+DEMO-0401-30,Advanced Applied Biology Project,DEMOM0401,Applied Sciences,Applied Biology,Advanced Diploma,3,6,[],True,False
+DEMO-0401-31,Cell Biology Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,7,[],True,False
+DEMO-0401-32,Biochemistry Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,7,[],True,False
+DEMO-0401-33,Microbiology Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,7,"[""DEMO-0401-32""]",True,False
+DEMO-0401-34,Genetics Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,7,[],True,False
+DEMO-0401-35,Ecology Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,7,[],True,False
+DEMO-0401-36,Molecular Biology Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,8,[],True,False
+DEMO-0401-37,Biostatistics Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,8,"[""DEMO-0401-36""]",True,False
+DEMO-0401-38,Laboratory Techniques Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,8,[],True,False
+DEMO-0401-39,Immunology Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,8,[],True,False
+DEMO-0401-40,Applied Biology Project Applications and Project,DEMOM0401,Applied Sciences,Applied Biology,Bachelor,3,8,[],True,False
+DEMO-0402-01,Academic Communication,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,1,[],True,False
+DEMO-0402-02,Quantitative Skills,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,1,[],True,False
+DEMO-0402-03,Research Methods,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,1,[],True,False
+DEMO-0402-04,Professional Ethics,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,1,[],True,False
+DEMO-0402-05,Digital Literacy,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,1,"[""DEMO-0402-04""]",True,False
+DEMO-0402-06,Project Skills,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,2,[],True,False
+DEMO-0402-07,Technical Writing,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,2,[],True,False
+DEMO-0402-08,Applied Mathematics,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,2,[],True,False
+DEMO-0402-09,Teamwork and Leadership,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,2,"[""DEMO-0402-08""]",True,False
+DEMO-0402-10,Workplace Skills,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,2,[],True,False
+DEMO-0402-11,General Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,3,[],True,False
+DEMO-0402-12,Organic Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,3,[],True,False
+DEMO-0402-13,Analytical Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,3,"[""DEMO-0402-12""]",True,False
+DEMO-0402-14,Physical Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,3,[],True,False
+DEMO-0402-15,Instrumental Analysis,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,3,[],True,False
+DEMO-0402-16,Chemical Laboratory,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,4,[],True,False
+DEMO-0402-17,Environmental Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,4,"[""DEMO-0402-16""]",True,False
+DEMO-0402-18,Industrial Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,4,[],True,False
+DEMO-0402-19,Spectroscopy,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,4,[],True,False
+DEMO-0402-20,Applied Chemistry Project,DEMOM0402,Applied Sciences,Applied Chemistry,Diploma,3,4,[],True,False
+DEMO-0402-21,Advanced General Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,5,[],True,False
+DEMO-0402-22,Advanced Organic Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,5,[],True,False
+DEMO-0402-23,Advanced Analytical Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,5,[],True,False
+DEMO-0402-24,Advanced Physical Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,5,[],True,False
+DEMO-0402-25,Advanced Instrumental Analysis,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,5,"[""DEMO-0402-24""]",True,False
+DEMO-0402-26,Advanced Chemical Laboratory,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,6,[],True,False
+DEMO-0402-27,Advanced Environmental Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,6,[],True,False
+DEMO-0402-28,Advanced Industrial Chemistry,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,6,[],True,False
+DEMO-0402-29,Advanced Spectroscopy,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,6,"[""DEMO-0402-28""]",True,False
+DEMO-0402-30,Advanced Applied Chemistry Project,DEMOM0402,Applied Sciences,Applied Chemistry,Advanced Diploma,3,6,[],True,False
+DEMO-0402-31,General Chemistry Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,7,[],True,False
+DEMO-0402-32,Organic Chemistry Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,7,[],True,False
+DEMO-0402-33,Analytical Chemistry Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,7,"[""DEMO-0402-32""]",True,False
+DEMO-0402-34,Physical Chemistry Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,7,[],True,False
+DEMO-0402-35,Instrumental Analysis Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,7,[],True,False
+DEMO-0402-36,Chemical Laboratory Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,8,[],True,False
+DEMO-0402-37,Environmental Chemistry Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,8,"[""DEMO-0402-36""]",True,False
+DEMO-0402-38,Industrial Chemistry Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,8,[],True,False
+DEMO-0402-39,Spectroscopy Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,8,[],True,False
+DEMO-0402-40,Applied Chemistry Project Applications and Project,DEMOM0402,Applied Sciences,Applied Chemistry,Bachelor,3,8,[],True,False
+DEMO-0403-01,Academic Communication,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,1,[],True,False
+DEMO-0403-02,Quantitative Skills,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,1,[],True,False
+DEMO-0403-03,Research Methods,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,1,[],True,False
+DEMO-0403-04,Professional Ethics,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,1,[],True,False
+DEMO-0403-05,Digital Literacy,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,1,"[""DEMO-0403-04""]",True,False
+DEMO-0403-06,Project Skills,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,2,[],True,False
+DEMO-0403-07,Technical Writing,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,2,[],True,False
+DEMO-0403-08,Applied Mathematics,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,2,[],True,False
+DEMO-0403-09,Teamwork and Leadership,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,2,"[""DEMO-0403-08""]",True,False
+DEMO-0403-10,Workplace Skills,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,2,[],True,False
+DEMO-0403-11,Ecology,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,3,[],True,False
+DEMO-0403-12,Environmental Chemistry,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,3,[],True,False
+DEMO-0403-13,Environmental Monitoring,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,3,"[""DEMO-0403-12""]",True,False
+DEMO-0403-14,Water Quality,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,3,[],True,False
+DEMO-0403-15,Waste Management,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,3,[],True,False
+DEMO-0403-16,Climate Science,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,4,[],True,False
+DEMO-0403-17,Environmental Impact Assessment,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,4,"[""DEMO-0403-16""]",True,False
+DEMO-0403-18,GIS for Environment,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,4,[],True,False
+DEMO-0403-19,Environmental Policy,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,4,[],True,False
+DEMO-0403-20,Sustainability,DEMOM0403,Applied Sciences,Environmental Science,Diploma,3,4,[],True,False
+DEMO-0403-21,Advanced Ecology,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,5,[],True,False
+DEMO-0403-22,Advanced Environmental Chemistry,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,5,[],True,False
+DEMO-0403-23,Advanced Environmental Monitoring,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,5,[],True,False
+DEMO-0403-24,Advanced Water Quality,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,5,[],True,False
+DEMO-0403-25,Advanced Waste Management,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,5,"[""DEMO-0403-24""]",True,False
+DEMO-0403-26,Advanced Climate Science,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,6,[],True,False
+DEMO-0403-27,Advanced Environmental Impact Assessment,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,6,[],True,False
+DEMO-0403-28,Advanced GIS for Environment,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,6,[],True,False
+DEMO-0403-29,Advanced Environmental Policy,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,6,"[""DEMO-0403-28""]",True,False
+DEMO-0403-30,Advanced Sustainability,DEMOM0403,Applied Sciences,Environmental Science,Advanced Diploma,3,6,[],True,False
+DEMO-0403-31,Ecology Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,7,[],True,False
+DEMO-0403-32,Environmental Chemistry Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,7,[],True,False
+DEMO-0403-33,Environmental Monitoring Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,7,"[""DEMO-0403-32""]",True,False
+DEMO-0403-34,Water Quality Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,7,[],True,False
+DEMO-0403-35,Waste Management Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,7,[],True,False
+DEMO-0403-36,Climate Science Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,8,[],True,False
+DEMO-0403-37,Environmental Impact Assessment Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,8,"[""DEMO-0403-36""]",True,False
+DEMO-0403-38,GIS for Environment Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,8,[],True,False
+DEMO-0403-39,Environmental Policy Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,8,[],True,False
+DEMO-0403-40,Sustainability Applications and Project,DEMOM0403,Applied Sciences,Environmental Science,Bachelor,3,8,[],True,False
+DEMO-0501-01,Academic Communication,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,1,[],True,False
+DEMO-0501-02,Quantitative Skills,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,1,[],True,False
+DEMO-0501-03,Research Methods,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,1,[],True,False
+DEMO-0501-04,Professional Ethics,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,1,[],True,False
+DEMO-0501-05,Digital Literacy,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,1,"[""DEMO-0501-04""]",True,False
+DEMO-0501-06,Project Skills,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,2,[],True,False
+DEMO-0501-07,Technical Writing,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,2,[],True,False
+DEMO-0501-08,Applied Mathematics,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,2,[],True,False
+DEMO-0501-09,Teamwork and Leadership,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,2,"[""DEMO-0501-08""]",True,False
+DEMO-0501-10,Workplace Skills,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,2,[],True,False
+DEMO-0501-11,Human Anatomy,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,3,[],True,False
+DEMO-0501-12,Physiology,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,3,[],True,False
+DEMO-0501-13,Pharmaceutical Chemistry,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,3,"[""DEMO-0501-12""]",True,False
+DEMO-0501-14,Pharmacology,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,3,[],True,False
+DEMO-0501-15,Pharmaceutics,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,3,[],True,False
+DEMO-0501-16,Microbiology for Pharmacy,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,4,[],True,False
+DEMO-0501-17,Clinical Pharmacy,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,4,"[""DEMO-0501-16""]",True,False
+DEMO-0501-18,Pharmaceutical Calculations,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,4,[],True,False
+DEMO-0501-19,Pharmacy Practice,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,4,[],True,False
+DEMO-0501-20,Drug Information,DEMOM0501,Pharmacy,Pharmacy,Diploma,3,4,[],True,False
+DEMO-0501-21,Advanced Human Anatomy,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,5,[],True,False
+DEMO-0501-22,Advanced Physiology,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,5,[],True,False
+DEMO-0501-23,Advanced Pharmaceutical Chemistry,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,5,[],True,False
+DEMO-0501-24,Advanced Pharmacology,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,5,[],True,False
+DEMO-0501-25,Advanced Pharmaceutics,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,5,"[""DEMO-0501-24""]",True,False
+DEMO-0501-26,Advanced Microbiology for Pharmacy,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,6,[],True,False
+DEMO-0501-27,Advanced Clinical Pharmacy,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,6,[],True,False
+DEMO-0501-28,Advanced Pharmaceutical Calculations,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,6,[],True,False
+DEMO-0501-29,Advanced Pharmacy Practice,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,6,"[""DEMO-0501-28""]",True,False
+DEMO-0501-30,Advanced Drug Information,DEMOM0501,Pharmacy,Pharmacy,Advanced Diploma,3,6,[],True,False
+DEMO-0501-31,Human Anatomy Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,7,[],True,False
+DEMO-0501-32,Physiology Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,7,[],True,False
+DEMO-0501-33,Pharmaceutical Chemistry Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,7,"[""DEMO-0501-32""]",True,False
+DEMO-0501-34,Pharmacology Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,7,[],True,False
+DEMO-0501-35,Pharmaceutics Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,7,[],True,False
+DEMO-0501-36,Microbiology for Pharmacy Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,8,[],True,False
+DEMO-0501-37,Clinical Pharmacy Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,8,"[""DEMO-0501-36""]",True,False
+DEMO-0501-38,Pharmaceutical Calculations Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,8,[],True,False
+DEMO-0501-39,Pharmacy Practice Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,8,[],True,False
+DEMO-0501-40,Drug Information Applications and Project,DEMOM0501,Pharmacy,Pharmacy,Bachelor,3,8,[],True,False
+DEMO-0601-01,Academic Communication,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,1,[],True,False
+DEMO-0601-02,Quantitative Skills,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,1,[],True,False
+DEMO-0601-03,Research Methods,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,1,[],True,False
+DEMO-0601-04,Professional Ethics,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,1,[],True,False
+DEMO-0601-05,Digital Literacy,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,1,"[""DEMO-0601-04""]",True,False
+DEMO-0601-06,Project Skills,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,2,[],True,False
+DEMO-0601-07,Technical Writing,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,2,[],True,False
+DEMO-0601-08,Applied Mathematics,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,2,[],True,False
+DEMO-0601-09,Teamwork and Leadership,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,2,"[""DEMO-0601-08""]",True,False
+DEMO-0601-10,Workplace Skills,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,2,[],True,False
+DEMO-0601-11,Fashion Drawing,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,3,[],True,False
+DEMO-0601-12,Textiles,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,3,[],True,False
+DEMO-0601-13,Pattern Making,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,3,"[""DEMO-0601-12""]",True,False
+DEMO-0601-14,Garment Construction,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,3,[],True,False
+DEMO-0601-15,Fashion Illustration,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,3,[],True,False
+DEMO-0601-16,Draping,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,4,[],True,False
+DEMO-0601-17,Fashion History,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,4,"[""DEMO-0601-16""]",True,False
+DEMO-0601-18,Computer-Aided Fashion Design,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,4,[],True,False
+DEMO-0601-19,Fashion Marketing,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,4,[],True,False
+DEMO-0601-20,Collection Development,DEMOM0601,Fashion Design,Fashion Design,Diploma,3,4,[],True,False
+DEMO-0601-21,Advanced Fashion Drawing,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,5,[],True,False
+DEMO-0601-22,Advanced Textiles,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,5,[],True,False
+DEMO-0601-23,Advanced Pattern Making,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,5,[],True,False
+DEMO-0601-24,Advanced Garment Construction,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,5,[],True,False
+DEMO-0601-25,Advanced Fashion Illustration,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,5,"[""DEMO-0601-24""]",True,False
+DEMO-0601-26,Advanced Draping,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,6,[],True,False
+DEMO-0601-27,Advanced Fashion History,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,6,[],True,False
+DEMO-0601-28,Advanced Computer-Aided Fashion Design,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,6,[],True,False
+DEMO-0601-29,Advanced Fashion Marketing,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,6,"[""DEMO-0601-28""]",True,False
+DEMO-0601-30,Advanced Collection Development,DEMOM0601,Fashion Design,Fashion Design,Advanced Diploma,3,6,[],True,False
+DEMO-0601-31,Fashion Drawing Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,7,[],True,False
+DEMO-0601-32,Textiles Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,7,[],True,False
+DEMO-0601-33,Pattern Making Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,7,"[""DEMO-0601-32""]",True,False
+DEMO-0601-34,Garment Construction Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,7,[],True,False
+DEMO-0601-35,Fashion Illustration Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,7,[],True,False
+DEMO-0601-36,Draping Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,8,[],True,False
+DEMO-0601-37,Fashion History Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,8,"[""DEMO-0601-36""]",True,False
+DEMO-0601-38,Computer-Aided Fashion Design Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,8,[],True,False
+DEMO-0601-39,Fashion Marketing Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,8,[],True,False
+DEMO-0601-40,Collection Development Applications and Project,DEMOM0601,Fashion Design,Fashion Design,Bachelor,3,8,[],True,False
+DEMO-0701-01,Academic Communication,DEMOM0701,Photography,Photography,Diploma,3,1,[],True,False
+DEMO-0701-02,Quantitative Skills,DEMOM0701,Photography,Photography,Diploma,3,1,[],True,False
+DEMO-0701-03,Research Methods,DEMOM0701,Photography,Photography,Diploma,3,1,[],True,False
+DEMO-0701-04,Professional Ethics,DEMOM0701,Photography,Photography,Diploma,3,1,[],True,False
+DEMO-0701-05,Digital Literacy,DEMOM0701,Photography,Photography,Diploma,3,1,"[""DEMO-0701-04""]",True,False
+DEMO-0701-06,Project Skills,DEMOM0701,Photography,Photography,Diploma,3,2,[],True,False
+DEMO-0701-07,Technical Writing,DEMOM0701,Photography,Photography,Diploma,3,2,[],True,False
+DEMO-0701-08,Applied Mathematics,DEMOM0701,Photography,Photography,Diploma,3,2,[],True,False
+DEMO-0701-09,Teamwork and Leadership,DEMOM0701,Photography,Photography,Diploma,3,2,"[""DEMO-0701-08""]",True,False
+DEMO-0701-10,Workplace Skills,DEMOM0701,Photography,Photography,Diploma,3,2,[],True,False
+DEMO-0701-11,Photography Fundamentals,DEMOM0701,Photography,Photography,Diploma,3,3,[],True,False
+DEMO-0701-12,Camera Techniques,DEMOM0701,Photography,Photography,Diploma,3,3,[],True,False
+DEMO-0701-13,Composition,DEMOM0701,Photography,Photography,Diploma,3,3,"[""DEMO-0701-12""]",True,False
+DEMO-0701-14,Studio Lighting,DEMOM0701,Photography,Photography,Diploma,3,3,[],True,False
+DEMO-0701-15,Photo Editing,DEMOM0701,Photography,Photography,Diploma,3,3,[],True,False
+DEMO-0701-16,Visual Storytelling,DEMOM0701,Photography,Photography,Diploma,3,4,[],True,False
+DEMO-0701-17,Portrait Photography,DEMOM0701,Photography,Photography,Diploma,3,4,"[""DEMO-0701-16""]",True,False
+DEMO-0701-18,Documentary Photography,DEMOM0701,Photography,Photography,Diploma,3,4,[],True,False
+DEMO-0701-19,Commercial Photography,DEMOM0701,Photography,Photography,Diploma,3,4,[],True,False
+DEMO-0701-20,Photography Portfolio,DEMOM0701,Photography,Photography,Diploma,3,4,[],True,False
+DEMO-0701-21,Advanced Photography Fundamentals,DEMOM0701,Photography,Photography,Advanced Diploma,3,5,[],True,False
+DEMO-0701-22,Advanced Camera Techniques,DEMOM0701,Photography,Photography,Advanced Diploma,3,5,[],True,False
+DEMO-0701-23,Advanced Composition,DEMOM0701,Photography,Photography,Advanced Diploma,3,5,[],True,False
+DEMO-0701-24,Advanced Studio Lighting,DEMOM0701,Photography,Photography,Advanced Diploma,3,5,[],True,False
+DEMO-0701-25,Advanced Photo Editing,DEMOM0701,Photography,Photography,Advanced Diploma,3,5,"[""DEMO-0701-24""]",True,False
+DEMO-0701-26,Advanced Visual Storytelling,DEMOM0701,Photography,Photography,Advanced Diploma,3,6,[],True,False
+DEMO-0701-27,Advanced Portrait Photography,DEMOM0701,Photography,Photography,Advanced Diploma,3,6,[],True,False
+DEMO-0701-28,Advanced Documentary Photography,DEMOM0701,Photography,Photography,Advanced Diploma,3,6,[],True,False
+DEMO-0701-29,Advanced Commercial Photography,DEMOM0701,Photography,Photography,Advanced Diploma,3,6,"[""DEMO-0701-28""]",True,False
+DEMO-0701-30,Advanced Photography Portfolio,DEMOM0701,Photography,Photography,Advanced Diploma,3,6,[],True,False
+DEMO-0701-31,Photography Fundamentals Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,7,[],True,False
+DEMO-0701-32,Camera Techniques Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,7,[],True,False
+DEMO-0701-33,Composition Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,7,"[""DEMO-0701-32""]",True,False
+DEMO-0701-34,Studio Lighting Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,7,[],True,False
+DEMO-0701-35,Photo Editing Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,7,[],True,False
+DEMO-0701-36,Visual Storytelling Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,8,[],True,False
+DEMO-0701-37,Portrait Photography Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,8,"[""DEMO-0701-36""]",True,False
+DEMO-0701-38,Documentary Photography Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,8,[],True,False
+DEMO-0701-39,Commercial Photography Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,8,[],True,False
+DEMO-0701-40,Photography Portfolio Applications and Project,DEMOM0701,Photography,Photography,Bachelor,3,8,[],True,False

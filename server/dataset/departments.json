@@ -1,0 +1,44 @@
+[
+  {
+    "departmentId": "DEP01",
+    "department": "Information Technology",
+    "branch": "UTAS Muscat",
+    "isDemo": true
+  },
+  {
+    "departmentId": "DEP02",
+    "department": "Engineering",
+    "branch": "UTAS Muscat",
+    "isDemo": true
+  },
+  {
+    "departmentId": "DEP03",
+    "department": "Business Studies",
+    "branch": "UTAS Muscat",
+    "isDemo": true
+  },
+  {
+    "departmentId": "DEP04",
+    "department": "Applied Sciences",
+    "branch": "UTAS Muscat",
+    "isDemo": true
+  },
+  {
+    "departmentId": "DEP05",
+    "department": "Pharmacy",
+    "branch": "UTAS Muscat",
+    "isDemo": true
+  },
+  {
+    "departmentId": "DEP06",
+    "department": "Fashion Design",
+    "branch": "UTAS Muscat",
+    "isDemo": true
+  },
+  {
+    "departmentId": "DEP07",
+    "department": "Photography",
+    "branch": "UTAS Muscat",
+    "isDemo": true
+  }
+]

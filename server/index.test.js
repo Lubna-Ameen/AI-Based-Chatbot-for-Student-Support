@@ -2,6 +2,7 @@ const request = require("supertest");
 const bcrypt = require("bcrypt");
 const nodemailer = require("nodemailer");
 const crypto = require("crypto");
+const demoAcademicRecords = require("./dataset/academic_records.json");
 const {
   app,
   loadServerEnv,
@@ -16,6 +17,8 @@ const {
   AcademicAuditModel,
   AcademicSupportRequestModel,
   NotificationModel,
+  StudentSessionModel,
+  DemoAcademicRecordModel,
 } = require("./index");
 
 const originalEnv = { ...process.env };
@@ -46,10 +49,49 @@ const mockEmailDelivery = () => {
   return sendMail;
 };
 
+const studentCookie = "student_support_student_session=" + "a".repeat(64);
 describe("server API", () => {
+  beforeEach(() => {
+    jest.spyOn(StudentSessionModel, "create").mockResolvedValue({});
+    jest.spyOn(StudentSessionModel, "findOne").mockResolvedValue({ _id: "session", studentId: "authenticated-student", credentialHash: tokenHash("undefined") });
+    jest.spyOn(DemoAcademicRecordModel, "findOne").mockResolvedValue(null);
+  });
   afterEach(() => {
     jest.restoreAllMocks();
     process.env = { ...originalEnv };
+  });
+
+  test.each(["http://localhost:3000", "http://localhost:3001", "http://127.0.0.1:3001"])("student login preflight allows the local frontend %s", async (origin) => {
+    const response = await request(app).options("/login")
+      .set("Origin", origin).set("Access-Control-Request-Method", "POST")
+      .set("Access-Control-Request-Headers", "content-type");
+    expect(response.status).toBe(204);
+    expect(response.headers["access-control-allow-origin"]).toBe(origin);
+    expect(response.headers["access-control-allow-credentials"]).toBe("true");
+    expect(response.headers.vary).toContain("Origin");
+  });
+
+  test.each(["https://untrusted.example", "http://localhost:3999", "http://localhost.evil:3001"])("does not allow arbitrary frontend origins %s", async (origin) => {
+    const response = await request(app).options("/login")
+      .set("Origin", origin).set("Access-Control-Request-Method", "POST");
+    expect(response.headers["access-control-allow-origin"]).toBeUndefined();
+  });
+
+  test("port 3001 can use its student session on the dashboard API", async () => {
+    jest.spyOn(UserModel, "findOne").mockResolvedValue({ _id: "authenticated-student", email: "test@utas.edu.om", role: "student" });
+    jest.spyOn(AcademicRecordModel, "findOne").mockResolvedValue(null);
+    const response = await request(app).get("/student/me").set("Cookie", studentCookie).set("Origin", "http://localhost:3001");
+    expect(response.status).toBe(200);
+    expect(response.body.success).toBe(true);
+    expect(response.headers["access-control-allow-origin"]).toBe("http://localhost:3001");
+  });
+
+  test("login exceptions do not expose internal error details or issue a session", async () => {
+    jest.spyOn(UserModel, "findOne").mockRejectedValue(new Error("private internal detail"));
+    const response = await request(app).post("/login").send({ email: "test@utas.edu.om", password: "test-only-password" });
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ success: false, message: "Login service is temporarily unavailable. Please try again." });
+    expect(StudentSessionModel.create).not.toHaveBeenCalled();
   });
 
   test("register API responds correctly", async () => {
@@ -59,7 +101,7 @@ describe("server API", () => {
 
     const response = await request(app).post("/register").send({
       name: "Test Student",
-      email: "TEST@example.com",
+      email: "TEST@utas.edu.om",
       password: "password123",
       department: "Engineering",
       role: "admin",
@@ -68,7 +110,7 @@ describe("server API", () => {
     expect(response.status).toBe(201);
     expect(response.body).toMatchObject({
       success: true,
-      email: "test@example.com",
+      email: "test@utas.edu.om",
       user: { department: "Engineering" },
     });
     expect(saveSpy.mock.instances[0].password).not.toBe("password123");
@@ -93,25 +135,39 @@ describe("server API", () => {
     jest.spyOn(UserModel, "findOne").mockResolvedValue(student);
     jest.spyOn(UserModel, "findOneAndUpdate").mockResolvedValue({
       ...student,
-      name: "Updated Student",
       phoneNumber: "5551234567",
     });
 
-    const response = await request(app).put("/student/profile").send({
-      email: "profile-student@example.com",
-      name: "Updated Student",
+    const response = await request(app).put("/student/profile").set("Cookie", studentCookie).send({
       phoneNumber: "5551234567",
     });
 
     expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.user.name).toBe("Updated Student");
+    expect(response.body.user.name).toBe("Existing Student");
     expect(response.body.user.phoneNumber).toBe("5551234567");
     expect(UserModel.findOneAndUpdate).toHaveBeenCalledWith(
       { _id: student._id, email: "profile-student@example.com" },
-      { $set: { name: "Updated Student", phoneNumber: "5551234567" } },
+      { $set: { phoneNumber: "5551234567" } },
       { new: true, runValidators: true }
     );
+  });
+
+  test.each(["name", "studentId", "email", "program", "department", "academicYear", "role", "password", "gpa", "unknown"])("student profile rejects protected field %s", async (field) => {
+    jest.spyOn(UserModel, "findOne").mockResolvedValue({ _id: "student-1", email: "test@utas.edu.om" });
+    const update = jest.spyOn(UserModel, "findOneAndUpdate");
+    const response = await request(app).put("/student/profile").set("Cookie", studentCookie)
+      .send({ phoneNumber: "91234567", [field]: field === "email" ? "test@utas.edu.om" : "changed" });
+    expect(response.status).toBe(400);
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  test.each([null, 91234567, {}, "-------", "invalid"])("student phone rejects malformed value %p", async (phoneNumber) => {
+    jest.spyOn(UserModel, "findOne").mockResolvedValue({ _id: "student-1", email: "test@utas.edu.om" });
+    const update = jest.spyOn(UserModel, "findOneAndUpdate");
+    const response = await request(app).put("/student/profile").set("Cookie", studentCookie).send({ phoneNumber });
+    expect(response.status).toBe(400);
+    expect(update).not.toHaveBeenCalled();
   });
 
   test("student academic progress API returns verified academic metrics", async () => {
@@ -155,7 +211,7 @@ describe("server API", () => {
       lean: jest.fn().mockResolvedValue(academicRecord),
     });
 
-    const response = await request(app).get("/student/academic-progress").query({ email: "progress-student@example.com" });
+    const response = await request(app).get("/student/academic-progress").set("Cookie", studentCookie).query({ email: "progress-student@example.com" });
 
     expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
@@ -166,10 +222,35 @@ describe("server API", () => {
     expect(response.body.progress.graduationProgress).toBe(50);
   });
 
+  test.each([
+    [null, null],
+    ["Diploma", false],
+    ["Diploma", undefined],
+    ["Foundation / Entry", true],
+    ["Advanced Diploma", true],
+    ["Bachelor", true],
+  ])("returns recorded academic level separately from verification (%s, %s)", async (academicLevel, verified) => {
+    jest.spyOn(UserModel, "findOne").mockResolvedValue({ _id: "journey-student", email: "journey@example.com" });
+    jest.spyOn(AcademicRecordModel, "findOne").mockReturnValue({
+      lean: jest.fn().mockResolvedValue({ academicLevel, verified, semesters: [] }),
+    });
+    const response = await request(app).get("/student/academic-progress").set("Cookie", studentCookie).query({ email: "journey@example.com" });
+    expect(response.status).toBe(200);
+    const milestones = response.body.progress.milestones;
+    expect(milestones.map((stage) => stage.label)).toEqual(["Diploma", "Advanced Diploma", "Bachelor", "Graduation"]);
+    expect(milestones.map((stage) => stage.number)).toEqual([1, 2, 3, 4]);
+    const matchedStage = milestones.find((stage) => stage.label === academicLevel);
+    if (matchedStage) expect(matchedStage.status).toBe("current");
+    else expect(milestones.every((stage) => stage.status === "not-verified")).toBe(true);
+    expect(response.body.progress.academicLevel).toBe(academicLevel || null);
+    expect(response.body.progress.academicLevelVerified).toBe(verified === true);
+    expect(response.body.progress.academicJourneyVerified).toBe(verified === true);
+  });
+
   test("student support requests can be submitted and retrieved", async () => {
     const student = {
       _id: "support-student-id",
-      email: "support-student@example.com",
+      email: "support-student@utas.edu.om",
       name: "Support Student",
       role: "student",
       studentId: "STU-001",
@@ -177,7 +258,7 @@ describe("server API", () => {
 
     const createdRequest = {
       _id: "request-123",
-      studentEmail: "support-student@example.com",
+      studentEmail: "support-student@utas.edu.om",
       studentName: "Support Student",
       studentId: "STU-001",
       category: "Course Registration",
@@ -198,8 +279,8 @@ describe("server API", () => {
       lean: jest.fn().mockResolvedValue([createdRequest]),
     });
 
-    const submitResponse = await request(app).post("/student/support-requests").send({
-      email: "support-student@example.com",
+    const submitResponse = await request(app).post("/student/support-requests").set("Cookie", studentCookie).send({
+      email: "support-student@utas.edu.om",
       category: "Course Registration",
       subject: "Add drop request",
       priority: "Medium",
@@ -207,7 +288,7 @@ describe("server API", () => {
       message: "I need guidance on the registration form for the next semester.",
     });
 
-    const listResponse = await request(app).get("/student/support-requests").query({ email: "support-student@example.com" });
+    const listResponse = await request(app).get("/student/support-requests").set("Cookie", studentCookie).query({ email: "support-student@utas.edu.om" });
 
     expect(submitResponse.status).toBe(201);
     expect(submitResponse.body.success).toBe(true);
@@ -216,7 +297,7 @@ describe("server API", () => {
     expect(listResponse.body.requests[0].category).toBe("Course Registration");
   });
 
-  test("admin support status changes create a notification and the student can retrieve it", async () => {
+  test.each(["Email", "Phone", "Portal message"])("admin support status changes preserve %s contact and create a student notification", async (preferredContact) => {
     const studentEmail = "notification-student@example.com";
     const createdNotification = {
       _id: "notification-123",
@@ -237,6 +318,7 @@ describe("server API", () => {
       studentEmail,
       studentId: "STU-1001",
       studentName: "Notification Student",
+      preferredContact,
       subject: "Register for next semester",
       status: "In Progress",
     };
@@ -276,9 +358,11 @@ describe("server API", () => {
       adminNotes: "Approved by advisor.",
     });
 
-    const listResponse = await request(app).get("/student/notifications").query({ email: studentEmail });
+    const listResponse = await request(app).get("/student/notifications").set("Cookie", studentCookie).query({ email: studentEmail });
 
     expect(statusResponse.status).toBe(200);
+    expect(statusResponse.body.request.preferredContact).toBe(preferredContact);
+    expect(AcademicSupportRequestModel.findByIdAndUpdate.mock.calls[0][1].$set).not.toHaveProperty("preferredContact");
     expect(NotificationModel.create).toHaveBeenCalledWith(expect.objectContaining({
       studentEmail,
       subject: "Register for next semester",
@@ -305,6 +389,8 @@ describe("server API", () => {
 
     const academicRecord = {
       studentId: "chatbot-student-id",
+      verified: true,
+      studyPlanVerified: true,
       academicLevel: "Level 3",
       semesters: [
         { semester: "Semester 1", semesterGPA: 3.7, cgpa: 3.7, courses: [{ courseCode: "CS101", creditHours: 3, status: "completed" }, { courseCode: "CS102", creditHours: 4, status: "completed" }] },
@@ -316,17 +402,17 @@ describe("server API", () => {
     jest.spyOn(UserModel, "findOne").mockResolvedValue(student);
     jest.spyOn(AcademicRecordModel, "findOne").mockResolvedValue(academicRecord);
 
-    const cgpaResponse = await request(app).post("/student/chatbot").send({
+    const cgpaResponse = await request(app).post("/student/chatbot").set("Cookie", studentCookie).send({
       email: "chatbot-student@example.com",
       question: "What is my current CGPA?",
     });
 
-    const creditsResponse = await request(app).post("/student/chatbot").send({
+    const creditsResponse = await request(app).post("/student/chatbot").set("Cookie", studentCookie).send({
       email: "chatbot-student@example.com",
       question: "How many credits have I completed?",
     });
 
-    const remainingResponse = await request(app).post("/student/chatbot").send({
+    const remainingResponse = await request(app).post("/student/chatbot").set("Cookie", studentCookie).send({
       email: "chatbot-student@example.com",
       question: "What courses do I have remaining?",
     });
@@ -353,7 +439,7 @@ describe("server API", () => {
     jest.spyOn(UserModel, "findOne").mockResolvedValue(student);
     jest.spyOn(AcademicRecordModel, "findOne").mockResolvedValue(null);
 
-    const response = await request(app).post("/student/chatbot").send({
+    const response = await request(app).post("/student/chatbot").set("Cookie", studentCookie).send({
       email: "missing-data@example.com",
       question: "What is my semester GPA?",
     });
@@ -365,12 +451,12 @@ describe("server API", () => {
   test("register API requires a supported student department", async () => {
     const missingDepartmentResponse = await request(app).post("/register").send({
       name: "Test Student",
-      email: "missing-department@example.com",
+      email: "missing-department@utas.edu.om",
       password: "password123",
     });
     const invalidDepartmentResponse = await request(app).post("/register").send({
       name: "Test Student",
-      email: "invalid-department@example.com",
+      email: "invalid-department@utas.edu.om",
       password: "password123",
       department: "Other",
     });
@@ -584,13 +670,14 @@ describe("server API", () => {
   test("login API responds correctly", async () => {
     const hashedPassword = await bcrypt.hash("password123", 10);
     const findSpy = jest.spyOn(UserModel, "findOne").mockResolvedValue({
-      email: "test@example.com",
+      _id: "student-1",
+      email: "test@utas.edu.om",
       password: hashedPassword,
       isVerified: false,
     });
 
     const response = await request(app).post("/login").send({
-      email: "TEST@example.com",
+      email: "TEST@utas.edu.om",
       password: "password123",
     });
 
@@ -599,19 +686,45 @@ describe("server API", () => {
       success: true,
       message: "Login Successful",
     });
+    const sessionCookie = response.headers["set-cookie"].find((cookie) => cookie.startsWith("student_support_student_session="));
+    expect(sessionCookie).toMatch(/HttpOnly/);
+    expect(sessionCookie).toMatch(/SameSite=Lax/);
+    const token = sessionCookie.split(";")[0].split("=")[1];
+    expect(StudentSessionModel.create).toHaveBeenCalledWith(expect.objectContaining({ tokenHash: tokenHash(token), studentId: "student-1", credentialHash: tokenHash(hashedPassword) }));
     const lookup = findSpy.mock.calls[0][0];
-    expect(lookup.$and[0]).toEqual({ role: { $ne: "admin" } });
-    const emailCondition = lookup.$and[1].$or.find((condition) => condition.email);
-    expect(emailCondition.email).toEqual({
-      $regex: "^test@example\\.com$",
+    expect(lookup.role).toEqual({ $ne: "admin" });
+    expect(lookup.email).toEqual({
+      $regex: "^test@utas\\.edu\\.om$",
       $options: "i",
     });
+  });
+
+  test("student login rejects an invalid bcrypt password without changing the account or issuing a session", async () => {
+    const hashedPassword = await bcrypt.hash("existing-test-password", 10);
+    jest.spyOn(UserModel, "findOne").mockResolvedValue({
+      _id: "student-1",
+      email: "test@utas.edu.om",
+      password: hashedPassword,
+      role: "student",
+    });
+    const updateSpy = jest.spyOn(UserModel, "updateOne");
+
+    const response = await request(app).post("/login").send({
+      email: "test@utas.edu.om",
+      password: "incorrect-test-password",
+    });
+
+    expect(response.status).toBe(401);
+    expect(response.body).toEqual({ success: false, message: "Invalid Password" });
+    expect(response.headers["set-cookie"]).toBeUndefined();
+    expect(StudentSessionModel.create).not.toHaveBeenCalled();
+    expect(updateSpy).not.toHaveBeenCalled();
   });
 
   test("login accepts and upgrades legacy plain-text password", async () => {
     jest.spyOn(UserModel, "findOne").mockResolvedValue({
       _id: "student-1",
-      email: "test@example.com",
+      email: "test@utas.edu.om",
       password: "password123",
       isVerified: false,
     });
@@ -621,7 +734,7 @@ describe("server API", () => {
     });
 
     const response = await request(app).post("/login").send({
-      email: "TEST@example.com",
+      email: "TEST@utas.edu.om",
       password: "password123",
     });
 
@@ -1003,6 +1116,52 @@ describe("server API", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers["content-type"]).toContain("application/pdf");
-    expect(response.text || response.body.toString()).toContain("%PDF-1.4");
+    const pdf = response.text || response.body.toString("ascii");
+    expect(pdf).toContain("%PDF-1.4");
+    expect(pdf).toContain("Verified academic records: 1");
+    expect(pdf).toContain("Average CGPA: 3.2");
+    expect(pdf).toContain("UTAS-1 | Test Student");
+    expect(AcademicRecordModel.find).toHaveBeenCalledWith({ verified: true });
+  });
+
+  test("demo report metadata uses the latest available explicit bundled dataset periods", async () => {
+    mockAuthenticatedAdmin();
+    const response = await authenticateAdminRequest(request(app).get("/admin/reports/demo-period"));
+    expect(response.status).toBe(200);
+    expect(response.body).toMatchObject({
+      available: true,
+      source: "Bundled synthetic demo dataset",
+      verification: "DEMO / unverified; not official academic data",
+      latestSemester: { semester: "Fall 2026", academicYear: "2026/2027" },
+      latestAcademicYear: "2026/2027",
+      semesterRecordCount: 174,
+      yearlyRecordCount: 174,
+    });
+  });
+
+  test.each([
+    ["semester", "Fall 2026", "application/pdf", "admin-demo-semester-report.pdf"],
+    ["yearly", "2026/2027", "application/pdf", "admin-demo-yearly-report.pdf"],
+  ])("%s report generates a clearly labeled DEMO PDF for the latest dataset period", async (type, period, contentType, filename) => {
+    mockAuthenticatedAdmin();
+    const response = await authenticateAdminRequest(
+      request(app).get(`/admin/reports/demo-period.pdf?type=${type}`)
+    );
+    const pdf = response.text || response.body.toString("ascii");
+    const rows = demoAcademicRecords.filter((record) => type === "semester"
+      ? record.semester === "Fall 2026" && record.academicYear === "2026/2027"
+      : record.academicYear === "2026/2027");
+    const semesters = [...new Set(rows.map((record) => record.semester))].sort();
+    expect(response.status).toBe(200);
+    expect(response.headers["content-type"]).toContain(contentType);
+    expect(response.headers["content-disposition"]).toContain(filename);
+    expect(pdf).toContain("%PDF-1.4");
+    expect(pdf).toContain("DEMO / UNVERIFIED DATA - NOT OFFICIAL ACADEMIC RECORDS");
+    expect(pdf).toContain(period);
+    expect(pdf).toContain("Matching semesters included: " + semesters.join(", "));
+    expect(pdf).toContain("Student records included: " + rows.length);
+    expect(pdf).toContain("Average DEMO CGPA:");
+    for (const row of rows) expect(pdf).toContain(row.studentId + " |");
+    expect((pdf.match(/\(26[SJ]\d{5} \|/g) || []).length).toBe(rows.length);
   });
 });

@@ -1,0 +1,14 @@
+
+# LOCAL DEVELOPMENT ONLY: plaintext temporary demo passwords
+/server/database/demo_credentials.csv
+/server/database/demo_credentials.csv.*
+
+/server/database/demo_provisioning_report.json
+
+/server/.npm-cache/
+
+# Dependencies are restored from the lockfiles.
+**/node_modules/
+# Private, recoverable demo credential migration backups
+/server/database/demo_credential_migration_*/
+/server/database/demo_credentials.csv.migration.tmp

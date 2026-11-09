@@ -1,0 +1,102 @@
+{
+  "demoStudentId": "DEMO2600006",
+  "engine": "local-academic-advisor-v2",
+  "loginVerified": true,
+  "academicRecordUnchanged": true,
+  "credentialChanges": 0,
+  "academicWrites": 0,
+  "answers": [
+    {
+      "question": "I failed Database Systems",
+      "engine": "local-academic-advisor-v2",
+      "analysis": {
+        "concern": "reported course failure",
+        "courses": [
+          {
+            "courseCode": "DEMO-0101-13",
+            "courseName": "Database Systems",
+            "latestStatus": "failed",
+            "failedAttempts": 1,
+            "requiredInPlan": true,
+            "directDependents": [],
+            "downstreamDependents": []
+          }
+        ],
+        "followUpQuestions": [
+          "Which topics or assessment tasks in Database Systems did you struggle with most?"
+        ],
+        "studentReportIsVerifiedRecord": false
+      },
+      "answer": "Data source: DEMO ? NOT OFFICIALLY VERIFIED.\n\nYour concern: reported course failure. I will separate what you report from what the available academic record confirms.\n\nStudent-reported concern: DEMO-0101-13 - Database Systems did not go well. This report does not change your grades or transcript.\n\nRecord finding: DEMO-0101-13 - Database Systems is failed (grade F). 1 failed attempt(s) appear in the available transcript.\n\nDEMO-0101-13 - Database Systems remains an uncompleted requirement in the recorded plan. A required course normally needs to be completed or formally substituted before degree requirements can be cleared; no substitution is assumed here.\n\nNo downstream prerequisite link to DEMO-0101-13 was found in the available plan. This does not establish course availability or prove that no missing prerequisite rule exists.\n\nPractical next step for DEMO-0101-13: check when a retake is offered and whether its prerequisites are satisfied. Prioritize it because it is a recorded failed course. Request feedback on the last assessment, keep an error log, and reserve two focused revision sessions each week before adding a heavier workload.\n\nAn uncompleted required course may affect progression if your approved level rules require it. An official progression decision needs the applicable verified policy; a failed grade alone does not establish that decision.\n\nTo help you decide the next step: Which topics or assessment tasks in Database Systems did you struggle with most?"
+    },
+    {
+      "question": "Will this delay my graduation?",
+      "engine": "local-academic-advisor-v2",
+      "analysis": {
+        "concern": "graduation timing",
+        "courses": [
+          {
+            "courseCode": "DEMO-0101-13",
+            "courseName": "Database Systems",
+            "latestStatus": "failed",
+            "failedAttempts": 1,
+            "requiredInPlan": true,
+            "directDependents": [],
+            "downstreamDependents": []
+          }
+        ],
+        "followUpQuestions": [
+          "What graduation term are you aiming for, and do you know when the required retake is next offered?"
+        ],
+        "studentReportIsVerifiedRecord": false
+      },
+      "answer": "Data source: DEMO ? NOT OFFICIALLY VERIFIED.\n\nYour concern: graduation timing. I will separate what you report from what the available academic record confirms.\n\nRecord finding: DEMO-0101-13 - Database Systems is failed (grade F). 1 failed attempt(s) appear in the available transcript.\n\nDEMO-0101-13 - Database Systems remains an uncompleted requirement in the recorded plan. A required course normally needs to be completed or formally substituted before degree requirements can be cleared; no substitution is assumed here.\n\nNo downstream prerequisite link to DEMO-0101-13 was found in the available plan. This does not establish course availability or prove that no missing prerequisite rule exists.\n\nPractical next step for DEMO-0101-13: check when a retake is offered and whether its prerequisites are satisfied. Prioritize it because it is a recorded failed course. Request feedback on the last assessment, keep an error log, and reserve two focused revision sessions each week before adding a heavier workload.\n\nAn uncompleted required course may affect progression if your approved level rules require it. An official progression decision needs the applicable verified policy; a failed grade alone does not establish that decision.\n\nThe full recorded plan has 7 uncompleted course(s), totaling 21 credits. These are synthetic demo requirements, not an official graduation decision.\n\nA graduation delay cannot be confirmed from a failure or credit total alone. It depends on retake dates, course offerings, prerequisite chains, the permitted load and all approved graduation requirements; those scheduling details are not available.\n\nTo help you decide the next step: What graduation term are you aiming for, and do you know when the required retake is next offered?\n\nUse Need Academic Support below to transfer the unresolved question to the existing support form. Review the request before submitting it."
+    },
+    {
+      "question": "What should I do next semester?",
+      "engine": "local-academic-advisor-v2",
+      "analysis": {
+        "concern": "course priorities and next-semester planning",
+        "courses": [
+          {
+            "courseCode": "DEMO-0101-13",
+            "courseName": "Database Systems",
+            "latestStatus": "failed",
+            "failedAttempts": 1,
+            "requiredInPlan": true,
+            "directDependents": [],
+            "downstreamDependents": []
+          }
+        ],
+        "followUpQuestions": [
+          "Which of these courses are offered next semester, and how much weekly study time can you set aside?"
+        ],
+        "studentReportIsVerifiedRecord": false
+      },
+      "answer": "Data source: DEMO ? NOT OFFICIALLY VERIFIED.\n\nYour concern: course priorities and next-semester planning. I will separate what you report from what the available academic record confirms.\n\nRecord finding: DEMO-0101-13 - Database Systems is failed (grade F). 1 failed attempt(s) appear in the available transcript.\n\nDEMO-0101-13 - Database Systems remains an uncompleted requirement in the recorded plan. A required course normally needs to be completed or formally substituted before degree requirements can be cleared; no substitution is assumed here.\n\nNo downstream prerequisite link to DEMO-0101-13 was found in the available plan. This does not establish course availability or prove that no missing prerequisite rule exists.\n\nPractical next step for DEMO-0101-13: check when a retake is offered and whether its prerequisites are satisfied. Prioritize it because it is a recorded failed course. Request feedback on the last assessment, keep an error log, and reserve two focused revision sessions each week before adding a heavier workload.\n\nAn uncompleted required course may affect progression if your approved level rules require it. An official progression decision needs the applicable verified policy; a failed grade alone does not establish that decision.\n\nProvisional next-semester candidates from your plan:\nDEMO-0101-10 - Workplace Skills: retake a recorded failed course; its recorded prerequisites are completed.\nDEMO-0101-13 - Database Systems: retake a recorded failed course; its recorded prerequisites are completed.\nDEMO-0101-14 - Data Structures: retake a recorded failed course; its recorded prerequisites are completed.\nDEMO-0101-34 - Data Structures Applications and Project: retake a recorded failed course; its recorded prerequisites are completed.\nDEMO-0101-36 - Software Testing Applications and Project: retake a recorded failed course; its recorded prerequisites are completed.\n\nConfirm the offering, timetable, credit load and advisor approval before registering. Candidates exclude already completed and currently registered courses; prerequisites and synthetic level restrictions are respected.\n\nTo help you decide the next step: Which of these courses are offered next semester, and how much weekly study time can you set aside?"
+    },
+    {
+      "question": "SQL joins and normalization confuse me",
+      "engine": "local-academic-advisor-v2",
+      "analysis": {
+        "concern": "student-reported difficult topics",
+        "courses": [
+          {
+            "courseCode": "DEMO-0101-13",
+            "courseName": "Database Systems",
+            "latestStatus": "failed",
+            "failedAttempts": 1,
+            "requiredInPlan": true,
+            "directDependents": [],
+            "downstreamDependents": []
+          }
+        ],
+        "followUpQuestions": [
+          "Can you share one practice question and your attempted solution, or upload the feedback PDF, so we can investigate the specific mistake?"
+        ],
+        "studentReportIsVerifiedRecord": false
+      },
+      "answer": "Data source: DEMO ? NOT OFFICIALLY VERIFIED.\n\nYour concern: student-reported difficult topics. I will separate what you report from what the available academic record confirms.\n\nRecord finding: DEMO-0101-13 - Database Systems is failed (grade F). 1 failed attempt(s) appear in the available transcript.\n\nDEMO-0101-13 - Database Systems remains an uncompleted requirement in the recorded plan. A required course normally needs to be completed or formally substituted before degree requirements can be cleared; no substitution is assumed here.\n\nNo downstream prerequisite link to DEMO-0101-13 was found in the available plan. This does not establish course availability or prove that no missing prerequisite rule exists.\n\nPractical next step for DEMO-0101-13: check when a retake is offered and whether its prerequisites are satisfied. Prioritize it because it is a recorded failed course. Request feedback on the last assessment, keep an error log, and reserve two focused revision sessions each week before adding a heavier workload.\n\nAn uncompleted required course may affect progression if your approved level rules require it. An official progression decision needs the applicable verified policy; a failed grade alone does not establish that decision.\n\nYou identified these topics as difficult; this is student-reported evidence, not an automated diagnosis from your grades.\n\nFor SQL and joins, build two small tables, predict the rows produced by INNER and LEFT JOIN, then run each query and explain differences. Practise SELECT, filtering and grouping separately before combining them. Bring one query and its expected output to your instructor.\n\nFor normalization, identify a table's key and functional dependencies, describe an insertion or update anomaly, and decompose it step by step into 1NF, 2NF and 3NF. Explain why the decomposition preserves the intended relationships, then check your work against a worked example.\n\nTo help you decide the next step: Can you share one practice question and your attempted solution, or upload the feedback PDF, so we can investigate the specific mistake?"
+    }
+  ]
+}

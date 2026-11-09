@@ -1,0 +1,23 @@
+{
+  "datasetName": "UTAS Muscat Synthetic Student Support Dataset",
+  "version": "1.0",
+  "created": "2026-11-03",
+  "isDemo": true,
+  "verified": false,
+  "branch": "UTAS Muscat",
+  "departmentsCount": 7,
+  "majorCount": 29,
+  "studentsCount": 174,
+  "coursesCount": 1160,
+  "transcriptRecordsCount": 4847,
+  "officialCurricula": false,
+  "officialStudentRecords": false,
+  "studentEmailsAreFictional": true,
+  "noAuthenticationEnabled": true,
+  "availableLevels": [
+    "Diploma",
+    "Advanced Diploma",
+    "Bachelor"
+  ],
+  "dataUse": "testing UI, aggregation and data pipelines only; not real records or approved curriculum"
+}

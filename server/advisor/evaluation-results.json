@@ -1,0 +1,177 @@
+{
+  "method": "Held-out authored English single-intent questions; exact intent-set match",
+  "total": 120,
+  "correct": 103,
+  "accuracy": 0.8583333333333333,
+  "perIntent": {
+    "gpa": {
+      "correct": 10,
+      "total": 10
+    },
+    "retake": {
+      "correct": 9,
+      "total": 10
+    },
+    "registration": {
+      "correct": 10,
+      "total": 10
+    },
+    "progression": {
+      "correct": 8,
+      "total": 10
+    },
+    "graduation": {
+      "correct": 9,
+      "total": 10
+    },
+    "scenario": {
+      "correct": 6,
+      "total": 10
+    },
+    "workload": {
+      "correct": 8,
+      "total": 10
+    },
+    "attendance": {
+      "correct": 9,
+      "total": 10
+    },
+    "warnings": {
+      "correct": 10,
+      "total": 10
+    },
+    "study": {
+      "correct": 5,
+      "total": 10
+    },
+    "prediction": {
+      "correct": 10,
+      "total": 10
+    },
+    "document": {
+      "correct": 9,
+      "total": 10
+    }
+  },
+  "mistakes": [
+    {
+      "question": "I flunked two modules and need a recovery plan",
+      "expected": "retake",
+      "actual": [
+        "retake",
+        "registration"
+      ]
+    },
+    {
+      "question": "Can I move up to the next level?",
+      "expected": "progression",
+      "actual": []
+    },
+    {
+      "question": "Is a CGPA of 2.3 enough to advance?",
+      "expected": "progression",
+      "actual": [
+        "gpa"
+      ]
+    },
+    {
+      "question": "How soon can I complete my study plan?",
+      "expected": "graduation",
+      "actual": []
+    },
+    {
+      "question": "What if I fail another required subject?",
+      "expected": "scenario",
+      "actual": [
+        "retake"
+      ]
+    },
+    {
+      "question": "Could I graduate if I pass eighteen more credits?",
+      "expected": "scenario",
+      "actual": [
+        "graduation"
+      ]
+    },
+    {
+      "question": "Assume I pass 15 credits can I graduate?",
+      "expected": "scenario",
+      "actual": [
+        "graduation"
+      ]
+    },
+    {
+      "question": "How would two high grades change my GPA?",
+      "expected": "scenario",
+      "actual": [
+        "gpa"
+      ]
+    },
+    {
+      "question": "Help decide my academic workload",
+      "expected": "workload",
+      "actual": [
+        "gpa"
+      ]
+    },
+    {
+      "question": "Should I take fewer modules while repeating courses?",
+      "expected": "workload",
+      "actual": [
+        "retake"
+      ]
+    },
+    {
+      "question": "What absence data is stored for my courses?",
+      "expected": "attendance",
+      "actual": [
+        "registration"
+      ]
+    },
+    {
+      "question": "Suggest ways to revise for a hard exam",
+      "expected": "study",
+      "actual": [
+        "assessment"
+      ]
+    },
+    {
+      "question": "How can I remember concepts better?",
+      "expected": "study",
+      "actual": [
+        "attendance"
+      ]
+    },
+    {
+      "question": "I feel worried about my university exams",
+      "expected": "study",
+      "actual": [
+        "assessment"
+      ]
+    },
+    {
+      "question": "Suggest study techniques for my exams",
+      "expected": "study",
+      "actual": [
+        "assessment"
+      ]
+    },
+    {
+      "question": "I feel overwhelmed by exam preparation",
+      "expected": "study",
+      "actual": [
+        "assessment"
+      ]
+    },
+    {
+      "question": "The PDF is scanned can you read it?",
+      "expected": "document",
+      "actual": []
+    }
+  ],
+  "limitations": [
+    "Small developer-authored evaluation, not an independently validated benchmark.",
+    "Not a language model; lexical generalization is limited and likelihood margins are not calibrated confidence.",
+    "Multi-turn, calculation, document and privacy behaviors are tested separately; this metric only measures intent classification."
+  ]
+}

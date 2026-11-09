@@ -1,0 +1,176 @@
+[
+  {
+    "majorId": "DEMOM0101",
+    "department": "Information Technology",
+    "major": "Software Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0102",
+    "department": "Information Technology",
+    "major": "Information Systems",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0103",
+    "department": "Information Technology",
+    "major": "Database",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0104",
+    "department": "Information Technology",
+    "major": "Networking",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0105",
+    "department": "Information Technology",
+    "major": "Internet and E-Security",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0106",
+    "department": "Information Technology",
+    "major": "Data Science and Artificial Intelligence",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0201",
+    "department": "Engineering",
+    "major": "Architectural Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0202",
+    "department": "Engineering",
+    "major": "Civil Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0203",
+    "department": "Engineering",
+    "major": "Land Surveying",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0204",
+    "department": "Engineering",
+    "major": "Quantity Surveying",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0205",
+    "department": "Engineering",
+    "major": "Computer Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0206",
+    "department": "Engineering",
+    "major": "Electrical Power Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0207",
+    "department": "Engineering",
+    "major": "Electronics and Communications Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0208",
+    "department": "Engineering",
+    "major": "Air Conditioning and Refrigeration",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0209",
+    "department": "Engineering",
+    "major": "Chemical Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0210",
+    "department": "Engineering",
+    "major": "Mechanical Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0211",
+    "department": "Engineering",
+    "major": "Oil and Gas Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0212",
+    "department": "Engineering",
+    "major": "Electrical Engineering",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0301",
+    "department": "Business Studies",
+    "major": "Accounting",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0302",
+    "department": "Business Studies",
+    "major": "Human Resource Management",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0303",
+    "department": "Business Studies",
+    "major": "Office Management",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0304",
+    "department": "Business Studies",
+    "major": "E-Business",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0305",
+    "department": "Business Studies",
+    "major": "Marketing",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0401",
+    "department": "Applied Sciences",
+    "major": "Applied Biology",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0402",
+    "department": "Applied Sciences",
+    "major": "Applied Chemistry",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0403",
+    "department": "Applied Sciences",
+    "major": "Environmental Science",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0501",
+    "department": "Pharmacy",
+    "major": "Pharmacy",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0601",
+    "department": "Fashion Design",
+    "major": "Fashion Design",
+    "isDemo": true
+  },
+  {
+    "majorId": "DEMOM0701",
+    "department": "Photography",
+    "major": "Photography",
+    "isDemo": true
+  }
+]

@@ -1,3 +1,8 @@
+const { isUtasStudentEmail, STUDENT_EMAIL_MESSAGE } = require("../client/src/utils/studentEmail");
+const { buildAcademicView } = require("./studentAcademics");
+const createStudentAuth = require("./studentAuth");
+const loadStudentProfileOptions = require("./studentProfileOptions");
+const { isAcademicYear, isPhoneNumber } = require("../client/src/utils/profileValidation");
 
 const express = require("express");
 const cors = require("cors");
@@ -26,15 +31,25 @@ const PORT = process.env.PORT || 3002;
 
 mongoose.set("bufferCommands", false);
 
+// React's development server offers port 3001 when 3000 is already occupied.
+// Keep an explicit allowlist, including for credentialed student dashboard calls.
+const defaultClientOrigins = ["http://localhost:3000", "http://127.0.0.1:3000"];
+if (process.env.NODE_ENV !== "production") {
+  defaultClientOrigins.push("http://localhost:3001", "http://127.0.0.1:3001");
+}
 const allowedClientOrigins = new Set(
-  (process.env.CLIENT_ORIGINS || "http://localhost:3000,http://127.0.0.1:3000")
+  (process.env.CLIENT_ORIGINS || defaultClientOrigins.join(","))
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean)
 );
 
 app.use(cors({
-  origin: (origin, callback) => callback(null, !origin || allowedClientOrigins.has(origin)),
+  origin: (origin, callback) => {
+    const allowed = !origin || allowedClientOrigins.has(origin);
+    if (!allowed) console.warn("[cors] Browser origin rejected. Check CLIENT_ORIGINS.");
+    callback(null, allowed);
+  },
   credentials: true,
 }));
 app.use(express.json());
@@ -106,6 +121,11 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
   },
+});
+userSchema.add({
+  isDemo: { type: Boolean, default: false },
+  demoDatasetStudentId: { type: String, default: "" },
+  demoAccountSource: { type: String, default: "" },
 });
 const studentDepartments = [
   "Business Studies",
@@ -227,6 +247,7 @@ const academicSupportRequestSchema = new mongoose.Schema({
   },
   subject: { type: String, required: true, trim: true, maxlength: 140 },
   priority: { type: String, enum: ["Low", "Medium", "High"], default: "Medium" },
+  // Legacy contact values remain valid for existing records; new submissions are Email-only below.
   preferredContact: { type: String, enum: ["Email", "Portal message", "Phone"], default: "Email" },
   message: { type: String, required: true, trim: true, maxlength: 2000 },
   status: {
@@ -260,6 +281,26 @@ const academicRecordSchema = new mongoose.Schema({
   academicWarnings: { type: [academicWarningSchema], default: [] },
   updatedAt: { type: Date, default: Date.now },
 });
+academicRecordSchema.add({
+  sourceKind: { type: String, enum: ["academic-record", "demo"], default: "academic-record" },
+  sourceName: { type: String, default: "", maxlength: 200 },
+  completedStages: { type: [String], default: [] },
+});
+const demoAcademicRecordSchema = academicRecordSchema.clone();
+demoAcademicRecordSchema.add({ demoSnapshot: {
+  academicYear: { type: String, maxlength: 40 },
+  attendancePercentage: { type: Number, min: 0, max: 100 },
+  englishRequirementMet: { type: Boolean },
+  warningMessages: { type: [String], default: [] },
+  eligibilityIsOfficialDecision: { type: Boolean, default: false },
+  riskBandIsModelPrediction: { type: Boolean, default: false },
+}, datasetStudentId: { type: String, required: true }, importHash: { type: String, required: true } });
+const studentSessionSchema = new mongoose.Schema({
+  tokenHash: { type: String, required: true, unique: true },
+  studentId: { type: mongoose.Schema.Types.ObjectId, ref: "users", required: true },
+  credentialHash: { type: String, required: true },
+  expiresAt: { type: Date, required: true, index: { expires: 0 } },
+});
 const academicAuditSchema = new mongoose.Schema({
   adminEmail: { type: String, required: true, lowercase: true, trim: true },
   studentId: { type: mongoose.Schema.Types.ObjectId, ref: "users", required: true },
@@ -287,6 +328,9 @@ const AcademicSupportRequestModel =
   mongoose.models.academic_support_requests || mongoose.model("academic_support_requests", academicSupportRequestSchema);
 const NotificationModel =
   mongoose.models.student_notifications || mongoose.model("student_notifications", notificationSchema);
+
+const StudentSessionModel = mongoose.models.student_sessions || mongoose.model("student_sessions", studentSessionSchema);
+const DemoAcademicRecordModel = mongoose.models.academic_demo_records || mongoose.model("academic_demo_records", demoAcademicRecordSchema);
 
 const getStudentNotificationEmail = (req) => {
   const candidates = [
@@ -671,8 +715,22 @@ const connectDatabase = async () => {
     throw error;
   }
 };
+const studentAuth = createStudentAuth({ Session: StudentSessionModel, User: UserModel, isDatabaseConnected, allowedOrigins: allowedClientOrigins });
+app.use("/student", studentAuth.requireStudent);
+app.post("/student/auth/logout", studentAuth.logout);
+const loadAcademicView = async (student) => {
+  const official = await toPlainObject(await AcademicRecordModel.findOne({ studentId: student._id }));
+  // An existing academic record always wins; demo data never replaces it.
+  const demo = official ? null : await toPlainObject(await DemoAcademicRecordModel.findOne({ studentId: student._id }));
+  return buildAcademicView(student, official || demo, !official && Boolean(demo));
+};
+app.get("/student/me", async (req, res) => {
+  try { return res.send({ success: true, ...await loadAcademicView(req.student) }); }
+  catch { return res.status(500).send({ success: false, message: "Unable to load academic record" }); }
+});
+
 /* Define Express routes for user registration, login, OTP sending, and other functionalities. */
-app.get("/getUsers", async (req, res) => {
+app.get("/getUsers", adminAuthMiddleware, async (req, res) => {
   try {
     if (!isDatabaseConnected()) {
       return res.status(503).send({
@@ -698,26 +756,7 @@ app.put("/student/profile", async (req, res) => {
       return res.status(503).send({ success: false, message: "Database not connected" });
     }
 
-    const protectedKeys = new Set([
-      "_id",
-      "studentId",
-      "role",
-      "email",
-      "department",
-      "program",
-      "academicYear",
-      "gpa",
-      "riskStatus",
-      "aiPrediction",
-      "alerts",
-      "recommendations",
-      "password",
-      "isVerified",
-      "verified",
-      "createdAt",
-    ]);
-
-    const disallowedUpdates = Object.keys(req.body || {}).filter((key) => protectedKeys.has(key) && key !== "email");
+    const disallowedUpdates = Object.keys(req.body || {}).filter((key) => key !== "phoneNumber");
     if (disallowedUpdates.length) {
       return res.status(400).send({
         success: false,
@@ -725,36 +764,28 @@ app.put("/student/profile", async (req, res) => {
       });
     }
 
-    const email = normalizeIdentifier(req.body?.email || req.body?.studentEmail);
+    const email = req.student.email;
     if (!email) {
       return res.status(400).send({ success: false, message: "Student email is required" });
     }
 
-    const name = String(req.body?.name ?? "").trim();
-    const phoneNumber = String(req.body?.phoneNumber ?? "").trim();
-    const hasNameUpdate = Object.prototype.hasOwnProperty.call(req.body || {}, "name");
+    const phoneNumber = typeof req.body?.phoneNumber === "string" ? req.body.phoneNumber.trim() : null;
     const hasPhoneUpdate = Object.prototype.hasOwnProperty.call(req.body || {}, "phoneNumber");
 
-    if (!hasNameUpdate && !hasPhoneUpdate) {
+    if (!hasPhoneUpdate) {
       return res.status(400).send({ success: false, message: "No profile fields were provided" });
     }
 
-    if (hasNameUpdate && (!name || name.length > 100)) {
-      return res.status(400).send({ success: false, message: "Name must be provided and must be 100 characters or fewer" });
-    }
-
-    if (hasPhoneUpdate && phoneNumber && !/^\+?[0-9()\-\s]{7,20}$/.test(phoneNumber)) {
+    if (!isPhoneNumber(phoneNumber)) {
       return res.status(400).send({ success: false, message: "Phone number format is invalid" });
     }
 
-    const existingUser = await UserModel.findOne({ email });
+    const existingUser = req.student;
     if (!existingUser) {
       return res.status(404).send({ success: false, message: "Student account not found" });
     }
 
-    const updates = {};
-    if (hasNameUpdate) updates.name = name;
-    if (hasPhoneUpdate) updates.phoneNumber = phoneNumber;
+    const updates = { phoneNumber };
 
     const user = await UserModel.findOneAndUpdate(
       { _id: existingUser._id, email },
@@ -796,33 +827,7 @@ app.get("/student/academic-progress", async (req, res) => {
       return res.status(503).send({ success: false, message: "Database not connected" });
     }
 
-    const email = normalizeIdentifier(req.query?.email || req.body?.email || req.headers?.["x-student-email"] || req.headers?.["x-user-email"] || "");
-    if (!email) {
-      return res.status(400).send({ success: false, message: "Student email is required" });
-    }
-
-    const studentDocument = await UserModel.findOne({ email, role: { $ne: "admin" } });
-    const student = await toPlainObject(studentDocument);
-    if (!student) {
-      return res.status(404).send({ success: false, message: "Student account not found" });
-    }
-
-    const academicRecordDocument = await AcademicRecordModel.findOne({ studentId: student._id });
-    const academicRecord = await toPlainObject(academicRecordDocument);
-    const progress = getAcademicProgressSummary(student, academicRecord);
-
-    return res.send({
-      success: true,
-      progress,
-      student: {
-        _id: student._id,
-        name: student.name,
-        email: student.email,
-        program: student.program,
-        academicYear: student.academicYear,
-        department: student.department,
-      },
-    });
+    return res.send({ success: true, ...await loadAcademicView(req.student) });
   } catch (error) {
     console.error(`[student-progress] Load failed (${error.name || "Error"}).`);
     return res.status(500).send({ success: false, message: "Unable to load academic progress" });
@@ -835,7 +840,7 @@ app.get("/student/support-requests", async (req, res) => {
       return res.status(503).send({ success: false, message: "Database not connected" });
     }
 
-    const email = normalizeIdentifier(req.query.email || req.body?.email || "");
+    const email = req.student.email;
     if (!email) {
       return res.status(400).send({ success: false, message: "Student email is required" });
     }
@@ -847,22 +852,28 @@ app.get("/student/support-requests", async (req, res) => {
     return res.status(500).send({ success: false, message: "Unable to load support requests" });
   }
 });
-
+// student will send the requst 
 app.post("/student/support-requests", async (req, res) => {
   try {
     if (!isDatabaseConnected()) {
       return res.status(503).send({ success: false, message: "Database not connected" });
     }
 
-    const email = normalizeIdentifier(req.body?.email || req.body?.studentEmail || "");
+    const email = req.student.email;
     const category = String(req.body?.category || "").trim();
     const subject = String(req.body?.subject || "").trim();
     const message = String(req.body?.message || "").trim();
     const priority = String(req.body?.priority || "Medium").trim();
-    const preferredContact = String(req.body?.preferredContact || "Email").trim();
+    const preferredContact = req.body?.preferredContact === undefined ? "Email" : req.body.preferredContact;
 
     if (!email) {
       return res.status(400).send({ success: false, message: "Student email is required" });
+    }
+    if (!isUtasStudentEmail(email)) {
+      return res.status(400).send({ success: false, message: STUDENT_EMAIL_MESSAGE });
+    }
+    if (preferredContact !== "Email") {
+      return res.status(400).send({ success: false, message: "Email is the only contact method for new support requests." });
     }
     if (!category) {
       return res.status(400).send({ success: false, message: "Please select a support category" });
@@ -882,7 +893,7 @@ app.post("/student/support-requests", async (req, res) => {
     if (!student) {
       return res.status(404).send({ success: false, message: "Student account not found" });
     }
-
+// will sive the requist 
     const request = await AcademicSupportRequestModel.create({
       studentEmail: email,
       studentName: student.name || "Student",
@@ -890,7 +901,7 @@ app.post("/student/support-requests", async (req, res) => {
       category,
       subject,
       priority: ["Low", "Medium", "High"].includes(priority) ? priority : "Medium",
-      preferredContact: ["Email", "Portal message", "Phone"].includes(preferredContact) ? preferredContact : "Email",
+      preferredContact: "Email",
       message,
       status: "New",
       adminNotes: "",
@@ -981,7 +992,7 @@ app.patch("/student/notifications/:id/read", async (req, res) => {
     return res.status(500).send({ success: false, message: "Unable to mark notification as read" });
   }
 });
-
+ // contact wil the students 
 app.put("/admin/support-requests/:id/status", async (req, res) => {
   try {
     if (!isDatabaseConnected()) {
@@ -1112,247 +1123,42 @@ const findStudentByIdentifier = (identifier) => {
   });
 };
 
-const getConfiguredAiProvider = () => {
-  const providerNames = [
-    "OPENAI_API_KEY",
-    "GEMINI_API_KEY",
-    "GOOGLE_API_KEY",
-    "ANTHROPIC_API_KEY",
-    "AZURE_OPENAI_API_KEY",
-    "OPENAI_API_BASE_URL",
-  ];
+const { respond: academicAdvisor, ENGINE: academicAdvisorEngine } = require("./advisor/respond");
+const { getContext, keyFor, clearContext } = require("./advisor/context");
+const { extractPdf } = require("./advisor/pdf");
 
-  return providerNames.find((key) => Boolean(process.env[key] && String(process.env[key]).trim()));
-};
-
-const getLatestSemesterSnapshot = (academicRecord) => {
-  if (!academicRecord || !Array.isArray(academicRecord.semesters) || academicRecord.semesters.length === 0) {
-    return null;
-  }
-
-  return academicRecord.semesters[academicRecord.semesters.length - 1];
-};
-
-const getCompletedCredits = (student, academicRecord) => {
-  const explicitValue = student?.completedCredits ?? student?.creditsPassed ?? student?.credits ?? null;
-  if (explicitValue !== null && explicitValue !== undefined && explicitValue !== "") {
-    return Number(explicitValue) || null;
-  }
-
-  if (!academicRecord || !Array.isArray(academicRecord.semesters)) {
-    return null;
-  }
-
-  const total = academicRecord.semesters.reduce((sum, semester) => {
-    if (!Array.isArray(semester?.courses)) return sum;
-    const semesterCredits = semester.courses.reduce((courseTotal, course) => {
-      if (String(course?.status || "").toLowerCase() !== "completed") return courseTotal;
-      const creditHours = Number(course?.creditHours ?? 0);
-      return Number.isFinite(creditHours) ? courseTotal + creditHours : courseTotal;
-    }, 0);
-    return sum + semesterCredits;
-  }, 0);
-
-  return total > 0 ? total : null;
-};
-
-const getAcademicProgressSummary = (student, academicRecord) => {
-  const semesters = Array.isArray(academicRecord?.semesters) ? academicRecord.semesters : [];
-  const latestSemester = getLatestSemesterSnapshot(academicRecord);
-  const completedCredits = getCompletedCredits(student, academicRecord);
-  const currentCgpa = student?.gpa ?? latestSemester?.cgpa ?? null;
-  const semesterGpa = latestSemester?.semesterGPA ?? null;
-  const academicLevel = academicRecord?.academicLevel || student?.academicLevel || student?.currentAcademicLevel || null;
-  const studyPlan = Array.isArray(academicRecord?.studyPlan)
-    ? academicRecord.studyPlan.filter((course) => course && (course.courseName || course.courseCode))
-    : [];
-  const studyPlanVerified = Boolean(academicRecord?.studyPlanVerified && studyPlan.length > 0);
-  const plannedCredits = studyPlanVerified
-    ? studyPlan.reduce((total, course) => total + (Number(course?.creditHours) || 0), 0)
-    : 0;
-  const completedCodes = new Set(
-    semesters.flatMap((semester) => (Array.isArray(semester?.courses) ? semester.courses : [])
-      .filter((course) => String(course?.status || "").toLowerCase() === "completed")
-      .map((course) => String(course?.courseCode || "").trim().toUpperCase())
-      .filter(Boolean))
-  );
-  const remainingStudyCourses = studyPlanVerified
-    ? studyPlan.filter((course) => !completedCodes.has(String(course?.courseCode || "").trim().toUpperCase()))
-    : [];
-  const graduationProgress = studyPlanVerified && plannedCredits > 0 && completedCredits !== null && !Number.isNaN(Number(completedCredits))
-    ? Math.min(100, Math.max(0, Math.round((Number(completedCredits) / plannedCredits) * 100)))
-    : null;
-  const remainingCredits = studyPlanVerified && plannedCredits > 0 && completedCredits !== null && !Number.isNaN(Number(completedCredits))
-    ? Math.max(plannedCredits - Number(completedCredits), 0)
-    : null;
-  const completedCourseCount = semesters.reduce((count, semester) => {
-    if (!Array.isArray(semester?.courses)) return count;
-    return count + semester.courses.filter((course) => String(course?.status || "").toLowerCase() === "completed").length;
-  }, 0);
-  const milestones = [
-    { label: "Foundation / Entry", status: academicLevel && /foundation|entry/i.test(academicLevel) ? "current" : "completed" },
-    { label: "Diploma", status: academicLevel && /diploma/i.test(academicLevel) ? "current" : (academicLevel ? "completed" : "upcoming") },
-    { label: "Advanced Diploma", status: academicLevel && /advanced|advanceddiploma/i.test(academicLevel) ? "current" : "upcoming" },
-    { label: "Bachelor", status: academicLevel && /bachelor|degree/i.test(academicLevel) ? "current" : "upcoming" },
-    { label: "Graduation", status: graduationProgress !== null && graduationProgress >= 100 ? "current" : "upcoming" },
-  ];
-
-  const hasProgressSignals = Boolean(
-    academicRecord ||
-    currentCgpa !== null ||
-    semesterGpa !== null ||
-    completedCredits !== null ||
-    studyPlan.length > 0 ||
-    academicLevel
-  );
-
-  return {
-    available: Boolean(hasProgressSignals && (academicRecord?.verified || studyPlanVerified || academicLevel || completedCredits !== null || currentCgpa !== null)),
-    academicLevel: academicLevel || "Not available",
-    currentCgpa: currentCgpa !== null && currentCgpa !== undefined && !Number.isNaN(Number(currentCgpa))
-      ? Number(currentCgpa)
-      : null,
-    semesterGpa: semesterGpa !== null && semesterGpa !== undefined && !Number.isNaN(Number(semesterGpa))
-      ? Number(semesterGpa)
-      : null,
-    completedCredits: completedCredits !== null && completedCredits !== undefined && !Number.isNaN(Number(completedCredits))
-      ? Number(completedCredits)
-      : null,
-    completedCourses: completedCourseCount || null,
-    remainingCourses: studyPlanVerified ? remainingStudyCourses.length : null,
-    totalRequiredCredits: studyPlanVerified && plannedCredits > 0 ? plannedCredits : null,
-    remainingCredits,
-    graduationProgress,
-    studyPlanVerified,
-    studyPlan,
-    milestones,
-  };
-};
-
-const buildStudentAcademicAnswer = (student, academicRecord, question) => {
-  const normalizedQuestion = String(question || "").trim().toLowerCase();
-  const latestSemester = getLatestSemesterSnapshot(academicRecord);
-  const cgpa = student?.gpa ?? latestSemester?.cgpa ?? null;
-  const semesterGpa = latestSemester?.semesterGPA ?? null;
-  const completedCredits = getCompletedCredits(student, academicRecord);
-  const remainingCourses = Array.isArray(academicRecord?.studyPlan)
-    ? academicRecord.studyPlan.filter((course) => course && (course.courseName || course.courseCode))
-    : [];
-  const academicLevel = academicRecord?.academicLevel || student?.academicLevel || student?.currentAcademicLevel || null;
-
-  if (!normalizedQuestion) {
-    return "Please enter a question about your academic record.";
-  }
-
-  if (/cgpa|current gpa|cumulative gpa|overall gpa/i.test(question)) {
-    if (cgpa !== null && cgpa !== undefined && !Number.isNaN(Number(cgpa))) {
-      return `Your current CGPA is ${Number(cgpa).toFixed(2)}.`;
-    }
-    return "Current CGPA is not available in the student record yet.";
-  }
-
-  if (/semester gpa|this semester.*gpa|gpa.*semester/i.test(question)) {
-    if (semesterGpa !== null && semesterGpa !== undefined && !Number.isNaN(Number(semesterGpa))) {
-      return `Your semester GPA is ${Number(semesterGpa).toFixed(2)}.`;
-    }
-    return "Semester GPA is not available in the current academic record.";
-  }
-
-  if (/credits.*completed|completed.*credits|credits passed|credits completed|how many credits/i.test(question)) {
-    if (completedCredits !== null && completedCredits !== undefined && !Number.isNaN(Number(completedCredits))) {
-      return `You have completed ${Number(completedCredits)} credits.`;
-    }
-    return "Completed credit data is not available yet in your academic record.";
-  }
-
-  if (/remaining course|courses remaining|what courses.*remaining|remaining.*courses/i.test(question)) {
-    if (remainingCourses.length > 0) {
-      const items = remainingCourses
-        .map((course) => course.courseCode && course.courseName ? `${course.courseCode} - ${course.courseName}` : (course.courseName || course.courseCode || "Course"))
-        .join("; ");
-      return `Your remaining courses recorded in the study plan are: ${items}.`;
-    }
-    return "Remaining course data is not available in the current academic record.";
-  }
-
-  if (/eligible|next academic level|move to the next academic level|academic standing|academic level/i.test(question)) {
-    const summary = cgpa !== null && cgpa !== undefined && !Number.isNaN(Number(cgpa))
-      ? `Your current CGPA is ${Number(cgpa).toFixed(2)}.`
-      : "Your current CGPA is not available in the student record.";
-    if (!academicLevel && !academicRecord) {
-      return `${summary} Academic standing and the official promotion rule are not available yet, so eligibility cannot be confirmed from the stored data.`;
-    }
-    return `${summary} Your current academic level is recorded as ${academicLevel || "not available"}. The system does not currently include the official university promotion threshold, so eligibility for the next academic level cannot be confirmed from the stored record alone.`;
-  }
-
-  if (!getConfiguredAiProvider()) {
-    return "No AI provider is configured for general academic questions. I can answer questions based on your student record when academic data is available, but a live AI integration is not configured in this project.";
-  }
-
-  return "I can answer questions based on the current academic record, but no AI provider is configured for general academic responses in this project yet.";
-};
-
-app.post("/student/chatbot", async (req, res) => {
+app.post("/student/chatbot/document", express.raw({ type: "application/pdf", limit: "10mb" }), async (req, res) => {
   try {
-    if (!isDatabaseConnected()) {
-      return res.status(503).send({ success: false, message: "Database not connected" });
-    }
-
-    const email = normalizeIdentifier(req.body?.email || req.body?.studentEmail);
-    const question = String(req.body?.question || "").trim();
-
-    if (!email) {
-      return res.status(400).send({ success: false, message: "Student email is required." });
-    }
-
-    if (!question) {
-      return res.status(400).send({ success: false, message: "Please enter a question for the chatbot." });
-    }
-
-    const studentDocument = await UserModel.findOne({
-      email,
-      role: { $ne: "admin" },
-    });
-    const student = studentDocument && typeof studentDocument.toObject === "function" ? studentDocument.toObject() : studentDocument;
-
-    if (!student) {
-      return res.status(404).send({ success: false, message: "Student account not found." });
-    }
-
-    const academicRecordDocument = await AcademicRecordModel.findOne({ studentId: student._id });
-    const academicRecord = academicRecordDocument && typeof academicRecordDocument.toObject === "function"
-      ? academicRecordDocument.toObject()
-      : academicRecordDocument;
-    const answer = buildStudentAcademicAnswer(student, academicRecord, question);
-
-    return res.send({
-      success: true,
-      answer,
-      student: {
-        _id: student._id,
-        name: student.name,
-        email: student.email,
-        program: student.program,
-        academicYear: student.academicYear,
-        department: student.department,
-      },
-      academicRecord: academicRecord ? {
-        academicLevel: academicRecord.academicLevel,
-        verified: academicRecord.verified,
-        semesters: academicRecord.semesters || [],
-        studyPlan: academicRecord.studyPlan || [],
-      } : null,
-    });
+    if (!Buffer.isBuffer(req.body)) return res.status(400).send({ success: false, message: "Upload application/pdf binary content." });
+    const document = await extractPdf(req.body);
+    getContext(keyFor(req.student, req.studentSession)).document = document;
+    return res.send({ success: true, pages: document.pages, extractable: document.text.trim().length >= 30,
+      message: document.text.trim().length >= 30 ? "PDF text extracted. Ask a question about your document." : "Insufficient extractable text. Scanned PDF OCR is not available." });
   } catch (error) {
-    console.error(`[student-chatbot] Failed to answer student question (${error.name || "Error"}).`);
-    return res.status(500).send({
-      success: false,
-      message: "Unable to process your question right now.",
-      error: error.message,
-    });
+    return res.status(400).send({ success: false, message: error.message });
   }
 });
-
+app.delete("/student/chatbot/context", (req, res) => {
+  clearContext(keyFor(req.student, req.studentSession));
+  return res.send({ success: true });
+});
+app.delete("/student/chatbot/document", (req, res) => {
+  getContext(keyFor(req.student, req.studentSession)).document = null;
+  return res.send({ success: true });
+});
+app.post("/student/chatbot", async (req, res) => {
+  try {
+    if (typeof req.body?.question !== "string" || !req.body.question.trim() || req.body.question.length > 4000) {
+      return res.status(400).send({ success: false, message: "Enter an academic question of 1–4000 characters." });
+    }
+    const view = await loadAcademicView(req.student);
+    const result = academicAdvisor(view, req.body.question.trim(), getContext(keyFor(req.student, req.studentSession)));
+    return res.set("X-Academic-Advisor", academicAdvisorEngine).send({ success: true, ...result, engine: academicAdvisorEngine });
+  } catch (error) {
+    console.error(`[student-chatbot] Failed to answer (${error.name || "Error"}).`);
+    return res.status(500).send({ success: false, needsSupport: true, engine: academicAdvisorEngine, message: "I could not retrieve or analyze your academic information right now. Please try again or use Need Academic Support." });
+  }
+});
 const normalizeSmtpCredential = (value) => String(value || "").replace(/\s+/g, "").trim();
 
 const getConfiguredValue = (...values) => {
@@ -1486,19 +1292,23 @@ app.post("/admin/auth/login", adminLoginLimiter, async (req, res) => {
     const { password } = req.body;
     const identity = getAdminIdentity(email);
     if (!identity || typeof password !== "string") {
+      console.warn("[admin-auth] Login rejected: unrecognized identity or invalid password input type.");
       return res.status(401).send({ success: false, message: "Invalid Admin email or password" });
     }
     const account = await ensureAdminAccount(identity);
     if (!account) {
+      console.warn("[admin-auth] Login unavailable: no stored account or configured credential hash.");
       return res.status(503).send({
         success: false,
         message: "Admin credentials are not configured on the server",
       });
     }
     if (!(await bcrypt.compare(password, account.passwordHash))) {
+      console.warn("[admin-auth] Login rejected: bcrypt password verification failed for an existing account.");
       return res.status(401).send({ success: false, message: "Invalid Admin email or password" });
     }
     const csrfToken = await issueAdminSession(res, email);
+    console.log("[admin-auth] Login successful.");
     return res.send({
       success: true,
       admin: { email, displayName: account.displayName || "", title: account.title || "" },
@@ -1693,6 +1503,7 @@ app.post("/admin/auth/change-password", async (req, res) => {
 /* Validate the provided password against defined password rules. */
 app.post("/register", async (req, res) => {
   try {
+    if (req.body?.email && !isUtasStudentEmail(req.body.email)) return res.status(400).send({ success: false, message: STUDENT_EMAIL_MESSAGE });
     if (!isDatabaseConnected()) {
       return res.status(503).send({
         success: false,
@@ -1749,6 +1560,7 @@ app.post("/register", async (req, res) => {
     });
     /* Save the new user to the database and return a success response. */
     await newUser.save();
+    await studentAuth.issue(res, newUser);
     console.log("[register] Student account created.");
 
     res.status(201).send({
@@ -1777,6 +1589,7 @@ app.post("/register", async (req, res) => {
 /* Additional routes (login, send-otp, send-reset-otp) are defined below but omitted here for brevity.*/
 app.post("/login", async (req, res) => {
   try {
+    if (req.body?.email && !isUtasStudentEmail(req.body.email)) return res.status(400).send({ success: false, message: STUDENT_EMAIL_MESSAGE });
     if (!isDatabaseConnected()) {
       return res.status(503).send({
         success: false,
@@ -1796,7 +1609,7 @@ app.post("/login", async (req, res) => {
    Handle both bcrypt-hashed and legacy plain-text passwords, upgrading to bcrypt on successful login with a plain-text password. */
     const normalizedEmail = email.toLowerCase().trim();
     console.log("[login] Student login attempt.");
-    const user = await findStudentByIdentifier(normalizedEmail);
+    const user = await UserModel.findOne({ email: { $regex: "^" + escapeRegex(normalizedEmail) + "$", $options: "i" }, role: { $ne: "admin" } });
 
     if (!user) {
       console.warn("[login] Student account not found.");
@@ -1820,6 +1633,7 @@ app.post("/login", async (req, res) => {
           { _id: user._id },
           { $set: { password: hashedPassword, isVerified: true, verified: true } }
         );
+        user.password = hashedPassword;
         console.log("[login] Legacy student password upgraded.");
       }
     }
@@ -1832,6 +1646,7 @@ app.post("/login", async (req, res) => {
         message: "Invalid Password",
       });
     }
+    await studentAuth.issue(res, user);
     console.log("[login] Student login successful.");
     res.send({
       success: true,
@@ -1850,8 +1665,7 @@ app.post("/login", async (req, res) => {
   } catch (error) {
     res.status(500).send({
       success: false,
-      message: "Login Error",
-      error: error.message,
+      message: "Login service is temporarily unavailable. Please try again.",
     });
   }
 });
@@ -1941,6 +1755,8 @@ const sendResetOtpHandler = async (req, res) => {
         message: "User not found",
       });
     }
+
+    if (user.isDemo === true) return res.status(400).send({ success: false, message: "Demo email recovery is unavailable. Contact your local demo administrator for credentials." });
 /* For password reset, we want to allow sending an OTP even if the email is already verified,
  because the user might have forgotten their password. For email verification, 
  we check if the user is already verified and return an error if so. */
@@ -2388,6 +2204,7 @@ const getAdminSummaryReport = async () => {
   };
 };
 
+
 app.get("/admin/reports/summary", async (req, res) => {
   try {
     return res.send({ success: true, report: await getAdminSummaryReport() });
@@ -2418,6 +2235,138 @@ app.get("/admin/reports/summary.pdf", async (req, res) => {
   } catch (error) {
     console.error(`[admin-reports] PDF generation failed (${error.name || "Error"}).`);
     return res.status(500).send({ success: false, message: "Unable to generate Admin summary PDF" });
+  }
+});
+
+const readDemoAcademicDataset = () => {
+  const sourceRecords = JSON.parse(fs.readFileSync(path.join(__dirname, "dataset", "academic_records.json"), "utf8"));
+  const sourceStudents = JSON.parse(fs.readFileSync(path.join(__dirname, "dataset", "students.json"), "utf8"));
+  if (!Array.isArray(sourceRecords) || !Array.isArray(sourceStudents)) return null;
+  const students = sourceStudents.filter((student) =>
+    student?.isDemo === true &&
+    student.verified === false &&
+    student.academicRecordVerified === false
+  );
+  const studentById = new Map(students.map((student) => [String(student.studentId), student]));
+  const records = sourceRecords.filter((record) =>
+    record?.isDemo === true &&
+    record.verified === false &&
+    studentById.has(String(record.studentId)) &&
+    typeof record.semester === "string" &&
+    record.semester.trim() &&
+    typeof record.academicYear === "string" &&
+    record.academicYear.trim()
+  );
+  return records.length ? { records, studentById } : null;
+};
+
+const academicYearRank = (label = "") => {
+  const years = String(label).match(/\d{4}/g)?.map(Number) || [];
+  return years.length ? Math.max(...years) * 10000 + Math.min(...years) : null;
+};
+
+const semesterRank = (label = "", academicYear = "") => {
+  const text = String(label).trim();
+  const year = Number(text.match(/\d{4}/)?.[0]) || Math.max(...(String(academicYear).match(/\d{4}/g)?.map(Number) || [0]));
+  if (!year) return null;
+  const numericTerm = text.match(/(?:semester|term|sem)[\s-]*(\d+)/i) || text.match(/\d{4}\s*[-/]\s*(\d+)/);
+  const season = text.match(/spring|summer|fall|winter/i)?.[0]?.toLowerCase();
+  const termOrder = numericTerm ? Number(numericTerm[1]) : ({ winter: 0, spring: 1, summer: 2, fall: 3 }[season] ?? null);
+  return termOrder === null ? null : year * 100 + termOrder;
+};
+
+const latestDatasetPeriods = (records) => {
+  const years = [...new Set(records.map((record) => String(record.academicYear || "").trim()).filter(Boolean))]
+    .map((academicYear) => ({ academicYear, rank: academicYearRank(academicYear) }))
+    .filter((entry) => entry.rank !== null)
+    .sort((left, right) => right.rank - left.rank);
+  const latestAcademicYear = years[0]?.academicYear || "";
+  const semesterPeriods = [...new Map(records
+    .filter((record) => record.semester && record.academicYear)
+    .map((record) => [`${record.semester}\u0000${record.academicYear}`, { semester: record.semester, academicYear: record.academicYear }])).values()]
+    .map((period) => ({ ...period, academicYearRank: academicYearRank(period.academicYear), semesterRank: semesterRank(period.semester, period.academicYear) }))
+    .filter((period) => period.academicYearRank !== null && period.semesterRank !== null)
+    .sort((left, right) => right.academicYearRank - left.academicYearRank || right.semesterRank - left.semesterRank);
+  const first = semesterPeriods[0];
+  const second = semesterPeriods[1];
+  const latestSemester = first && (!second || first.academicYearRank !== second.academicYearRank || first.semesterRank !== second.semesterRank)
+    ? { semester: first.semester, academicYear: first.academicYear }
+    : null;
+  return { latestSemester, latestAcademicYear };
+};
+
+const getDemoReportRows = (dataset, reportType, period) => dataset.records
+  .filter((record) => reportType === "semester"
+    ? record.semester === period.semester && record.academicYear === period.academicYear
+    : record.academicYear === period)
+  .map((record) => ({ ...record, student: dataset.studentById.get(String(record.studentId)) }));
+
+app.get("/admin/reports/demo-period", async (req, res) => {
+  try {
+    const dataset = readDemoAcademicDataset();
+    if (!dataset) return res.send({ success: true, available: false, message: "The bundled demo academic dataset is unavailable." });
+    const periods = latestDatasetPeriods(dataset.records);
+    return res.send({
+      success: true,
+      available: Boolean(periods.latestSemester && periods.latestAcademicYear),
+      source: "Bundled synthetic demo dataset",
+      verification: "DEMO / unverified; not official academic data",
+      latestSemester: periods.latestSemester,
+      latestAcademicYear: periods.latestAcademicYear || null,
+      semesterRecordCount: periods.latestSemester ? getDemoReportRows(dataset, "semester", periods.latestSemester).length : 0,
+      yearlyRecordCount: periods.latestAcademicYear ? getDemoReportRows(dataset, "yearly", periods.latestAcademicYear).length : 0,
+      ...(!periods.latestSemester || !periods.latestAcademicYear
+        ? { message: "No DEMO academic records with an explicit semester and academic year are available." }
+        : {}),
+    });
+  } catch (error) {
+    console.error(`[admin-reports] Demo dataset lookup failed (${error.name || "Error"}).`);
+    return res.status(500).send({ success: false, message: "Unable to read the demo academic dataset." });
+  }
+});
+
+app.get("/admin/reports/demo-period.pdf", async (req, res) => {
+  try {
+    const reportType = String(req.query.type || "");
+    if (!["semester", "yearly"].includes(reportType)) {
+      return res.status(400).send({ success: false, message: "Select a Semester or Yearly report." });
+    }
+    const dataset = readDemoAcademicDataset();
+    if (!dataset) return res.status(404).send({ success: false, message: "The bundled demo academic dataset is unavailable." });
+    const periods = latestDatasetPeriods(dataset.records);
+    const period = reportType === "semester" ? periods.latestSemester : periods.latestAcademicYear;
+    if (!period) return res.status(404).send({ success: false, message: "No dated demo records are available for this report." });
+    const rows = getDemoReportRows(dataset, reportType, period);
+    if (!rows.length) return res.status(404).send({ success: false, message: "No demo records match the latest available period." });
+    const mean = (values) => {
+      const available = values.filter(Number.isFinite);
+      return available.length ? Math.round((available.reduce((sum, value) => sum + value, 0) / available.length) * 100) / 100 : "Unavailable";
+    };
+    const label = reportType === "semester" ? "Latest available semester" : "Latest available academic year";
+    const periodLabel = reportType === "semester" ? `${period.semester} (${period.academicYear})` : period;
+    const matchingSemesters = [...new Set(rows.map((row) => String(row.semester || "").trim()).filter(Boolean))].sort();
+    const lines = [
+      "DEMO / UNVERIFIED DATA - NOT OFFICIAL ACADEMIC RECORDS",
+      "Source: bundled synthetic academic dataset",
+      `${label}: ${periodLabel}`,
+      `Matching semesters included: ${matchingSemesters.join(", ") || "Unavailable"}`,
+      `Student records included: ${rows.length}`,
+      `Average DEMO CGPA: ${mean(rows.map((row) => row.cgpa))}`,
+      `Average DEMO semester GPA: ${mean(rows.map((row) => row.sgpa))}`,
+      `Average DEMO attendance: ${mean(rows.map((row) => row.attendancePercentage))}${rows.some((row) => Number.isFinite(row.attendancePercentage)) ? "%" : ""}`,
+      "",
+      "Student demo summaries:",
+      ...rows.map((row) => {
+        const student = row.student || {};
+        return `${row.studentId} | ${student.name || "Demo student"} | ${student.major || "Program unavailable"} | Semester ${row.semester || "Unavailable"} | CGPA ${row.cgpa ?? "Unavailable"} | SGPA ${row.sgpa ?? "Unavailable"} | Credits passed ${row.creditsPassed ?? "Unavailable"} | Registered ${row.registeredCourses?.length ?? 0} | Completed ${row.completedCourses?.length ?? 0} | Failed ${row.failedCourses?.length ?? 0}`;
+      }),
+    ];
+    const filename = reportType === "semester" ? "admin-demo-semester-report.pdf" : "admin-demo-yearly-report.pdf";
+    res.type("application/pdf").attachment(filename);
+    return res.send(createPdfBuffer(`DEMO ${reportType === "semester" ? "Semester" : "Yearly"} Report - ${periodLabel}`, lines));
+  } catch (error) {
+    console.error(`[admin-reports] Demo PDF generation failed (${error.name || "Error"}).`);
+    return res.status(500).send({ success: false, message: "Unable to generate the demo academic report." });
   }
 });
 
@@ -2516,6 +2465,15 @@ app.get("/admin/students", async (req, res) => {
   }
 });
 
+app.get("/admin/students/options", async (req, res) => {
+  try {
+    if (!isDatabaseConnected()) return res.status(503).send({ success: false, message: "Database not connected" });
+    return res.send({ success: true, ...await loadStudentProfileOptions(UserModel) });
+  } catch {
+    return res.status(500).send({ success: false, message: "Unable to load program and department options" });
+  }
+});
+
 app.get("/admin/students/:id", async (req, res) => {
   try {
     if (!isDatabaseConnected()) return res.status(503).send({ success: false, message: "Database not connected" });
@@ -2532,8 +2490,7 @@ app.put("/admin/students/:id", async (req, res) => {
   try {
     if (!isDatabaseConnected()) return res.status(503).send({ success: false, message: "Database not connected" });
     const allowed = [
-      "name", "email", "studentId", "phoneNumber", "program", "academicYear",
-      "department", "gpa", "riskStatus", "aiPrediction", "alerts", "recommendations",
+      "name", "phoneNumber", "program", "academicYear", "department",
     ];
     if (Object.keys(req.body).some((key) => !allowed.includes(key))) {
       return res.status(400).send({ success: false, message: "Unsupported student fields" });
@@ -2541,30 +2498,33 @@ app.put("/admin/students/:id", async (req, res) => {
     const updates = {};
     for (const key of allowed) {
       if (req.body[key] === undefined) continue;
-      if (key === "alerts" || key === "recommendations") {
-        if (!Array.isArray(req.body[key]) || req.body[key].some((item) => typeof item !== "string")) {
-          return res.status(400).send({ success: false, message: `${key} must be a list of text values` });
-        }
-        updates[key] = req.body[key].map((item) => item.trim()).filter(Boolean);
-      } else if (key === "gpa") {
-        const value = Number(req.body.gpa);
-        if (!Number.isFinite(value) || value < 0) {
-          return res.status(400).send({ success: false, message: "GPA must be a non-negative number" });
-        }
-        updates.gpa = value;
-      } else {
-        if (typeof req.body[key] !== "string") {
-          return res.status(400).send({ success: false, message: `${key} must be text` });
-        }
-        updates[key] = req.body[key].trim();
+      if (typeof req.body[key] !== "string") {
+        return res.status(400).send({ success: false, message: `${key} must be text` });
       }
+      updates[key] = req.body[key].trim();
     }
     if (!Object.keys(updates).length) {
       return res.status(400).send({ success: false, message: "No student fields were provided" });
     }
-    if (updates.email) updates.email = updates.email.toLowerCase();
-    if (updates.email && !isEmailIdentifier(updates.email)) {
-      return res.status(400).send({ success: false, message: "Enter a valid student email address" });
+    if (updates.name !== undefined && (!updates.name || updates.name.length > 100)) {
+      return res.status(400).send({ success: false, message: "Name must be provided and must be 100 characters or fewer" });
+    }
+    if (updates.phoneNumber !== undefined && !isPhoneNumber(updates.phoneNumber)) {
+      return res.status(400).send({ success: false, message: "Phone number format is invalid" });
+    }
+    if (updates.academicYear !== undefined && !isAcademicYear(updates.academicYear)) {
+      return res.status(400).send({ success: false, message: "Academic year must use YYYY/YYYY with consecutive years, such as 2026/2027" });
+    }
+    if (updates.program !== undefined || updates.department !== undefined) {
+      const options = await loadStudentProfileOptions(UserModel);
+      const current = await UserModel.findOne({ _id: req.params.id, role: { $ne: "admin" } }).select("department program");
+      if (!current) return res.status(404).send({ success: false, message: "Student not found" });
+      const department = updates.department ?? current.department;
+      const program = updates.program ?? current.program;
+      if (!options.departments.includes(department) || !options.programs.includes(program) ||
+          !options.programsByDepartment[department]?.includes(program)) {
+        return res.status(400).send({ success: false, message: "Select a valid program for the selected department" });
+      }
     }
     const student = await UserModel.findOneAndUpdate(
       { _id: req.params.id, role: { $ne: "admin" } },
@@ -2643,4 +2603,6 @@ module.exports = {
   AcademicAuditModel,
   AcademicSupportRequestModel,
   NotificationModel,
+  StudentSessionModel,
+  DemoAcademicRecordModel,
 };

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "database-queries",
+    "type": "general-guidance",
+    "terms": ["sql", "join", "joins", "query", "queries"],
+    "en": "For SQL and joins, build two small tables, predict the rows produced by INNER and LEFT JOIN, then run each query and explain differences. Practise SELECT, filtering and grouping separately before combining them. Bring one query and its expected output to your instructor."
+  },
+  {
+    "id": "database-normalization",
+    "type": "general-guidance",
+    "terms": ["normalization", "normalisation", "dependencies", "1nf", "2nf", "3nf"],
+    "en": "For normalization, identify a table's key and functional dependencies, describe an insertion or update anomaly, and decompose it step by step into 1NF, 2NF and 3NF. Explain why the decomposition preserves the intended relationships, then check your work against a worked example."
+  },
+  {
+    "id": "database-modeling",
+    "type": "general-guidance",
+    "terms": ["erd", "entities", "relationships", "cardinality", "modeling", "modelling"],
+    "en": "For database modeling, turn a short scenario into entities, keys and relationships, label cardinality, then convert the diagram into tables with foreign keys. Ask your instructor to check one diagram before practising a more complex example."
+  },
+  {
+    "id": "gpa",
+    "type": "general-guidance",
+    "en": "GPA weights each included grade point by its credit hours. Cumulative GPA, semester GPA and level GPA cover different sets of attempts. Retake and exclusion rules must be checked before recalculating an official GPA."
+  },
+  {
+    "id": "registration",
+    "type": "general-guidance",
+    "en": "Check prerequisites, course availability, timetable clashes and advisor approval before registration. A recorded course list alone does not prove that a course will be offered."
+  },
+  {
+    "id": "progression",
+    "type": "general-guidance",
+    "en": "Progression may require level-specific GPA, completed level courses and language evidence. No verified official UTAS policy document is installed; official eligibility cannot be confirmed."
+  },
+  {
+    "id": "graduation",
+    "type": "general-guidance",
+    "en": "Graduation depends on the approved program requirements and clearance, not credits alone. Remaining plan credits are a planning estimate rather than a graduation date or decision."
+  },
+  {
+    "id": "retake",
+    "type": "general-guidance",
+    "en": "Prioritize failed prerequisite courses because they may block later modules. Confirm retake availability and grade replacement rules with your advisor."
+  },
+  {
+    "id": "study",
+    "type": "general-guidance",
+    "en": "Use short daily retrieval practice, spaced revision and timed practice questions. Keep an error log, revisit mistakes and ask the instructor about unclear concepts. Reserve weekly time for difficult subjects because repeated practice makes gaps visible."
+  },
+  {
+    "id": "attendance",
+    "type": "general-guidance",
+    "en": "Plan reminders and speak to your instructor about missed work. Attendance rules and consequences require a verified policy; no exclusion threshold is assumed."
+  },
+  {
+    "id": "warnings",
+    "type": "general-guidance",
+    "en": "Review each active warning with your academic advisor and agree on a recovery plan. A warning does not by itself prove dismissal or a predicted outcome."
+  },
+  {
+    "id": "workload",
+    "type": "general-guidance",
+    "en": "Course count alone is insufficient to assess workload. Consider credits, lab work, employment, prior failures and available study time. Confirm the permitted registration load with your advisor."
+  },
+  {
+    "id": "support",
+    "type": "general-guidance",
+    "en": "Use Need Academic Support below to transfer the unresolved question to the existing support form. Review the request before submitting it."
+  }
+]
