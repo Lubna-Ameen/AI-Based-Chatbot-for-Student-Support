@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useEffect, useState } from "react";
 import { get, put } from "./adminApi";
 const { isAcademicYear, isPhoneNumber } = require("../../utils/profileValidation");
@@ -11,8 +12,13 @@ const STUDENT_FIELDS = [
   "academicYear",
   "department",
 ];
+const fieldLabels = {
+  name: "Name", studentId: "Student ID", email: "Email", phoneNumber: "Phone Number",
+  program: "Program", academicYear: "Academic Year", department: "Department",
+};
 
 const AdminStudentManagement = () => {
+  const { t } = usePortalLanguage();
   const [students, setStudents] = useState([]);
   const [editing, setEditing] = useState(null);
   const [message, setMessage] = useState("");
@@ -84,41 +90,41 @@ const AdminStudentManagement = () => {
     <section className="admin-student-management">
       <div className="admin-section-heading">
         <div>
-          <p className="admin-eyebrow">STUDENT SERVICES</p>
-          <h2>Student Management</h2>
-          <p>Search the student directory and update account details.</p>
+          <p className="admin-eyebrow">{t("STUDENT SERVICES")}</p>
+          <h2>{t("Student Management", "إدارة الطلاب")}</h2>
+          <p>{t("Search the student directory and update account details.")}</p>
         </div>
-        <span className="admin-count-badge">{students.length} students</span>
+        <span className="admin-count-badge">{students.length} {t("students")}</span>
       </div>
-      {message && <p className="message-box">{message}</p>}
+      {message && <p className="message-box">{t(message)}</p>}
       <div className="admin-student-toolbar">
         <label className="admin-search-field">
-          <span className="sr-only">Search students</span>
+          <span className="sr-only">{t("Search students")}</span>
           <input
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by name, university ID, email, or department"
+            placeholder={t("Search by name, university ID, email, or department")}
           />
         </label>
-        <span className="admin-count-badge">{filteredStudents.length} results</span>
+        <span className="admin-count-badge">{t(`${filteredStudents.length} results`, `عدد النتائج: ${filteredStudents.length}`)}</span>
       </div>
       <div className="admin-student-table-wrap">
         <table className="admin-student-table">
-          <thead><tr><th>Student</th><th>University ID</th><th>Email</th><th>Major</th><th>Year</th><th>Department</th><th>Action</th></tr></thead>
+          <thead><tr><th>{t("Student")}</th><th>{t("University ID")}</th><th>{t("Email", "البريد الإلكتروني")}</th><th>{t("Major")}</th><th>{t("Year")}</th><th>{t("Department", "القسم")}</th><th>{t("Action")}</th></tr></thead>
           <tbody>
             {filteredStudents.map((student) => (
               <tr key={student._id}>
                 <td><strong>{student.name}</strong></td><td>{student.studentId || "—"}</td>
                 <td>{student.email}</td><td>{student.program || "—"}</td>
                 <td>{student.academicYear || "—"}</td><td>{student.department || "—"}</td>
-                <td><button type="button" className="admin-secondary-button" onClick={() => setEditing({ ...student })}>Edit</button></td>
+                <td><button type="button" className="admin-secondary-button" onClick={() => setEditing({ ...student })}>{t("Edit", "تعديل")}</button></td>
               </tr>
             ))}
             {!filteredStudents.length && (
               <tr>
                 <td className="admin-empty-state" colSpan="7">
-                  {students.length ? "No students match your search." : "No student records are available."}
+                  {students.length ? t("No students match your search.") : t("No student records are available.")}
                 </td>
               </tr>
             )}
@@ -127,12 +133,12 @@ const AdminStudentManagement = () => {
       </div>
       {editing && (
         <form className="admin-student-edit" onSubmit={saveStudent}>
-          <h3>Edit student details</h3>
+          <h3>{t("Edit student details")}</h3>
           {STUDENT_FIELDS.map((field) => {
             const choices = field === "department" ? options.departments : options.programsByDepartment[editing.department] || options.programs;
             return (
             <label key={field}>
-              {field.replace(/([A-Z])/g, " $1")}
+              {t(field.replace(/([A-Z])/g, " $1"), t(fieldLabels[field]))}
               {["program", "department"].includes(field) ? (
                 <select value={editing[field] || ""} onChange={(event) => {
                   const value = event.target.value;
@@ -140,8 +146,8 @@ const AdminStudentManagement = () => {
                     ...(field === "department" && options.programsByDepartment[value] && !options.programsByDepartment[value].includes(editing.program) ? { program: "" } : {}),
                   });
                 }} disabled={!choices.length}>
-                  <option value="">Select {field === "program" ? "program / major" : "department"}</option>
-                  {editing[field] && !choices.includes(editing[field]) && <option value={editing[field]} disabled>{editing[field]} (current)</option>}
+                  <option value="">{t("Select")} {t(field === "program" ? "program / major" : "department")}</option>
+                  {editing[field] && !choices.includes(editing[field]) && <option value={editing[field]} disabled>{editing[field]} {t("(current)")}</option>}
                   {choices.map((value) => <option key={value} value={value}>{value}</option>)}
                 </select>
               ) : (
@@ -157,8 +163,8 @@ const AdminStudentManagement = () => {
             </label>
           ); })}
           <div className="admin-form-actions">
-            <button type="submit" className="admin-primary-button">Save changes</button>
-            <button type="button" className="admin-secondary-button" onClick={() => setEditing(null)}>Cancel</button>
+            <button type="submit" className="admin-primary-button">{t("Save changes")}</button>
+            <button type="button" className="admin-secondary-button" onClick={() => setEditing(null)}>{t("Cancel", "إلغاء")}</button>
           </div>
         </form>
       )}

@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../language/LanguageContext";
 import { Link, useNavigate } from 'react-router-dom';
 
 import { useForm } from 'react-hook-form';
@@ -11,6 +12,7 @@ import './Style.css';
 const { isUtasStudentEmail, STUDENT_EMAIL_MESSAGE } = require("../utils/studentEmail");
 
 const Login = () => {
+  const { t } = usePortalLanguage();
 
   const navigate = useNavigate();
 
@@ -98,13 +100,11 @@ const Login = () => {
 
             <h1>
 
-              Welcome Back
+              {t("Welcome Back", "مرحبًا بعودتك")}
             </h1>
             <p>
 
-              Login securely and continue
-
-              your AI learning journey.
+              {t("Login securely and continue your AI learning journey.", "سجّل الدخول للوصول إلى الدعم الأكاديمي.")}
             </p>
 
             {/* Email */}
@@ -112,7 +112,7 @@ const Login = () => {
 
               type="email"
 
-              placeholder="Enter your email"
+              placeholder={t("Enter your email", "أدخل بريدك الإلكتروني")}
 
               {...register('email', {
 
@@ -129,7 +129,7 @@ const Login = () => {
             {errors.email && (
               <p className="error-message">
 
-                {errors.email.message}
+                {t(errors.email.message)}
               </p>
 
             )}
@@ -139,7 +139,7 @@ const Login = () => {
 
               type="password"
 
-              placeholder="Enter your password"
+              placeholder={t("Enter your password", "أدخل كلمة المرور")}
 
               {...register('password', {
 
@@ -154,7 +154,7 @@ const Login = () => {
             {errors.password && (
               <p className="error-message">
 
-                {errors.password.message}
+                {t(errors.password.message)}
               </p>
 
             )}
@@ -174,7 +174,7 @@ const Login = () => {
 
                 />
 
-                Rememberme
+                {t("Rememberme", "تذكرني")}
               </label>
               <button
 
@@ -189,7 +189,7 @@ const Login = () => {
                 }
               >
 
-                Forgot password?
+                {t("Forgot password?", "نسيت كلمة المرور؟")}
               </button>
             </div>
 
@@ -198,7 +198,7 @@ const Login = () => {
             {errors.root && (
               <p className="error-message">
 
-                {errors.root.message}
+                {t(errors.root.message)}
               </p>
 
             )}
@@ -215,18 +215,18 @@ const Login = () => {
 
               {isSubmitting
 
-                ? 'Logging in...'
+                ? t("Logging in...", "جارٍ تسجيل الدخول…")
 
-                : 'Login'}
+                : t("Login", "تسجيل الدخول")}
             </button>
 
             {/* Signup */}
             <p className="signup">
 
-              Don't have an account?
+              {t("Don't have an account?", "ليس لديك حساب؟")}
               <Link to="/register">
 
-                {' '}Sign up
+                {' '}{t("Sign up", "إنشاء حساب")}
               </Link>
             </p>
 
@@ -239,7 +239,7 @@ const Login = () => {
 
               onClick={() => navigate(-1)}
 
-              aria-label="Go back"
+              aria-label={t("Go back")}
             >
               &larr;
             </button>
@@ -251,15 +251,7 @@ const Login = () => {
       <div className="ai-assistant-message">
         <p>
 
-          Need help? Just chat with our
-
-          friendly AI assistant anytime.
-
-          It can answer your questions,
-
-          suggest learning plans, and guide
-
-          you through your academic journey.
+          {t("Need help? Just chat with our friendly AI assistant anytime. It can answer your questions, suggest learning plans, and guide you through your academic journey.")}
         </p>
       </div>
     </div>

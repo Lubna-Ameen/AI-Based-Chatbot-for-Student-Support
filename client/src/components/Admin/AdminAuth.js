@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useEffect, useState } from "react";
 import {
   FaArrowLeft,
@@ -13,9 +14,11 @@ import { post } from "./adminApi";
 import { clearLegacyAdminCredentials } from "./adminAccounts";
 import BrandLogo from "../BrandLogo";
 import ThemeToggle from "../ThemeToggle";
+import LanguageToggle from "../../language/LanguageToggle";
 import "../Style.css";
 
 const AdminAuth = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -52,21 +55,22 @@ const AdminAuth = () => {
 
   return (
     <main className="admin-auth-page">
-      <nav className="admin-auth-navbar" aria-label="Admin authentication">
+      <nav className="admin-auth-navbar" aria-label={t("Admin authentication")}>
         <button
           type="button"
           className="admin-auth-brand"
           onClick={() => navigate("/")}
-          aria-label="Go to welcome page"
+          aria-label={t("Go to welcome page")}
         >
           <BrandLogo variant="full" size="nav" />
         </button>
         <div className="admin-auth-navbar-actions">
           <span className="admin-nav-status">
             <FaShieldAlt />
-            Secure Admin Access
+            {t("Secure Admin Access")}
           </span>
           <ThemeToggle />
+          <LanguageToggle className="theme-toggle" />
         </div>
       </nav>
 
@@ -88,13 +92,13 @@ const AdminAuth = () => {
           <form className="admin-auth-form" onSubmit={handleLogin}>
             <span className="admin-portal-badge">
               <FaUserShield />
-              Admin Portal
+              {t("Admin Portal")}
             </span>
-            <h1>Admin Login</h1>
-            <p>Access your admin dashboard securely.</p>
+            <h1>{t("Admin Login", "دخول المسؤول")}</h1>
+            <p>{t("Access your admin dashboard securely.")}</p>
 
             <label>
-              <span>Email</span>
+              <span>{t("Email", "البريد الإلكتروني")}</span>
               <input
                 type="email"
                 value={email}
@@ -108,7 +112,7 @@ const AdminAuth = () => {
             </label>
 
             <label>
-              <span>Password</span>
+              <span>{t("Password", "كلمة المرور")}</span>
               <input
                 type="password"
                 value={password}
@@ -116,29 +120,29 @@ const AdminAuth = () => {
                   setPassword(event.target.value);
                   setError("");
                 }}
-                placeholder="Enter password"
+                placeholder={t("Enter password", "أدخل كلمة المرور")}
                 required
               />
             </label>
 
-            {error && <p className="admin-auth-error">{error}</p>}
+            {error && <p className="admin-auth-error">{t(error)}</p>}
 
             <div className="admin-form-row">
               <label className="admin-checkbox">
                 <input type="checkbox" />
-                <span>Remember Me</span>
+                <span>{t("Remember Me")}</span>
               </label>
               <button
                 type="button"
                 className="admin-link-button"
                 onClick={() => navigate("/admin/forgot-password")}
               >
-                Forgot Password
+                {t("Forgot Password")}
               </button>
             </div>
 
             <button type="submit" className="admin-primary-button" disabled={isSubmitting} aria-busy={isSubmitting}>
-              {isSubmitting ? "Signing in..." : "Log In"}
+              {isSubmitting ? t("Signing in...") : t("Log In", "تسجيل الدخول")}
             </button>
           </form>
         </section>
@@ -148,8 +152,8 @@ const AdminAuth = () => {
         type="button"
         className="admin-auth-back"
         onClick={() => navigate("/")}
-        aria-label="Go back to welcome page"
-        title="Back"
+        aria-label={t("Go back to welcome page")}
+        title={t("Back")}
       >
         <FaArrowLeft />
       </button>

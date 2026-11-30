@@ -252,16 +252,16 @@ input, select, textarea { color-scheme: inherit; }
 :root[data-theme="dark"] :is(.btn-light, .btn-outline-secondary, .btn-secondary) { background-color: #213c2a !important; border-color: var(--app-border) !important; color: var(--app-text-strong) !important; }
 :root[data-theme="dark"] :is(.accordion-button, .list-group-item) { background-color: var(--app-surface) !important; color: var(--app-text-strong) !important; }
 :root[data-theme="dark"] :is(.accordion-button:not(.collapsed)) { background-color: #213c2a !important; color: #f1f7f2 !important; }
-:root[data-theme="dark"] svg:not(.theme-toggle svg) { color: var(--app-accent); }
+:root[data-theme="dark"] svg:not(.theme-toggle svg):not(:where(.student-sidebar-logout svg, .chatbot-suggestions svg)) { color: var(--app-accent); }
 :root[data-theme="dark"] :is(.admin-primary-button, .student-primary-button, .welcome-start, .admin-portal-nav-button) svg { color: #fff !important; }
 :root[data-theme="dark"] section[class*="section"]:not([class*="welcome"]):not([class*="hero"]):not([class*="banner"]):not([class*="auth-navbar"]) {
   background-color: var(--app-surface) !important;
   border-color: var(--app-border) !important;
 }
-:root[data-theme="dark"] :is(button, [role="button"]):not(.admin-primary-button):not(.student-primary-button):not(.welcome-start):not(.admin-portal-nav-button):not(.theme-toggle) {
+:root[data-theme="dark"] :is(button, [role="button"]):not(.admin-primary-button):not(.student-primary-button):not(.welcome-start):not(.admin-portal-nav-button):not(.theme-toggle):not(:where(.student-header-language, .student-sidebar-logout, .chatbot-suggestion-row)) {
   color: var(--app-text-strong) !important;
 }
-:root[data-theme="dark"] :is(button, [role="button"]):not(.admin-primary-button):not(.student-primary-button):not(.welcome-start):not(.admin-portal-nav-button):not(.theme-toggle):hover {
+:root[data-theme="dark"] :is(button, [role="button"]):not(.admin-primary-button):not(.student-primary-button):not(.welcome-start):not(.admin-portal-nav-button):not(.theme-toggle):not(:where(.student-header-language, .student-sidebar-logout, .chatbot-suggestion-row)):hover {
   background-color: var(--app-hover);
 }
 :root[data-theme="dark"] :is(.admin-portal-shell, .student-dashboard-page) :is(.admin-sidebar-link, .student-sidebar-navigation a) {

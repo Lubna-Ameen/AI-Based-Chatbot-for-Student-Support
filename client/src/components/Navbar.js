@@ -1,6 +1,11 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import BrandLogo from "./BrandLogo";
 import ThemeToggle from "./ThemeToggle";
+import { usePortalLanguage } from "../language/LanguageContext";
+import LanguageToggle from "../language/LanguageToggle";
+
+const arabicLabels = { Home: "الرئيسية", "About Us": "من نحن", "Contact Us": "اتصل بنا",
+  Login: "تسجيل الدخول", Register: "التسجيل", Logout: "تسجيل الخروج" };
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -21,6 +26,7 @@ const dashboardNavItems = [
 const Navbar = ({ showAdminPortal = false, variant = "default" }) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = usePortalLanguage();
   const items = variant === "dashboard" ? dashboardNavItems : navItems;
 
   const isActive = (path) => {
@@ -32,7 +38,7 @@ const Navbar = ({ showAdminPortal = false, variant = "default" }) => {
   };
 
   return (
-    <nav className="site-navbar" aria-label="Main navigation">
+    <nav className="site-navbar" aria-label={t("Main navigation", "التنقل الرئيسي")}>
       <button
         type="button"
         className="site-navbar-brand"
@@ -51,7 +57,7 @@ const Navbar = ({ showAdminPortal = false, variant = "default" }) => {
             onClick={() => navigate(item.path)}
             aria-current={isActive(item.path) ? "page" : undefined}
           >
-            {item.label}
+            {t(item.label, arabicLabels[item.label])}
           </button>
         ))}
         {showAdminPortal && (
@@ -60,10 +66,11 @@ const Navbar = ({ showAdminPortal = false, variant = "default" }) => {
             className="admin-portal-nav-button"
             onClick={() => navigate("/admin/login")}
           >
-            Admin Portal
+            {t("Admin Portal", "بوابة المسؤول")}
           </button>
         )}
         <ThemeToggle />
+        <LanguageToggle />
       </div>
     </nav>
   );

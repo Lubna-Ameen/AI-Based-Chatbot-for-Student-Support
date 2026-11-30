@@ -1,4 +1,5 @@
 const { getJourneyMilestones } = require("../client/src/utils/academicJourney.js");
+const { unavailableRisk } = require("./academicRisk");
 const numeric = (value) => typeof value === "number" && Number.isFinite(value) ? value : null;
 const safeProfile = (student) => Object.fromEntries(["_id", "name", "email", "studentId", "phoneNumber", "program", "academicYear", "department", "role"].map((key) => [key, student[key]]));
 
@@ -50,7 +51,8 @@ const buildAcademicView = (student, inputRecord, demo = false) => {
     failedCourses: progress.failedCourses, completedCredits, credits: completedCredits, totalCredits: requiredCredits,
     graduationProgress: progress.graduationProgress, recommendations, courses,
     attendance: attendance.length ? Math.round(attendance.reduce((sum, value) => sum + value, 0) / attendance.length) + "%" : isDemo && numeric(record?.demoSnapshot?.attendancePercentage) !== null ? record.demoSnapshot.attendancePercentage + "%" : null,
-    aiPrediction: "", predictionStatus: "Unavailable ? no trained prediction model is configured.", riskStatus: "", alerts: [],
+    academicRisk: unavailableRisk(record),
+    aiPrediction: "", predictionStatus: "Unavailable: no trained prediction model is configured.", riskStatus: "", alerts: [],
   };
   return { student: profile, progress };
 };

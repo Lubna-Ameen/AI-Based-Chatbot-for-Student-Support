@@ -1,3 +1,5 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
+import LanguageToggle from "../../language/LanguageToggle";
 import { useMemo, useState } from "react";
 import {
   FaArrowLeft,
@@ -17,6 +19,7 @@ import "../Style.css";
 
 const steps = ["Forgot Password", "Email Verification", "Change Password"];
 const AdminForgotPassword = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [email, setEmail] = useState("");
@@ -88,19 +91,20 @@ const AdminForgotPassword = () => {
       <div className="admin-orb admin-orb-two"></div>
       <div className="admin-orb admin-orb-three"></div>
 
-      <nav className="admin-auth-navbar" aria-label="Admin password recovery">
+      <nav className="admin-auth-navbar" aria-label={t("Admin password recovery")}>
         <button
           type="button"
           className="admin-auth-brand"
           onClick={() => navigate("/")}
-          aria-label="Go to welcome page"
+          aria-label={t("Go to welcome page")}
         >
           <BrandLogo variant="full" size="nav" />
         </button>
         <span className="admin-nav-status">
           <FaShieldAlt />
-          Password Recovery
+          {t("Password Recovery")}
         </span>
+        <LanguageToggle className="theme-toggle" />
       </nav>
 
       <section className="admin-auth-shell">
@@ -125,19 +129,19 @@ const AdminForgotPassword = () => {
           <div className="admin-leaf-detail admin-leaf-two">
             <FaLeaf />
           </div>
-          <div className="admin-glass-chip chip-one">Reset Token</div>
-          <div className="admin-glass-chip chip-two">Protected</div>
+          <div className="admin-glass-chip chip-one">{t("Reset Token")}</div>
+          <div className="admin-glass-chip chip-two">{t("Protected")}</div>
         </div>
 
         <section className="admin-auth-card admin-forgot-card">
-          <div className="admin-stepper" aria-label="Password reset progress">
+          <div className="admin-stepper" aria-label={t("Password reset progress")}>
             {steps.map((stepLabel, index) => (
               <div
                 className={index <= step ? "admin-step active" : "admin-step"}
                 key={stepLabel}
               >
                 <span>{index + 1}</span>
-                <strong>{stepLabel}</strong>
+                <strong>{t(stepLabel)}</strong>
               </div>
             ))}
           </div>
@@ -148,16 +152,16 @@ const AdminForgotPassword = () => {
                 {step === 0 && <FaEnvelope />}
                 {step === 1 && <FaFingerprint />}
                 {step === 2 && <FaKey />}
-                {steps[step]}
+                {t(steps[step])}
               </span>
               <BrandLogo className="admin-card-logo" size="small" />
 
               {step === 0 && (
                 <>
-                <h1>Forgot Password</h1>
-                <p>Enter your admin email to receive a verification code.</p>
+                <h1>{t("Forgot Password", "نسيت كلمة المرور")}</h1>
+                <p>{t("Enter your admin email to receive a verification code.")}</p>
                 <label>
-                  <span>Email</span>
+                  <span>{t("Email", "البريد الإلكتروني")}</span>
                   <input
                     type="email"
                     value={email}
@@ -169,19 +173,19 @@ const AdminForgotPassword = () => {
                     required
                   />
                 </label>
-                {error && <p className="admin-auth-error">{error}</p>}
+                {error && <p className="admin-auth-error">{t(error)}</p>}
                 <button type="submit" className="admin-primary-button">
-                  Send Verification Code
+                  {t("Send Verification Code")}
                 </button>
                 </>
               )}
 
               {step === 1 && (
                 <>
-                <h1>Email Verification</h1>
-                <p>Enter the verification code sent to your admin email address.</p>
+                <h1>{t("Email Verification", "التحقق من البريد الإلكتروني")}</h1>
+                <p>{t("Enter the verification code sent to your admin email address.")}</p>
                 <label>
-                  <span>Verification Code</span>
+                  <span>{t("Verification Code", "رمز التحقق")}</span>
                   <input
                     type="text"
                     value={verificationCode}
@@ -189,23 +193,23 @@ const AdminForgotPassword = () => {
                       setVerificationCode(event.target.value);
                       setError("");
                     }}
-                    placeholder="Enter verification code"
+                    placeholder={t("Enter verification code", "أدخل رمز التحقق")}
                     required
                   />
                 </label>
-                {error && <p className="admin-auth-error">{error}</p>}
+                {error && <p className="admin-auth-error">{t(error)}</p>}
                 <button type="submit" className="admin-primary-button" disabled={isSubmitting}>
-                  {isSubmitting ? "Verifying..." : "Verify Code"}
+                  {isSubmitting ? t("Verifying...", "جارٍ التحقق…") : t("Verify Code", "تحقق من الرمز")}
                 </button>
                 </>
               )}
 
               {step === 2 && (
                 <>
-                <h1>Change Password</h1>
-                <p>Create a new password for your admin account.</p>
+                <h1>{t("Change Password", "تغيير كلمة المرور")}</h1>
+                <p>{t("Create a new password for your admin account.")}</p>
                 <label>
-                  <span>New Password</span>
+                  <span>{t("New Password", "كلمة المرور الجديدة")}</span>
                   <input
                     type="password"
                     value={password}
@@ -213,7 +217,7 @@ const AdminForgotPassword = () => {
                       setPassword(event.target.value);
                       setError("");
                     }}
-                    placeholder="Create new password"
+                    placeholder={t("Create new password", "أنشئ كلمة مرور جديدة")}
                     required
                   />
                 </label>
@@ -226,14 +230,14 @@ const AdminForgotPassword = () => {
                         key={rule.label}
                       >
                         <FaCheckCircle />
-                        <span>{rule.label}</span>
+                        <span>{t(rule.label)}</span>
                       </div>
                     ))}
                   </div>
                 )}
 
                 <label>
-                  <span>Confirm Password</span>
+                  <span>{t("Confirm Password", "تأكيد كلمة المرور")}</span>
                   <input
                     type="password"
                     value={confirmPassword}
@@ -241,13 +245,13 @@ const AdminForgotPassword = () => {
                       setConfirmPassword(event.target.value);
                       setError("");
                     }}
-                    placeholder="Confirm new password"
+                    placeholder={t("Confirm new password", "أكّد كلمة المرور الجديدة")}
                     required
                   />
                 </label>
-                {error && <p className="admin-auth-error">{error}</p>}
+                {error && <p className="admin-auth-error">{t(error)}</p>}
                 <button type="submit" className="admin-primary-button" disabled={isSubmitting}>
-                  {isSubmitting ? "Resetting..." : "Reset Password"}
+                  {isSubmitting ? t("Resetting...", "جارٍ إعادة التعيين…") : t("Reset Password", "إعادة تعيين كلمة المرور")}
                 </button>
                 </>
               )}
@@ -260,8 +264,8 @@ const AdminForgotPassword = () => {
         type="button"
         className="admin-auth-back"
         onClick={() => (step > 0 ? setStep((currentStep) => currentStep - 1) : navigate("/admin/login"))}
-        aria-label="Go back"
-        title="Back"
+        aria-label={t("Go back")}
+        title={t("Back")}
       >
         <FaArrowLeft />
       </button>

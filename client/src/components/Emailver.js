@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../language/LanguageContext";
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -8,6 +9,7 @@ import BrandLogo from './BrandLogo';
 import './Style.css';
 
 const Emailver = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const isPasswordReset = location.state?.isPasswordReset === true;
@@ -105,23 +107,23 @@ const Emailver = () => {
         <form className="form-box" onSubmit={handleSubmit(onSubmit)}>
           <BrandLogo className="verification-logo" size="medium" />
 
-          <h2>{isPasswordReset ? 'Verify Reset Code' : 'Email Verification'}</h2>
+          <h2>{isPasswordReset ? t("Verify Reset Code", "تحقق من رمز إعادة التعيين") : t("Email Verification", "التحقق من البريد الإلكتروني")}</h2>
           <p className="emailver-description">
-            Enter the OTP code sent to your account contact to continue securely.
+            {t("Enter the OTP code sent to your account contact to continue securely.")}
           </p>
 
         <input
           type="text"
-          placeholder="Email address or phone number"
+          placeholder={t("Email address or phone number", "البريد الإلكتروني أو رقم الهاتف")}
           {...register('email', {
             required: 'Email or phone number is required',
           })}
         />
-        {errors.email && <p className="error-message">{errors.email.message}</p>}
+        {errors.email && <p className="error-message">{t(errors.email.message)}</p>}
 
         <input
           type="text"
-          placeholder="OTP Code"
+          placeholder={t("OTP Code", "رمز التحقق")}
           {...register('otp', {
             required: 'OTP is required',
             minLength: {
@@ -134,21 +136,22 @@ const Emailver = () => {
             },
           })}
         />
-        {errors.otp && <p className="error-message">{errors.otp.message}</p>}
+        {errors.otp && <p className="error-message">{t(errors.otp.message)}</p>}
 
-        {errors.root && <p className="error-message">{errors.root.message}</p>}
+        {errors.root && <p className="error-message">{t(errors.root.message)}</p>}
 
         <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Verifying...' : isPasswordReset ? 'Verify Code' : 'Verify Email'}
+          {isSubmitting ? t("Verifying...", "جارٍ التحقق…")
+            : isPasswordReset ? t("Verify Code", "تحقق من الرمز") : t("Verify Email", "تحقق من البريد الإلكتروني")}
         </button>
 
         <button type="button" className="link-button" onClick={resendOtp}>
-          Resend OTP
+          {t("Resend OTP", "إعادة إرسال الرمز")}
         </button>
 
         <p>
-          Already verified? <button type="button" className="link-button" onClick={() => navigate('/login')}>
-            Go to Login
+          {t("Already verified?", "تم التحقق بالفعل؟")} <button type="button" className="link-button" onClick={() => navigate('/login')}>
+            {t("Go to Login")}
           </button>
         </p>
         </form>
@@ -157,7 +160,7 @@ const Emailver = () => {
           type="button"
           className="back-icon"
           onClick={() => navigate(-1)}
-          aria-label="Go back"
+          aria-label={t("Go back")}
         >
           <FaArrowLeft />
         </button>

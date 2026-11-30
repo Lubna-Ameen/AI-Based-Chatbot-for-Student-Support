@@ -1,7 +1,9 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useEffect, useState } from "react";
 import { get, put } from "./adminApi";
 
 const AdminProfile = () => {
+  const { t } = usePortalLanguage();
   const [profile, setProfile] = useState({ email: "", displayName: "", title: "" });
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -34,24 +36,24 @@ const AdminProfile = () => {
     <section className="admin-student-management admin-section-card">
       <div className="admin-section-heading">
         <div>
-          <p className="admin-eyebrow">ACCOUNT SETTINGS</p>
-          <h2>Admin Profile</h2>
-          <p>Update the display information associated with your account.</p>
+          <p className="admin-eyebrow">{t("ACCOUNT SETTINGS")}</p>
+          <h2>{t("Admin Profile", "ملف المسؤول")}</h2>
+          <p>{t("Update the display information associated with your account.")}</p>
         </div>
       </div>
-      {message && <p className="message-box">{message}</p>}
-      {error && <p className="admin-auth-error" role="alert">{error}</p>}
+      {message && <p className="message-box">{t(message)}</p>}
+      {error && <p className="admin-auth-error" role="alert">{t(error)}</p>}
       <div className="admin-profile-summary">
         <span className="admin-profile-avatar">{(profile.displayName || profile.email || "A").charAt(0).toUpperCase()}</span>
         <div><strong>{profile.displayName || "Administrator"}</strong><span>{profile.email || "Loading account…"}</span></div>
       </div>
       <form className="admin-student-edit admin-profile-form" onSubmit={saveProfile}>
         <label>
-          Email
+          {t("Email", "البريد الإلكتروني")}
           <input value={profile.email || ""} readOnly />
         </label>
         <label>
-          Display name
+          {t("Display name")}
           <input
             value={profile.displayName || ""}
             maxLength={100}
@@ -61,14 +63,14 @@ const AdminProfile = () => {
           />
         </label>
         <label>
-          Title
+          {t("Title")}
           <input
             value={profile.title || ""}
             maxLength={100}
             onChange={(event) => setProfile({ ...profile, title: event.target.value })}
           />
         </label>
-        <div className="admin-form-actions"><button type="submit" className="admin-primary-button">Save profile</button></div>
+        <div className="admin-form-actions"><button type="submit" className="admin-primary-button">{t("Save profile")}</button></div>
       </form>
     </section>
   );

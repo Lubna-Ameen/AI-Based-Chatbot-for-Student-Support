@@ -28,11 +28,12 @@ import Notifications from "./components/Notifications";
 import MyProgress from "./components/MyProgress";
 import Chatbot from "./components/Chatbot";
 import StudentDashboard from "./components/StudentDashboard/StudentDashboard";
+import { LanguageProvider } from "./language/LanguageContext";
 /* The App component sets up the routing for the application using React Router. It defines routes for public, student, and admin pages.
  The NextButton component is included outside of the Routes to ensure it is rendered on all pages. */
 function App() {
   return (
-    <BrowserRouter>
+    <LanguageProvider><BrowserRouter>
       <Routes>
         <Route path="/" element={<Welcome />} />
         <Route path="/welcome" element={<Welcome />} />
@@ -63,7 +64,7 @@ function App() {
         <Route path="*" element={<Welcome />} />
       </Routes>
       <NextButton />
-    </BrowserRouter>
+    </BrowserRouter></LanguageProvider>
   );
 }
 

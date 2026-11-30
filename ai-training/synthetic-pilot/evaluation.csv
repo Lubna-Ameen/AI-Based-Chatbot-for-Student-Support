@@ -1,0 +1,21 @@
+id,text,intent,language,group_id,source_ref,review
+syn-evaluation-1,"وين أراجع إذا اختفى مقرر من الجدول بعد دمج الشعب؟",course_registration,ar,syn-evaluation-1,syn-evaluation-1,SYNTHETIC
+syn-evaluation-2,"هل هناك مسار خاص لتسجيل مقرر يُدرّس عن بعد؟",course_registration,ar,syn-evaluation-2,syn-evaluation-2,SYNTHETIC
+syn-evaluation-3,"وش الإجراء لإلغاء طلب تغيير الشعبة قبل ما يعتمدوه؟",course_registration,ar,syn-evaluation-3,syn-evaluation-3,SYNTHETIC
+syn-evaluation-4,"كيف أسجّل مقررًا مشتركًا بين مستويين إذا ظهر برقمين مختلفين؟",course_registration,ar,syn-evaluation-4,syn-evaluation-4,SYNTHETIC
+syn-evaluation-5,"إذا حصلت على موافقة لتجاوز شرط سابق كيف تظهر الموافقة في التسجيل؟",course_registration,ar,syn-evaluation-5,syn-evaluation-5,SYNTHETIC
+syn-evaluation-6,"Can a placement module be enrolled through the same portal as taught classes?",course_registration,en,syn-evaluation-6,syn-evaluation-6,SYNTHETIC
+syn-evaluation-7,"How do I register when a previous admission deferral leaves my term inactive?",course_registration,en,syn-evaluation-7,syn-evaluation-7,SYNTHETIC
+syn-evaluation-8,"Which registration category should I choose to audit a class without credits?",course_registration,en,syn-evaluation-8,syn-evaluation-8,SYNTHETIC
+syn-evaluation-9,"Can I enrol in an intensive course whose dates run across two teaching periods?",course_registration,en,syn-evaluation-9,syn-evaluation-9,SYNTHETIC
+syn-evaluation-10,"The enrolment form asks for delivery mode before it shows classes. What should I select?",course_registration,en,syn-evaluation-10,syn-evaluation-10,SYNTHETIC
+syn-evaluation-11,"إذا تغير المشرف في نص الفصل من يكمل معي خطة المتابعة؟",academic_support,ar,syn-evaluation-11,syn-evaluation-11,SYNTHETIC
+syn-evaluation-12,"أحتاج جلسة مشتركة مع مرشدي ومدرس المادة، كيف أطلبها؟",academic_support,ar,syn-evaluation-12,syn-evaluation-12,SYNTHETIC
+syn-evaluation-13,"هل أقدر أرفع ملاحظاتي عن جلسة الإرشاد بسرية؟",academic_support,ar,syn-evaluation-13,syn-evaluation-13,SYNTHETIC
+syn-evaluation-14,"من يساعدني أرجع للدراسة بعد انقطاع طويل؟",academic_support,ar,syn-evaluation-14,syn-evaluation-14,SYNTHETIC
+syn-evaluation-15,"وين أطلب دعم في قراءة المراجع الأكاديمية إذا كانت لغتي ضعيفة؟",academic_support,ar,syn-evaluation-15,syn-evaluation-15,SYNTHETIC
+syn-evaluation-16,"Who can help me understand academic expectations before I return from an exchange?",academic_support,en,syn-evaluation-16,syn-evaluation-16,SYNTHETIC
+syn-evaluation-17,"Does the advising office provide a written action plan after an appointment?",academic_support,en,syn-evaluation-17,syn-evaluation-17,SYNTHETIC
+syn-evaluation-18,"Can the student learning team help me practise giving constructive feedback in group work?",academic_support,en,syn-evaluation-18,syn-evaluation-18,SYNTHETIC
+syn-evaluation-19,"I am struggling to learn from recorded lectures. Is there someone who can coach me on that?",academic_support,en,syn-evaluation-19,syn-evaluation-19,SYNTHETIC
+syn-evaluation-20,"Who at the university can help me choose accessible study tools for my coursework?",academic_support,en,syn-evaluation-20,syn-evaluation-20,SYNTHETIC

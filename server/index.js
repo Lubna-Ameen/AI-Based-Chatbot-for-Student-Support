@@ -1,5 +1,6 @@
 const { isUtasStudentEmail, STUDENT_EMAIL_MESSAGE } = require("../client/src/utils/studentEmail");
 const { buildAcademicView } = require("./studentAcademics");
+const { unavailableRisk } = require("./academicRisk");
 const createStudentAuth = require("./studentAuth");
 const loadStudentProfileOptions = require("./studentProfileOptions");
 const { isAcademicYear, isPhoneNumber } = require("../client/src/utils/profileValidation");
@@ -834,6 +835,40 @@ app.get("/student/academic-progress", async (req, res) => {
   }
 });
 
+app.get("/student/academic-progress.csv", async (req, res) => {
+  try {
+    if (!isDatabaseConnected()) {
+      return res.status(503).send({ success: false, message: "Database not connected" });
+    }
+    const { progress } = await loadAcademicView(req.student);
+    if (!progress.available) {
+      return res.status(404).send({ success: false, message: "Academic data is not available yet." });
+    }
+    const rows = [
+      ["Metric", "Value"],
+      ["Record status", progress.provenance.kind === "demo" ? "DEMO - NOT OFFICIALLY VERIFIED" : progress.provenance.label],
+      ["Academic level", progress.academicLevel],
+      ["Overall CGPA", progress.currentCgpa],
+      ["Semester GPA", progress.semesterGpa],
+      ["Level CGPA", progress.levelCgpa],
+      ["Completed courses", progress.completedCourses],
+      ["Remaining courses", progress.remainingCourses],
+      ["Completed credits", progress.completedCredits],
+      ["Remaining credits", progress.remainingCredits],
+    ];
+    const csvCell = value => {
+      const text = String(value ?? "");
+      const safe = typeof value === "string" && /^[\s]*[=+@-]/.test(text) ? "'" + text : text;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    };
+    return res.set("Cache-Control", "no-store").type("csv").attachment("academic-progress.csv")
+      .send("\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n");
+  } catch (error) {
+    console.error(`[student-progress] Export failed (${error.name || "Error"}).`);
+    return res.status(500).send({ success: false, message: "Unable to export academic progress" });
+  }
+});
+
 app.get("/student/support-requests", async (req, res) => {
   try {
     if (!isDatabaseConnected()) {
@@ -1123,7 +1158,20 @@ const findStudentByIdentifier = (identifier) => {
   });
 };
 
-const { respond: academicAdvisor, ENGINE: academicAdvisorEngine } = require("./advisor/respond");
+const { ENGINE: academicAdvisorEngine } = require("./advisor/respond");
+const { languageFor } = require("./advisor/bilingual");
+const { distressAnswer } = require("./advisor/studySupport");
+const { orchestrate } = require("./advisor/orchestrate");
+const { observeShadow } = require("./advisor/shadowClassifier");
+
+function omitChatUrls(text) {
+  return text
+    .replace(/\[([^\]\n]+)\]\([^\s)]+\)/g, "$1")
+    .replace(/<?(?:\b[a-z][a-z\d+.-]*:\/\/|\/\/(?=[a-z0-9.-]+\.)|\bwww\.)[^\s<>"“”«»،؛]+>?|\b(?:[a-z\d-]+\.)*utas\.edu\.om\b(?:\/[^\s<>"“”«»،؛]*)?/gi,
+      url => url.match(/[.!?؟]+$/)?.[0] || "")
+    .replace(/[ \t]+([.,!?،؛؟])/g, "$1")
+    .trim();
+}
 const { getContext, keyFor, clearContext } = require("./advisor/context");
 const { extractPdf } = require("./advisor/pdf");
 
@@ -1147,16 +1195,37 @@ app.delete("/student/chatbot/document", (req, res) => {
   return res.send({ success: true });
 });
 app.post("/student/chatbot", async (req, res) => {
+  let language = languageFor(req.body?.question, req.body?.language);
   try {
     if (typeof req.body?.question !== "string" || !req.body.question.trim() || req.body.question.length > 4000) {
-      return res.status(400).send({ success: false, message: "Enter an academic question of 1–4000 characters." });
+      return res.status(400).send({ success: false, language, message: language === "ar" ? "أدخل سؤالاً أكاديمياً من 1 إلى 4000 حرف." : "Enter an academic question of 1–4000 characters." });
+    }
+    const question = req.body.question.trim();
+    const context = getContext(keyFor(req.student, req.studentSession));
+    if (!["ar", "en"].includes(req.body.language) && context.studySupport?.route === "gpa_planning" &&
+        context.gpaPlan?.awaitingCurrent && /^-?\p{Nd}+(?:[.٫]\p{Nd}+)?[.!؟?]?$/u.test(question)) {
+      language = context.gpaPlan.language;
+    }
+    const distress = distressAnswer(question, language);
+    if (distress) {
+      delete context.studySupport;
+      return res.set("X-Academic-Advisor", academicAdvisorEngine).send({ success: true, ...distress, language, engine: academicAdvisorEngine });
     }
     const view = await loadAcademicView(req.student);
-    const result = academicAdvisor(view, req.body.question.trim(), getContext(keyFor(req.student, req.studentSession)));
-    return res.set("X-Academic-Advisor", academicAdvisorEngine).send({ success: true, ...result, engine: academicAdvisorEngine });
+    const result = orchestrate(view, question, language, context);
+    observeShadow(question, result.intents);
+    const { citations, sources, answer, missingInformation, ...response } = result;
+    return res.set("X-Academic-Advisor", academicAdvisorEngine).send({
+      success: true,
+      ...response,
+      answer: omitChatUrls(answer),
+      missingInformation: missingInformation?.map(omitChatUrls),
+      language,
+      engine: academicAdvisorEngine,
+    });
   } catch (error) {
     console.error(`[student-chatbot] Failed to answer (${error.name || "Error"}).`);
-    return res.status(500).send({ success: false, needsSupport: true, engine: academicAdvisorEngine, message: "I could not retrieve or analyze your academic information right now. Please try again or use Need Academic Support." });
+    return res.status(500).send({ success: false, needsSupport: true, engine: academicAdvisorEngine, language, message: language === "ar" ? "تعذر الوصول إلى معلوماتك الأكاديمية الآن. حاول مرة أخرى أو تواصل مع الدعم الأكاديمي." : "I could not retrieve or analyze your academic information right now. Please try again or use Need Academic Support." });
   }
 });
 const normalizeSmtpCredential = (value) => String(value || "").replace(/\s+/g, "").trim();
@@ -2102,6 +2171,8 @@ app.put("/admin/students/:id/academics", async (req, res) => {
   }
 });
 
+const { layoutAdminReport } = require("./adminReportLayout");
+
 const escapePdfText = (value) =>
   String(value ?? "—")
     .replace(/[^\x20-\x7E]/g, "?")
@@ -2121,32 +2192,30 @@ const createPdfBuffer = (title, lines) => {
   for (let index = 0; index < contentLines.length; index += 50) {
     pageLines.push(contentLines.slice(index, index + 50));
   }
-  const pageObjectIds = pageLines.map((_, index) => 3 + index * 2);
-  const fontObjectId = 3 + pageLines.length * 2;
+  return serializePdf(pageLines.map(page => [
+    "BT", "/F1 11 Tf", "50 780 Td", "14 TL",
+    ...page.flatMap((line, index) => [`(${line}) Tj`, ...(index < page.length - 1 ? ["T*"] : [])]),
+    "ET",
+  ].join("\n")));
+};
+
+const serializePdf = (pages) => {
+  const pageObjectIds = pages.map((_, index) => 3 + index * 2);
+  const fontObjectId = 3 + pages.length * 2;
   const objects = [
     `<< /Type /Catalog /Pages 2 0 R >>`,
-    `<< /Type /Pages /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageLines.length} >>`,
+    `<< /Type /Pages /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pages.length} >>`,
   ];
-  for (const [index, page] of pageLines.entries()) {
+  for (const [index, textCommands] of pages.entries()) {
     const pageObjectId = pageObjectIds[index];
     const contentObjectId = pageObjectId + 1;
-    const textCommands = [
-      "BT",
-      "/F1 11 Tf",
-      "50 780 Td",
-      "14 TL",
-      ...page.flatMap((line, lineIndex) => [
-        `(${line}) Tj`,
-        ...(lineIndex < page.length - 1 ? ["T*"] : []),
-      ]),
-      "ET",
-    ].join("\n");
     objects.push(
-      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 ${fontObjectId} 0 R >> >> /Contents ${contentObjectId} 0 R >>`,
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 ${fontObjectId} 0 R /F2 ${fontObjectId + 1} 0 R >> >> /Contents ${contentObjectId} 0 R >>`,
       `<< /Length ${Buffer.byteLength(textCommands, "ascii")} >>\nstream\n${textCommands}\nendstream`
     );
   }
   objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+  objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
   let pdf = "%PDF-1.4\n";
   const offsets = [0];
   for (const [index, object] of objects.entries()) {
@@ -2162,7 +2231,7 @@ const createPdfBuffer = (title, lines) => {
 
 const getAdminSummaryReport = async () => {
   const [students, records] = await Promise.all([
-    UserModel.find({ role: { $ne: "admin" } }).select("name email department program").lean(),
+    UserModel.find({ role: { $ne: "admin" } }).select("name studentId department program").lean(),
     AcademicRecordModel.find({ verified: true }).lean(),
   ]);
   const recordByStudent = new Map(records.map((record) => [String(record.studentId), record]));
@@ -2214,24 +2283,46 @@ app.get("/admin/reports/summary", async (req, res) => {
   }
 });
 
+const reportColumns = (...columns) => columns.map(([label, width, numeric]) => ({ label, width, numeric }));
+const formatReportNumber = (value, digits = 2, suffix = "") =>
+  Number.isFinite(value) ? value.toFixed(digits) + suffix : "Unavailable";
+const bundledDemoCount = () => {
+  try {
+    return readDemoAcademicDataset()?.records.length ?? "Unavailable";
+  } catch (error) {
+    console.warn(`[admin-reports] Demo count unavailable (${error.name || "Error"}).`);
+    return "Unavailable";
+  }
+};
+
 app.get("/admin/reports/summary.pdf", async (req, res) => {
   try {
     const report = await getAdminSummaryReport();
-    const lines = [
-      `Generated: ${report.generatedAt.toISOString()}`,
-      `Student count: ${report.studentCount}`,
-      `Verified academic records: ${report.verifiedAcademicRecords}`,
-      `Average CGPA: ${report.averageCGPA ?? "Unavailable"}`,
-      `Average attendance: ${report.averageAttendancePercentage ?? "Unavailable"}`,
-      `Active academic warnings: ${report.activeAcademicWarnings}`,
-      "",
-      "Student academic summary:",
-      ...report.students.map((student) =>
-        `${student.studentId || "No ID"} | ${student.name} | ${student.department || "—"} | ${student.program || "—"} | CGPA ${student.cgpa ?? "Unavailable"}`
-      ),
-    ];
-    res.type("application/pdf").attachment("admin-summary-report.pdf");
-    return res.send(createPdfBuffer("Admin Summary Report", lines));
+    const layout = layoutAdminReport({
+      title: "Admin Summary Report",
+      subtitle: "Application accounts and verified academic records",
+      metrics: [
+        `Application student accounts: ${report.studentCount}`,
+        `Verified academic records: ${report.verifiedAcademicRecords}`,
+        `Average CGPA: ${formatReportNumber(report.averageCGPA)}`,
+        `Average attendance: ${formatReportNumber(report.averageAttendancePercentage, 2, "%")}`,
+        `Active academic warnings: ${report.verifiedAcademicRecords ? report.activeAcademicWarnings : "Unavailable"}`,
+      ],
+      notes: [
+        `Generated: ${report.generatedAt.toISOString()}`,
+        `Separate bundled synthetic academic dataset: ${bundledDemoCount()} records. These are excluded from verified statistics.`,
+        ...(!report.verifiedAcademicRecords ? ["No verified academic records are available. The table lists application accounts only."] : []),
+        "A dash indicates unavailable data. Average CGPA uses recorded verified semester snapshots.",
+      ],
+      sections: [{
+        heading: "Application student accounts",
+        columns: reportColumns(["Student ID", 90], ["Student name", 144], ["Department", 112], ["Program", 140], ["CGPA", 54, true]),
+        rows: report.students.map(student => [student.studentId, student.name, student.department, student.program,
+          Number.isFinite(student.cgpa) ? student.cgpa.toFixed(2) : null]),
+      }],
+    });
+    res.set("Cache-Control", "no-store").type("application/pdf").attachment("admin-summary-report.pdf");
+    return res.send(serializePdf(layout));
   } catch (error) {
     console.error(`[admin-reports] PDF generation failed (${error.name || "Error"}).`);
     return res.status(500).send({ success: false, message: "Unable to generate Admin summary PDF" });
@@ -2338,32 +2429,47 @@ app.get("/admin/reports/demo-period.pdf", async (req, res) => {
     if (!period) return res.status(404).send({ success: false, message: "No dated demo records are available for this report." });
     const rows = getDemoReportRows(dataset, reportType, period);
     if (!rows.length) return res.status(404).send({ success: false, message: "No demo records match the latest available period." });
-    const mean = (values) => {
+    const mean = (values, suffix) => {
       const available = values.filter(Number.isFinite);
-      return available.length ? Math.round((available.reduce((sum, value) => sum + value, 0) / available.length) * 100) / 100 : "Unavailable";
+      return formatReportNumber(available.length ? available.reduce((sum, value) => sum + value, 0) / available.length : null, 2, suffix);
     };
     const label = reportType === "semester" ? "Latest available semester" : "Latest available academic year";
     const periodLabel = reportType === "semester" ? `${period.semester} (${period.academicYear})` : period;
     const matchingSemesters = [...new Set(rows.map((row) => String(row.semester || "").trim()).filter(Boolean))].sort();
-    const lines = [
-      "DEMO / UNVERIFIED DATA - NOT OFFICIAL ACADEMIC RECORDS",
-      "Source: bundled synthetic academic dataset",
-      `${label}: ${periodLabel}`,
-      `Matching semesters included: ${matchingSemesters.join(", ") || "Unavailable"}`,
-      `Student records included: ${rows.length}`,
-      `Average DEMO CGPA: ${mean(rows.map((row) => row.cgpa))}`,
-      `Average DEMO semester GPA: ${mean(rows.map((row) => row.sgpa))}`,
-      `Average DEMO attendance: ${mean(rows.map((row) => row.attendancePercentage))}${rows.some((row) => Number.isFinite(row.attendancePercentage)) ? "%" : ""}`,
-      "",
-      "Student demo summaries:",
-      ...rows.map((row) => {
-        const student = row.student || {};
-        return `${row.studentId} | ${student.name || "Demo student"} | ${student.major || "Program unavailable"} | Semester ${row.semester || "Unavailable"} | CGPA ${row.cgpa ?? "Unavailable"} | SGPA ${row.sgpa ?? "Unavailable"} | Credits passed ${row.creditsPassed ?? "Unavailable"} | Registered ${row.registeredCourses?.length ?? 0} | Completed ${row.completedCourses?.length ?? 0} | Failed ${row.failedCourses?.length ?? 0}`;
-      }),
-    ];
+    const layout = layoutAdminReport({
+      title: reportType === "semester" ? "Semester Academic Report" : "Yearly Academic Report",
+      subtitle: periodLabel,
+      demo: true,
+      metrics: [
+        `${label}: ${periodLabel}`,
+        `Matching semesters included: ${matchingSemesters.join(", ")}`,
+        `Student-period records included: ${rows.length}`,
+        `Distinct demo students: ${new Set(rows.map(row => row.studentId)).size}`,
+        `Average DEMO CGPA: ${mean(rows.map(row => row.cgpa))}`,
+        `Average DEMO semester GPA: ${mean(rows.map(row => row.sgpa))}`,
+        `Average DEMO attendance: ${mean(rows.map(row => row.attendancePercentage), "%")}`,
+      ],
+      notes: [
+        ...(reportType === "yearly" && matchingSemesters.length === 1
+          ? [`Partial-year coverage: only ${matchingSemesters[0]} is available.`] : []),
+        "Source: bundled synthetic academic dataset. Application account totals are reported separately in the Summary.",
+        "Averages use available values across the included records. A dash indicates unavailable data.",
+        "Credits are credits passed. Reg., Comp. and Fail count registered, completed and failed courses.",
+      ],
+      sections: [{
+        heading: "Demo student-period records",
+        columns: reportColumns(["Student ID", 75], ["Student name", 92], ["Program", 96], ["Semester", 55],
+          ["CGPA", 36, true], ["SGPA", 36, true], ["Credits", 46, true], ["Reg.", 36, true],
+          ["Comp.", 36, true], ["Fail", 32, true]),
+        rows: rows.map(row => [row.studentId, row.student.name, row.student.major, row.semester,
+          Number.isFinite(row.cgpa) ? row.cgpa.toFixed(2) : null,
+          Number.isFinite(row.sgpa) ? row.sgpa.toFixed(2) : null, row.creditsPassed,
+          row.registeredCourses?.length, row.completedCourses?.length, row.failedCourses?.length]),
+      }],
+    });
     const filename = reportType === "semester" ? "admin-demo-semester-report.pdf" : "admin-demo-yearly-report.pdf";
-    res.type("application/pdf").attachment(filename);
-    return res.send(createPdfBuffer(`DEMO ${reportType === "semester" ? "Semester" : "Yearly"} Report - ${periodLabel}`, lines));
+    res.set("Cache-Control", "no-store").type("application/pdf").attachment(filename);
+    return res.send(serializePdf(layout));
   } catch (error) {
     console.error(`[admin-reports] Demo PDF generation failed (${error.name || "Error"}).`);
     return res.status(500).send({ success: false, message: "Unable to generate the demo academic report." });
@@ -2421,7 +2527,7 @@ app.get("/admin/risk-monitoring", async (req, res) => {
       AcademicRecordModel.find({ verified: true }).lean(),
     ]);
     const studentById = new Map(students.map((student) => [String(student._id), student]));
-    const monitoredStudents = records.map((record) => {
+    const monitoredStudents = records.filter((record) => record.sourceKind !== "demo").map((record) => {
       const student = studentById.get(String(record.studentId));
       if (!student) return null;
       const metrics = calculateAcademicMetrics(record);
@@ -2439,6 +2545,7 @@ app.get("/admin/risk-monitoring", async (req, res) => {
           metrics.averageAttendancePercentage < attendanceLimit,
         academicWarnings: (record.academicWarnings || []).filter((warning) => warning.status === "active"),
         mlPrediction: "Prediction unavailable",
+        academicRisk: unavailableRisk(record),
       };
     }).filter(Boolean);
     return res.send({

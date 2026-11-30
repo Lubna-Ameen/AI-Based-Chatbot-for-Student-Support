@@ -1119,9 +1119,53 @@ describe("server API", () => {
     const pdf = response.text || response.body.toString("ascii");
     expect(pdf).toContain("%PDF-1.4");
     expect(pdf).toContain("Verified academic records: 1");
-    expect(pdf).toContain("Average CGPA: 3.2");
-    expect(pdf).toContain("UTAS-1 | Test Student");
+    expect(pdf).toContain("Average CGPA: 3.20");
+    expect(pdf).toContain("(UTAS-1) Tj");
+    expect(pdf).toContain("(Test Student) Tj");
+    expect(pdf).toContain("Separate bundled synthetic academic dataset: 174 records.");
+    expect(pdf).toContain("Page 1 of 1");
     expect(AcademicRecordModel.find).toHaveBeenCalledWith({ verified: true });
+  });
+
+  test("summary PDF separates application accounts from demo records when verified data is absent", async () => {
+    mockAuthenticatedAdmin();
+    const accounts = Array.from({ length: 190 }, (_, index) => ({
+      _id: String(index), name: "Test Student " + (index + 1),
+      program: "Information Technology and Software Engineering",
+    }));
+    jest.spyOn(UserModel, "find").mockReturnValue({
+      select: jest.fn().mockReturnValue({ lean: jest.fn().mockResolvedValue(accounts) }),
+    });
+    jest.spyOn(AcademicRecordModel, "find").mockReturnValue({ lean: jest.fn().mockResolvedValue([]) });
+    const response = await authenticateAdminRequest(request(app).get("/admin/reports/summary.pdf"));
+    expect(response.status).toBe(200);
+    const pdf = response.text || response.body.toString("ascii");
+    expect(pdf).toContain("Application student accounts: 190");
+    expect(pdf).toContain("Separate bundled synthetic academic dataset: 174 records.");
+    expect(pdf).toContain("No verified academic records are available.");
+    expect(pdf).toContain("Average CGPA: Unavailable");
+    expect(pdf).toContain("(Test Student 190) Tj");
+    expect(pdf).not.toContain("No ID");
+  });
+
+  test("authorized admin downloads an individual PDF from the selected verified record", async () => {
+    mockAuthenticatedAdmin();
+    const id = "507f1f77bcf86cd799439011";
+    jest.spyOn(UserModel, "findOne").mockReturnValue({
+      select: jest.fn().mockResolvedValue({ _id: id, name: "Test Student", studentId: "UTAS-1" }),
+    });
+    const find = jest.spyOn(AcademicRecordModel, "findOne").mockReturnValue({
+      lean: jest.fn().mockResolvedValue({ verified: true, semesters: [{ semester: "Term 1", cgpa: 3.2, courses: [] }] }),
+    });
+    const response = await authenticateAdminRequest(
+      request(app).get(`/admin/reports/students/${id}/academic.pdf`)
+    );
+    expect(response.status).toBe(200);
+    expect(response.headers["content-disposition"]).toContain("academic-report-UTAS-1.pdf");
+    const pdf = response.text || response.body.toString("ascii");
+    expect(pdf).toContain("%PDF-1.4");
+    expect(pdf).toContain("CGPA 3.2");
+    expect(find).toHaveBeenCalledWith({ studentId: id });
   });
 
   test("demo report metadata uses the latest available explicit bundled dataset periods", async () => {
@@ -1159,9 +1203,13 @@ describe("server API", () => {
     expect(pdf).toContain("DEMO / UNVERIFIED DATA - NOT OFFICIAL ACADEMIC RECORDS");
     expect(pdf).toContain(period);
     expect(pdf).toContain("Matching semesters included: " + semesters.join(", "));
-    expect(pdf).toContain("Student records included: " + rows.length);
+    expect(pdf).toContain("Student-period records included: " + rows.length);
     expect(pdf).toContain("Average DEMO CGPA:");
-    for (const row of rows) expect(pdf).toContain(row.studentId + " |");
-    expect((pdf.match(/\(26[SJ]\d{5} \|/g) || []).length).toBe(rows.length);
+    for (const row of rows) expect(pdf).toContain("(" + row.studentId + ") Tj");
+    const pages = Number(pdf.match(/\/Count (\d+)/)[1]);
+    expect(pages).toBeGreaterThan(1);
+    expect((pdf.match(/\(Student ID\) Tj/g) || []).length).toBe(pages);
+    expect((pdf.match(/DEMO \/ UNVERIFIED DATA/g) || []).length).toBe(pages);
+    expect(pdf.includes("Partial-year coverage: only Fall 2026 is available.")).toBe(type === "yearly");
   });
 });

@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaBookOpen, FaClock, FaExclamationTriangle, FaPaperPlane, FaShieldAlt } from "react-icons/fa";
@@ -15,6 +16,7 @@ const supportCategories = [
 ];
 
 const StudentAcademicSupport = ({ student }) => {
+  const { t } = usePortalLanguage();
   const location = useLocation();
   const [formValues, setFormValues] = useState({
     category: supportCategories[0],
@@ -128,71 +130,71 @@ const StudentAcademicSupport = ({ student }) => {
     <section className="student-dashboard-section student-support-section" id="academic-support" aria-labelledby="academic-support-title">
       <div className="student-section-heading split">
         <div>
-          <span className="student-section-kicker">Academic support</span>
-          <h2 id="academic-support-title">Support Request Center</h2>
+          <span className="student-section-kicker">{t("Academic support")}</span>
+          <h2 id="academic-support-title">{t("Support Request Center")}</h2>
         </div>
-        <div className="student-support-status-badge"><FaShieldAlt /> Student help desk</div>
+        <div className="student-support-status-badge"><FaShieldAlt /> {t("Student help desk")}</div>
       </div>
 
       <div className="student-support-layout">
-        {transferNotice && <p className="student-support-transfer-banner">{transferNotice}</p>}
+        {transferNotice && <p className="student-support-transfer-banner">{t(transferNotice)}</p>}
         <form className="student-support-form" onSubmit={handleSubmit}>
           <div className="student-support-grid">
             <div className="student-form-field">
-              <label htmlFor="support-category">Support category</label>
+              <label htmlFor="support-category">{t("Support category")}</label>
               <select id="support-category" name="category" value={formValues.category} onChange={handleInputChange}>
                 {supportCategories.map((category) => (
-                  <option key={category} value={category}>{category}</option>
+                  <option key={category} value={category}>{t(category)}</option>
                 ))}
               </select>
             </div>
 
             <div className="student-form-field">
-              <label htmlFor="support-priority">Priority</label>
+              <label htmlFor="support-priority">{t("Priority")}</label>
               <select id="support-priority" name="priority" value={formValues.priority} onChange={handleInputChange}>
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
+                <option value="Low">{t("Low")}</option>
+                <option value="Medium">{t("Medium")}</option>
+                <option value="High">{t("High")}</option>
               </select>
             </div>
 
             <div className="student-form-field">
-              <label htmlFor="support-contact">Contact method</label>
-              <output id="support-contact">Email ({student?.email || "Unavailable"})</output>
+              <label htmlFor="support-contact">{t("Contact method")}</label>
+              <output id="support-contact">{t("Email")} (<bdi>{student?.email || t("Unavailable")}</bdi>)</output>
             </div>
 
             <div className="student-form-field full-width">
-              <label htmlFor="support-subject">Subject</label>
+              <label htmlFor="support-subject">{t("Subject")}</label>
               <input
                 id="support-subject"
                 name="subject"
                 type="text"
                 value={formValues.subject}
                 onChange={handleInputChange}
-                placeholder="Brief request summary"
+                placeholder={t("Brief request summary")}
               />
             </div>
 
             <div className="student-form-field full-width">
-              <label htmlFor="support-message">Request details</label>
+              <label htmlFor="support-message">{t("Request details")}</label>
               <textarea
                 id="support-message"
                 name="message"
                 rows="5"
                 value={formValues.message}
                 onChange={handleInputChange}
-                placeholder="Describe the academic issue, your current concern, and any relevant course or semester information."
+                placeholder={t("Describe the academic issue, your current concern, and any relevant course or semester information.")}
               />
             </div>
           </div>
 
           {statusMessage.text && (
-            <p className={`student-form-message ${statusMessage.type}`}>{statusMessage.text}</p>
+            <p className={`student-form-message ${statusMessage.type}`}>{t(statusMessage.text)}</p>
           )}
 
           <div className="student-form-actions">
             <button type="submit" className="student-primary-button" disabled={isSubmitting}>
-              <FaPaperPlane /> {isSubmitting ? "Submitting..." : "Submit Request"}
+              <FaPaperPlane /> {isSubmitting ? t("Submitting...") : t("Submit Request")}
             </button>
           </div>
         </form>
@@ -200,34 +202,34 @@ const StudentAcademicSupport = ({ student }) => {
         <div className="student-support-history">
           <div className="student-support-history-header">
             <div>
-              <span className="student-section-kicker">Recent requests</span>
-              <h3>My support timeline</h3>
+              <span className="student-section-kicker">{t("Recent requests")}</span>
+              <h3>{t("My support timeline")}</h3>
             </div>
             <FaBookOpen className="student-support-history-icon" />
           </div>
 
           {isLoading ? (
-            <p className="student-support-empty">Loading your requests...</p>
+            <p className="student-support-empty">{t("Loading your requests...")}</p>
           ) : requests.length === 0 ? (
             <div className="student-support-empty">
               <FaExclamationTriangle />
-              <p>No academic support requests have been submitted yet.</p>
+              <p>{t("No academic support requests have been submitted yet.")}</p>
             </div>
           ) : (
             <div className="student-support-list">
               {requests.map((request) => (
                 <article key={request._id || request.id} className="student-support-request">
                   <div className="student-support-request-topline">
-                    <span className="student-support-tag">{request.category}</span>
+                    <span className="student-support-tag">{t(request.category)}</span>
                     <span className={`student-support-status ${String(request.status || "New").toLowerCase().replace(/\s+/g, "-")}`}>
-                      {request.status || "New"}
+                      {t(request.status || "New")}
                     </span>
                   </div>
-                  <strong>{request.subject}</strong>
-                  <p>{request.message}</p>
+                  <strong dir="auto">{request.subject}</strong>
+                  <p dir="auto">{request.message}</p>
                   <div className="student-support-meta">
                     <span><FaClock /> {new Date(request.createdAt).toLocaleDateString()}</span>
-                    <span>{request.priority || "Medium"}</span>
+                    <span>{t(request.priority || "Medium")}</span>
                   </div>
                 </article>
               ))}

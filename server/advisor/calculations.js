@@ -9,4 +9,17 @@ function remainingCredits(data) {
   if (!data.plan.length || data.plan.some(c => !finite(c.creditHours) || c.creditHours <= 0)) return null;
   return data.remaining.reduce((sum,c) => sum + c.creditHours, 0);
 }
-module.exports = { weightedGpa, remainingCredits, finite };
+function projectGpa({ points, countedCredits, newCredits, expectedGpa, targetGpa, maximumGpa = 4 }) {
+  if (![points, countedCredits, newCredits, maximumGpa].every(finite) ||
+      points < 0 || countedCredits < 0 || newCredits <= 0 || maximumGpa <= 0 ||
+      points > countedCredits * maximumGpa ||
+      [expectedGpa, targetGpa].some(value => value != null && (!finite(value) || value < 0 || value > maximumGpa))) return null;
+  const total = countedCredits + newCredits;
+  return {
+    projected: expectedGpa == null ? null : (points + expectedGpa * newCredits) / total,
+    required: targetGpa == null ? null : Math.max(0, (targetGpa * total - points) / newCredits),
+    bestPossible: (points + maximumGpa * newCredits) / total,
+  };
+}
+
+module.exports = { weightedGpa, remainingCredits, finite, projectGpa };

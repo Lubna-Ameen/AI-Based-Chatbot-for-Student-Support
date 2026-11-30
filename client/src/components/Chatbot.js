@@ -1,12 +1,27 @@
 import axios from "axios";
 import { useRef, useState } from "react";
-import { FaArrowLeft, FaCheckCircle, FaFilePdf, FaUpload } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { FaArrowLeft, FaBookOpen, FaChartLine, FaCheckCircle, FaChevronDown, FaChevronRight, FaFilePdf, FaGraduationCap, FaUpload, FaUserGraduate } from "react-icons/fa";
+import { HiSparkles } from "react-icons/hi";
+import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
+import { usePortalLanguage } from "../language/LanguageContext";
 import "./Style.css";
 
 const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:3002";
 const MAX_PDF_SIZE = 10 * 1024 * 1024;
+const suggestedQuestions = [
+  ["How is my cumulative GPA calculated?", "كيف يُحسب المعدل التراكمي؟", FaChartLine],
+  ["How do I add or drop a course?", "كيف أضيف أو أحذف مقررًا؟", FaBookOpen],
+  ["What are the graduation requirements?", "ما شروط التخرج؟", FaGraduationCap],
+  ["How do I contact an academic advisor?", "كيف أتواصل مع مرشد أكاديمي؟", FaUserGraduate],
+];
+
+function detectLanguage(question) {
+  const prose = question.replace(/\b(?:(?:semester|term|level|overall|cumulative)\s+)?[a-z]?gpa\b|\b[a-z]{2,}[- ]?\d{3,}\b/gi, "");
+  const letters = prose.match(/\p{L}/gu) || [];
+  const arabicLetters = letters.filter(letter => /\p{Script=Arabic}/u.test(letter)).length;
+  return arabicLetters > 0 && arabicLetters * 2 >= letters.length ? "ar" : "en";
+}
 
 const inferSupportCategory = (question = "") => {
   const normalizedQuestion = String(question).toLowerCase();
@@ -51,22 +66,29 @@ const buildSupportTransfer = (question, answer) => {
 
 const Chatbot = () => {
   const navigate = useNavigate();
+  const { hash } = useLocation();
+  const { language: portalLanguage, t } = usePortalLanguage();
   const inputRef = useRef(null);
   const [pdf, setPdf] = useState(null);
   const [question, setQuestion] = useState("");
+  const [language, setLanguage] = useState("auto");
   const [chatHistory, setChatHistory] = useState([]);
   const [message, setMessage] = useState("");
   const [feedbackMessage, setFeedbackMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [uploadedPdf, setUploadedPdf] = useState(null);
+  const currentLanguage = language === "auto"
+    ? (question.trim() ? detectLanguage(question) : chatHistory.at(-1)?.language || portalLanguage)
+    : language;
+  const direction = value => value === "ar" ? "rtl" : "ltr";
 
   const acceptFile = (file) => {
     if (!file) return;
     if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      setFeedbackMessage("Only PDF files are supported."); return;
+      setFeedbackMessage(t("Only PDF files are supported.", "يُسمح بملفات PDF فقط.")); return;
     }
     if (file.size > MAX_PDF_SIZE) {
-      setFeedbackMessage("PDF files must be 10 MB or smaller."); return;
+      setFeedbackMessage(t("PDF files must be 10 MB or smaller.", "يجب ألا يتجاوز حجم الملف 10 ميغابايت.")); return;
     }
     setPdf(file); setFeedbackMessage("");
   };
@@ -74,7 +96,7 @@ const Chatbot = () => {
   const submitQuestion = async (event) => {
     event.preventDefault();
     const trimmedQuestion = question.trim();
-    if (!trimmedQuestion) { setFeedbackMessage("Enter your question before submitting."); return; }
+    if (!trimmedQuestion) { setFeedbackMessage(t("Enter your question before submitting.", "أدخل سؤالك قبل الإرسال.")); return; }
 
     const storedStudent = (() => {
       try { return JSON.parse(localStorage.getItem("studentUser") || "null"); }
@@ -82,7 +104,7 @@ const Chatbot = () => {
     })();
 
     if (!storedStudent?.email) {
-      setMessage("Please log in to ask the chatbot about your academic record.");
+      setMessage(t("Please log in to ask the chatbot about your academic record.", "سجّل الدخول لطرح سؤال عن سجلك الأكاديمي."));
       navigate("/login");
       return;
     }
@@ -97,25 +119,28 @@ const Chatbot = () => {
           withCredentials: true, headers: { "Content-Type": "application/pdf" },
         });
         setUploadedPdf(pdf);
-        if (!upload.data.extractable) setFeedbackMessage(upload.data.message);
+        if (!upload.data.extractable) setFeedbackMessage(currentLanguage === "ar" ? "تعذر استخراج نص قابل للقراءة من الملف." : upload.data.message);
       }
       const response = await axios.post(`${API_BASE}/student/chatbot`, {
         question: trimmedQuestion,
+        language,
       }, {
         withCredentials: true,
       });
 
-      const rawAnswer = response.data?.answer || response.data?.message || "No response was returned by the chatbot.";
+      const rawAnswer = response.data?.answer || response.data?.message || t("No response was returned by the chatbot.", "لم يرد المساعد على السؤال.");
       const outdatedBackend = /no ai provider.*configured/i.test(rawAnswer);
       const answer = outdatedBackend
-        ? "The academic advisor API is running an outdated backend. Restart the project's backend to load the local advisor. You can use Need Academic Support for this issue."
+        ? t("The academic advisor API is running an outdated backend. Restart the project's backend to load the local advisor. You can use Need Academic Support for this issue.", "تعمل خدمة الإرشاد بإصدار قديم. أعد تشغيل الخادم أو تواصل مع الدعم الأكاديمي.")
         : rawAnswer;
-      setChatHistory((current) => [...current, { question: trimmedQuestion, answer, needsSupport: outdatedBackend || response.data.needsSupport }]);
+      setChatHistory((current) => [...current, { question: trimmedQuestion, answer, language: response.data.language || currentLanguage, needsSupport: outdatedBackend || response.data.needsSupport }]);
       setMessage(answer);
       setQuestion("");
     } catch (error) {
-      const errorMessage = error.response?.data?.message || "Unable to process your question right now.";
-      setChatHistory((current) => [...current, { question: trimmedQuestion, answer: errorMessage }]);
+      const errorMessage = currentLanguage === "ar"
+        ? (error.response?.data?.language === "ar" ? error.response.data.message : t("Unable to process your question right now.", "تعذرت معالجة سؤالك الآن. حاول مرة أخرى."))
+        : error.response?.data?.message || "Unable to process your question right now.";
+      setChatHistory((current) => [...current, { question: trimmedQuestion, answer: errorMessage, language: currentLanguage }]);
       setMessage(errorMessage);
     } finally {
       setIsLoading(false);
@@ -128,7 +153,7 @@ const Chatbot = () => {
       setChatHistory([]); setMessage(""); setFeedbackMessage(""); setPdf(null); setUploadedPdf(null);
       setQuestion("");
       if (inputRef.current) inputRef.current.value = "";
-    } catch { setFeedbackMessage("Unable to clear the conversation. Please try again."); }
+    } catch { setFeedbackMessage(t("Unable to clear the conversation. Please try again.", "تعذر مسح المحادثة. حاول مرة أخرى.")); }
   };
 
   const removeDocument = async () => {
@@ -136,11 +161,11 @@ const Chatbot = () => {
       await axios.delete(`${API_BASE}/student/chatbot/document`, { withCredentials: true });
       setPdf(null); setUploadedPdf(null);
       if (inputRef.current) inputRef.current.value = "";
-    } catch { setFeedbackMessage("Unable to remove the document. Please try again."); }
+    } catch { setFeedbackMessage(t("Unable to remove the document. Please try again.", "تعذر إزالة الملف. حاول مرة أخرى.")); }
   };
 
   const handleSolved = () => {
-    setFeedbackMessage("Thanks for letting us know. The conversation remains available in the chat.");
+    setFeedbackMessage(t("Thanks for letting us know. The conversation remains available in the chat.", "شكرًا لإبلاغنا. يمكنك الرجوع إلى المحادثة هنا."));
   };
 
   const handleNeedAcademicSupport = () => {
@@ -151,22 +176,49 @@ const Chatbot = () => {
   };
 
   return (
-    <main className="search-page" lang="en" dir="ltr">
+    <main className="search-page" lang={portalLanguage} dir={direction(portalLanguage)}>
       <Navbar variant="dashboard" />
       <section className="search-dashboard-shell feature-page-shell">
-        <button type="button" className="feature-back" onClick={() => navigate("/student/dashboard")}><FaArrowLeft /> Dashboard</button>
-        <h1>Ask the Student Support Chatbot</h1>
-        <p>Ask academic questions in English, including follow-up questions. This local academic advisor uses your recorded academic data and labels demo information. Follow-up context and PDF text expire after 30 minutes of inactivity or when the server restarts.</p>
-        <button type="button" className="chatbot-action-button" disabled={isLoading} onClick={clearConversation}>New conversation / Clear document</button>
+        <button type="button" className="feature-back" onClick={() => navigate("/student/dashboard")}><FaArrowLeft /> {t("Dashboard", "لوحة الطالب")}</button>
+        <h1>{t("Ask the Student Support Chatbot", "اسأل مساعد الدعم الطلابي")}</h1>
+        <label htmlFor="chatbot-language">{t("Response language", "لغة الإجابة")}</label>
+        <select id="chatbot-language" value={language} onChange={(event) => setLanguage(event.target.value)}>
+          <option value="auto">{t("Automatic", "تلقائي")}</option>
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar">العربية</option>
+        </select>
+        <p>{t("Ask academic questions in English or Arabic. Conversation context and PDF text expire after 30 minutes of inactivity or when the server restarts.", "اطرح أسئلتك الأكاديمية بالعربية أو الإنجليزية. ينتهي سياق المحادثة ونص الملف بعد 30 دقيقة من عدم النشاط أو عند إعادة تشغيل الخادم.")}</p>
+        <button type="button" className="chatbot-action-button" disabled={isLoading} onClick={clearConversation}>{t("New conversation / Clear document", "محادثة جديدة / مسح الملف")}</button>
+        <details id="suggested-questions" className="chatbot-suggestions" open={hash === "#suggested-questions" || undefined}>
+          <summary>
+            <HiSparkles aria-hidden="true" />
+            <span>{t("Suggested Questions", "أسئلة مقترحة")}</span>
+            <FaChevronDown className="chatbot-suggestion-disclosure" aria-hidden="true" />
+          </summary>
+          <ul>
+            {suggestedQuestions.map(([english, arabic, Icon]) => (
+              <li key={english}>
+                <button type="button" className="chatbot-suggestion-row" disabled={isLoading} onClick={() => {
+                  setQuestion(t(english, arabic));
+                  document.getElementById("student-question")?.focus();
+                }}>
+                  <Icon aria-hidden="true" />
+                  <span>{t(english, arabic)}</span>
+                  <FaChevronRight className="chatbot-suggestion-chevron" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
         <form className="chatbot-form" onSubmit={submitQuestion}>
           <div className="pdf-drop-zone" role="button" tabIndex="0" onClick={() => inputRef.current?.click()} onKeyDown={(e) => e.key === "Enter" && inputRef.current?.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); acceptFile(e.dataTransfer.files[0]); }}>
-            <FaUpload /><strong>Drag and drop a PDF here</strong><span>or click to select (maximum 10 MB)</span>
+            <FaUpload /><strong>{t("Drag and drop a PDF here", "اسحب ملف PDF وأفلته هنا")}</strong><span>{t("or click to select (maximum 10 MB)", "أو انقر للاختيار (10 ميغابايت كحد أقصى)")}</span>
             <input ref={inputRef} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => acceptFile(e.target.files[0])} />
           </div>
-          {pdf && <p className="selected-pdf"><FaFilePdf /> {pdf.name} ({(pdf.size / 1024 / 1024).toFixed(2)} MB) <button type="button" disabled={isLoading} onClick={removeDocument}>Remove PDF</button></p>}
-          <label htmlFor="student-question">Your question</label>
-          <textarea id="student-question" lang="en" dir="ltr" maxLength={4000} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="What would you like help with?" rows="5" />
-          <button type="submit" className="register-btn" disabled={isLoading}>{isLoading ? "Processing..." : "Submit question"}</button>
+          {pdf && <p className="selected-pdf"><FaFilePdf /> {pdf.name} ({(pdf.size / 1024 / 1024).toFixed(2)} MB) <button type="button" disabled={isLoading} onClick={removeDocument}>{t("Remove PDF", "إزالة الملف")}</button></p>}
+          <label htmlFor="student-question">{t("Your question", "سؤالك")}</label>
+          <textarea id="student-question" lang={currentLanguage} dir="auto" maxLength={4000} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("What would you like help with?", "كيف يمكنني مساعدتك؟")} rows="5" />
+          <button type="submit" className="register-btn" disabled={isLoading}>{isLoading ? t("Processing...", "جارٍ المعالجة…") : t("Submit question", "إرسال السؤال")}</button>
         </form>
 
         {chatHistory.length > 0 && (
@@ -174,13 +226,13 @@ const Chatbot = () => {
             {chatHistory.map((entry, index) => (
               <div className="chatbot-message-pair" key={`${entry.question}-${index}`}>
                 <div className="chatbot-question-bubble">
-                  <span className="chatbot-label">You</span>
-                  <p>{entry.question}</p>
+                  <span className="chatbot-label">{t("You", "أنت")}</span>
+                  <p dir="auto">{entry.question}</p>
                 </div>
                 <div className="chatbot-answer-bubble">
-                  <span className="chatbot-label">Local Academic Advisor</span>
-                  <p lang="en" dir="ltr" style={{ whiteSpace: "pre-wrap" }}>{entry.answer}</p>
-                  {entry.needsSupport && <small>More information or advisor confirmation is needed. You can use Academic Support below.</small>}
+                  <span className="chatbot-label">{t("Local Academic Advisor", "المساعد الأكاديمي")}</span>
+                  <p lang={entry.language} dir={direction(entry.language)} style={{ whiteSpace: "pre-wrap" }}>{entry.answer}</p>
+                  {entry.needsSupport && <small>{t("More information or advisor confirmation is needed. You can use Academic Support below.", "تحتاج إلى معلومات إضافية أو تأكيد من مرشدك. يمكنك التواصل مع الدعم الأكاديمي أدناه.")}</small>}
                 </div>
               </div>
             ))}
@@ -190,10 +242,10 @@ const Chatbot = () => {
         {message && (
           <div className="chatbot-response-actions">
             <button type="button" className="chatbot-action-button success" onClick={handleSolved}>
-              <FaCheckCircle /> This Solved My Issue
+              <FaCheckCircle /> {t("This Solved My Issue", "تم حل المشكلة")}
             </button>
             <button type="button" className="chatbot-action-button primary" onClick={handleNeedAcademicSupport}>
-              Need Academic Support
+              {t("Need Academic Support", "أحتاج إلى دعم أكاديمي")}
             </button>
           </div>
         )}

@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../language/LanguageContext";
 import { useState } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +8,7 @@ import BrandLogo from "./BrandLogo";
 import "./Style.css";
 
 const Forgetpass = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const [identifier, setIdentifier] = useState("");
   const [message, setMessage] = useState("");
@@ -55,7 +57,7 @@ const Forgetpass = () => {
         type="button"
         className="forget-back-button"
         onClick={() => navigate(-1)}
-        aria-label="Go back"
+        aria-label={t("Go back")}
       >
         <FaArrowLeft />
       </button>
@@ -65,11 +67,10 @@ const Forgetpass = () => {
       <main className="forget-reset-section">
         <section className="forget-reset-content">
           <BrandLogo className="auth-form-logo" size="small" />
-          <span className="forget-kicker">Account recovery</span>
-          <h1>Forgot Password?</h1>
+          <span className="forget-kicker">{t("Account recovery", "استعادة الحساب")}</span>
+          <h1>{t("Forgot Password?", "نسيت كلمة المرور؟")}</h1>
           <p>
-            Enter your email address or phone number and we will send an OTP to verify your
-            account.
+            {t("Enter your email address or phone number and we will send an OTP to verify your account.", "أدخل بريدك الإلكتروني أو رقم هاتفك لإرسال رمز التحقق إلى بريد حسابك.")}
           </p>
 
           <form onSubmit={handleSendResetLink} className="forget-form">
@@ -77,15 +78,15 @@ const Forgetpass = () => {
               type="text"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="Email address or phone number"
+              placeholder={t("Email address or phone number", "البريد الإلكتروني أو رقم الهاتف")}
               required
             />
             <button type="submit" className="forget-btn" disabled={isSending}>
-              {isSending ? "Sending..." : "Send OTP"}
+              {isSending ? t("Sending...", "جارٍ الإرسال…") : t("Send OTP", "إرسال رمز التحقق")}
             </button>
           </form>
 
-          {message && <div className="message-box">{message}</div>}
+          {message && <div className="message-box">{t(message)}</div>}
         </section>
       </main>
     </div>

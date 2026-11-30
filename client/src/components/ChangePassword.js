@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../language/LanguageContext";
 import { useMemo, useState } from "react";
 import { FaArrowLeft, FaCheckCircle } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -7,6 +8,7 @@ import BrandLogo from "./BrandLogo";
 import "./Style.css";
 
 const ChangePassword = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const email = location.state?.email || "";
@@ -88,17 +90,16 @@ const ChangePassword = () => {
         <form className="change-password-form" onSubmit={handleSubmit}>
           <BrandLogo className="change-password-logo" size="medium" />
 
-          <h1>Reset Password</h1>
+          <h1>{t("Reset Password", "إعادة تعيين كلمة المرور")}</h1>
           <p>
-            Create a strong new password to keep your AI Student Support account
-            secure.
+            {t("Create a strong new password to keep your AI Student Support account secure.")}
           </p>
 
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="New Password"
+            placeholder={t("New Password", "كلمة المرور الجديدة")}
             required
           />
 
@@ -110,7 +111,7 @@ const ChangePassword = () => {
                   key={rule.label}
                 >
                   <FaCheckCircle />
-                  <span>{rule.label}</span>
+                  <span>{t(rule.label)}</span>
                 </div>
               ))}
             </div>
@@ -120,20 +121,20 @@ const ChangePassword = () => {
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            placeholder="Confirm Password"
+            placeholder={t("Confirm Password", "تأكيد كلمة المرور")}
             required
           />
 
           {(passwordsDoNotMatch || (submitted && password !== confirmPassword)) && (
             <p className="change-password-error">
-              New password and confirm password do not match.
+              {t("New password and confirm password do not match.")}
             </p>
           )}
 
-          {message && <p className="change-password-error">{message}</p>}
+          {message && <p className="change-password-error">{t(message)}</p>}
 
           <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Resetting..." : "Reset Password"}
+            {isSubmitting ? t("Resetting...", "جارٍ إعادة التعيين…") : t("Reset Password", "إعادة تعيين كلمة المرور")}
           </button>
         </form>
       </main>
@@ -142,7 +143,7 @@ const ChangePassword = () => {
         type="button"
         className="change-password-back-button"
         onClick={() => navigate(-1)}
-        aria-label="Go back"
+        aria-label={t("Go back")}
       >
         <FaArrowLeft />
       </button>

@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../language/LanguageContext";
 import axios from "axios";
 import { useEffect, useMemo, useState } from "react";
 import { FaArrowLeft, FaBookOpen, FaCalendarAlt, FaChartLine, FaCheckCircle, FaGraduationCap } from "react-icons/fa";
@@ -8,7 +9,7 @@ import "./Style.css";
 
 const academicJourney = require("../utils/academicJourney.js");
 
-const API_BASE = "http://localhost:3002";
+const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:3002";
 
 const getStoredStudent = () => {
   try {
@@ -27,6 +28,7 @@ const formatMetric = (value, fallback = "Not Verified") => {
 };
 
 const MyProgress = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const student = getStoredStudent();
   const [progress, setProgress] = useState(null);
@@ -95,37 +97,43 @@ const MyProgress = () => {
       <Navbar variant="dashboard" />
       <section className="search-dashboard-shell feature-page-shell my-progress-shell">
         <button type="button" className="feature-back" onClick={() => navigate("/student/dashboard")}>
-          <FaArrowLeft /> Dashboard
+          <FaArrowLeft /> {t("Dashboard", "لوحة الطالب")}
         </button>
 
         <div className="search-section-heading">
-          <h1><FaChartLine /> My Progress</h1>
-          <span>Academic progress overview</span>
+          <h1><FaChartLine /> {t("My Progress", "تقدمي الأكاديمي")}</h1>
+          <span>{t("Academic progress overview", "ملخص التقدم الأكاديمي")}</span>
         </div>
+
+        {!loading && progress?.available && (
+          <a className="feature-back" href={`${API_BASE}/student/academic-progress.csv`}>
+            {t("Download academic progress report (CSV)", "تنزيل تقرير التقدم الأكاديمي (CSV)")}
+          </a>
+        )}
 
         {error && !loading && (
           <div className="message-box my-progress-message-box" role="alert">
-            {error}
+            {t(error)}
           </div>
         )}
 
         {loading ? (
-          <div className="progress-empty-state">Loading academic progress...</div>
+          <div className="progress-empty-state">{t("Loading academic progress...")}</div>
         ) : !progress ? (
           <div className="progress-empty-state">
-            <h3>Not Verified</h3>
-            <p>Your verified academic record and study plan are still being updated or are not available.</p>
+            <h3>{t("Not Verified")}</h3>
+            <p>{t("Your verified academic record and study plan are still being updated or are not available.")}</p>
           </div>
         ) : (
           <>
-            {progress.provenance && <p className="message-box" role="status">{progress.provenance.label}</p>}
+            {progress.provenance && <p className="message-box" role="status">{t(progress.provenance.label)}</p>}
             <div className="progress-metrics-grid">
               {metricCards.map((card) => (
                 <article key={card.label} className="progress-metric-card">
                   <span className="progress-metric-icon">{card.icon}</span>
                   <div>
-                    <small>{card.label}</small>
-                    <strong>{card.value}</strong>
+                    <small>{t(card.label)}</small>
+                    <strong>{t(card.value)}</strong>
                   </div>
                 </article>
               ))}
@@ -135,37 +143,37 @@ const MyProgress = () => {
             <div className="progress-detail-grid">
               <section className="progress-detail-card">
                 <div className="progress-card-heading">
-                  <h3>Academic Journey / Milestones</h3>
+                  <h3>{t("Academic Journey / Milestones")}</h3>
                 </div>
                 <ul className="progress-milestones">
                   {milestones.length > 0 ? milestones.map((milestone, index) => (
                     <li key={`${milestone.label}-${index}`} className={milestone.status === "current" ? "is-current" : ""}>
                       <span className="progress-milestone-status" />
                       <div>
-                        <strong>Milestone {index + 1}: {milestone.label}</strong>
-                        <small>{milestone.status === "current" ? "Current milestone" : milestone.status === "completed" ? "Completed" : milestone.status === "upcoming" ? "Upcoming" : "Not Verified"}</small>
+                        <strong>{t("Milestone")} {index + 1}: {t(milestone.label)}</strong>
+                        <small>{t(milestone.status === "current" ? "Current milestone" : milestone.status === "completed" ? "Completed" : milestone.status === "upcoming" ? "Upcoming" : "Not Verified")}</small>
                       </div>
                     </li>
-                  )) : <li className="progress-empty-inline">Milestones are not available yet.</li>}
+                  )) : <li className="progress-empty-inline">{t("Milestones are not available yet.")}</li>}
                 </ul>
               </section>
 
               <section className="progress-detail-card">
                 <div className="progress-card-heading">
-                  <h3>Study Plan</h3>
+                  <h3>{t("Study Plan")}</h3>
                 </div>
                 {studyPlanCourses.length > 0 ? (
                   <ul className="progress-study-plan">
                     {studyPlanCourses.map((course) => (
                       <li key={`${course.courseCode || course.courseName}-${course.creditHours || ""}`}>
-                        <strong>{course.courseCode || "Course"}</strong>
-                        <span>{course.courseName || "Course details not available"}</span>
-                        <small>{course.creditHours ? `${course.creditHours} credit hours` : "Credit hours not available"}</small>
+                        <strong>{course.courseCode || t("Course", "المقرر")}</strong>
+                        <span>{course.courseName || t("Course details not available")}</span>
+                        <small>{course.creditHours ? t(`${course.creditHours} credit hours`, `الساعات المعتمدة: ${course.creditHours}`) : t("Credit hours not available")}</small>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="progress-empty-inline">A verified study plan is not available yet.</p>
+                  <p className="progress-empty-inline">{t("A verified study plan is not available yet.")}</p>
                 )}
               </section>
             </div>

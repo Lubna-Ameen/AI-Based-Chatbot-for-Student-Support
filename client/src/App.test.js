@@ -160,6 +160,8 @@ describe("frontend pages", () => {
     expect(screen.getByText("Level 3")).toBeInTheDocument();
     expect(screen.getByText(/Graduation Progress/i)).toBeInTheDocument();
     expect(screen.getByText("82%")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /download academic progress report/i }))
+      .toHaveAttribute("href", "http://localhost:3002/student/academic-progress.csv");
     expect(screen.queryByText(/Learning activity/i)).not.toBeInTheDocument();
   });
 
@@ -168,6 +170,7 @@ describe("frontend pages", () => {
     axios.get.mockResolvedValue({ data: { progress: { available: false, academicJourneyVerified: false } } });
     renderWithRouter(<MyProgress />);
     expect(await screen.findByText("Milestone 1: Diploma")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /download academic progress report/i })).not.toBeInTheDocument();
     expect(screen.getByText("Milestone 2: Advanced Diploma")).toBeInTheDocument();
     expect(screen.getByText("Milestone 3: Bachelor")).toBeInTheDocument();
     expect(screen.getByText("Milestone 4: Graduation")).toBeInTheDocument();
@@ -352,6 +355,7 @@ describe("frontend pages", () => {
         "http://localhost:3002/student/chatbot",
         {
           question: "What is my current CGPA?",
+          language: "auto",
         },
         expect.objectContaining({ withCredentials: true })
       );

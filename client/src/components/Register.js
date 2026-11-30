@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../language/LanguageContext";
 import { Link, useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaCheckCircle, FaClock, FaLock, FaRegLightbulb } from "react-icons/fa";
 import { useForm } from "react-hook-form";
@@ -9,6 +10,7 @@ import "./Style.css";
 const { isUtasStudentEmail, STUDENT_EMAIL_MESSAGE } = require("../utils/studentEmail");
 
 const Register = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const departments = [
     "Business Studies",
@@ -80,7 +82,7 @@ const Register = () => {
         type="button"
         className="register-back-button"
         onClick={() => navigate(-1)}
-        aria-label="Go back"
+        aria-label={t("Go back")}
       >
         <FaArrowLeft />
       </button>
@@ -89,73 +91,71 @@ const Register = () => {
 
       <main className="register-layout">
         <section className="register-marketing">
-          <span className="register-kicker">Student support made smarter</span>
-          <h1>Create Your Account</h1>
+          <span className="register-kicker">{t("Student support made smarter")}</span>
+          <h1>{t("Create Your Account", "إنشاء حساب")}</h1>
           <p>
-            Join an AI-powered learning workspace built to help students get
-            answers faster, stay organized, and feel supported throughout their
-            academic journey.
+            {t("Join an AI-powered learning workspace built to help students get answers faster, stay organized, and feel supported throughout their academic journey.")}
           </p>
 
           <div className="register-features">
             <div className="register-feature-item">
               <FaRegLightbulb />
               <div>
-                <h3>Personalized guidance</h3>
-                <p>Get study support that adapts to your questions and goals.</p>
+                <h3>{t("Personalized guidance", "إرشاد مخصص")}</h3>
+                <p>{t("Get study support that adapts to your questions and goals.")}</p>
               </div>
             </div>
             <div className="register-feature-item">
               <FaClock />
               <div>
-                <h3>Fast answers</h3>
-                <p>Find useful academic help without wasting time searching.</p>
+                <h3>{t("Fast answers", "إجابات سريعة")}</h3>
+                <p>{t("Find useful academic help without wasting time searching.")}</p>
               </div>
             </div>
             <div className="register-feature-item">
               <FaLock />
               <div>
-                <h3>Trusted access</h3>
-                <p>Use a clean, secure experience designed for student support.</p>
+                <h3>{t("Trusted access", "وصول آمن")}</h3>
+                <p>{t("Use a clean, secure experience designed for student support.")}</p>
               </div>
             </div>
           </div>
 
           <div className="register-trust-line">
             <FaCheckCircle />
-            <span>Built for modern AI student support platforms</span>
+            <span>{t("Built for modern AI student support platforms")}</span>
           </div>
         </section>
 
         <section className="register-form-section">
         <form className="register-card" onSubmit={handleSubmit(onSubmit)}>
           <BrandLogo className="auth-form-logo" size="small" />
-          <h2>Register</h2>
-          <p>Start your AI student support experience.</p>
+          <h2>{t("Register", "التسجيل")}</h2>
+          <p>{t("Start your AI student support experience.", "سجّل للوصول إلى الدعم الطلابي.")}</p>
 
           <input
             type="text"
-            placeholder="Name is required"
+            placeholder={t("Name is required", "أدخل الاسم")}
             {...register("name", { required: "Name is required" })}
           />
           {errors.name && (
-            <p className="error-message">{errors.name.message}</p>
+            <p className="error-message">{t(errors.name.message)}</p>
           )}
 
           <input
             type="email"
-            placeholder="Email is required"
+            placeholder={t("Email is required", "أدخل البريد الإلكتروني")}
             {...register("email", {
               required: "Email is required",
               validate: (value) => isUtasStudentEmail(value) || STUDENT_EMAIL_MESSAGE,
             })}
           />
           {errors.email && (
-            <p className="error-message">{errors.email.message}</p>
+            <p className="error-message">{t(errors.email.message)}</p>
           )}
 
-          <input type="text" placeholder="Student ID" {...register("studentId", { required: "Student ID is required" })} />
-          {errors.studentId && <p className="error-message">{errors.studentId.message}</p>}
+          <input type="text" placeholder={t("Student ID", "الرقم الجامعي")} {...register("studentId", { required: "Student ID is required" })} />
+          {errors.studentId && <p className="error-message">{t(errors.studentId.message)}</p>}
           <div
             style={{
               display: "flex",
@@ -180,8 +180,8 @@ const Register = () => {
               type="tel"
               inputMode="numeric"
               maxLength={8}
-              aria-label="Phone number (8 digits)"
-              placeholder="Phone number"
+              aria-label={t("Phone number (8 digits)")}
+              placeholder={t("Phone number", "رقم الهاتف")}
               {...phoneRegistration}
               onChange={(event) => {
                 event.target.value = event.target.value.replace(/\D/g, "").slice(0, 8);
@@ -203,14 +203,14 @@ const Register = () => {
             />
           </div>
           {errors.phoneNumber && (
-            <p className="error-message">{errors.phoneNumber.message}</p>
+            <p className="error-message">{t(errors.phoneNumber.message)}</p>
           )}
-          <input type="text" placeholder="Program" {...register("program", { required: "Program is required" })} />
-          {errors.program && <p className="error-message">{errors.program.message}</p>}
-          <input type="text" placeholder="Academic year" {...register("academicYear", { required: "Academic year is required" })} />
-          {errors.academicYear && <p className="error-message">{errors.academicYear.message}</p>}
+          <input type="text" placeholder={t("Program", "البرنامج")} {...register("program", { required: "Program is required" })} />
+          {errors.program && <p className="error-message">{t(errors.program.message)}</p>}
+          <input type="text" placeholder={t("Academic year", "السنة الأكاديمية")} {...register("academicYear", { required: "Academic year is required" })} />
+          {errors.academicYear && <p className="error-message">{t(errors.academicYear.message)}</p>}
           <select
-            aria-label="Department"
+            aria-label={t("Department", "القسم")}
             defaultValue=""
             {...register("department", {
               required: "Department is required",
@@ -219,7 +219,7 @@ const Register = () => {
             })}
           >
             <option value="" disabled>
-              Select Your Department
+              {t("Select Your Department")}
             </option>
             {departments.map((department) => (
               <option value={department} key={department}>
@@ -227,41 +227,41 @@ const Register = () => {
               </option>
             ))}
           </select>
-          {errors.department && <p className="error-message">{errors.department.message}</p>}
+          {errors.department && <p className="error-message">{t(errors.department.message)}</p>}
 
           <input
             type="password"
-            placeholder="Password is required"
+            placeholder={t("Password is required", "أدخل كلمة المرور")}
             {...register("password", {
               required: "Password is required",
               minLength: { value: 6, message: "Password must be at least 6 characters" },
             })}
           />
           {errors.password && (
-            <p className="error-message">{errors.password.message}</p>
+            <p className="error-message">{t(errors.password.message)}</p>
           )}
 
           <input
             type="password"
-            placeholder="Confirm your password"
+            placeholder={t("Confirm your password", "أكّد كلمة المرور")}
             {...register("confirmPassword", {
               required: "Confirm Password is required",
             })}
           />
           {errors.confirmPassword && (
-            <p className="error-message">{errors.confirmPassword.message}</p>
+            <p className="error-message">{t(errors.confirmPassword.message)}</p>
           )}
 
           {errors.root && (
-            <p className="error-message">{errors.root.message}</p>
+            <p className="error-message">{t(errors.root.message)}</p>
           )}
 
           <button className="register-btn" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Creating..." : "Register"}
+            {isSubmitting ? t("Creating...", "جارٍ إنشاء الحساب…") : t("Register", "التسجيل")}
           </button>
 
           <p className="register-link">
-            Already have an account? <Link to="/login">Login</Link>
+            {t("Already have an account?", "لديك حساب بالفعل؟")} <Link to="/login">{t("Login", "تسجيل الدخول")}</Link>
           </p>
         </form>
         </section>

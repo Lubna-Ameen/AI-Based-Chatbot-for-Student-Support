@@ -1,0 +1,968 @@
+{
+  "schema_version": "1.0",
+  "title": "UTAS Muscat Academic Knowledge — Dataset 2",
+  "branch": "UTAS Muscat",
+  "records": [
+    {
+      "id": "cohort",
+      "kind": "regulation",
+      "topics": [
+        "academic_regulations",
+        "study_plan",
+        "level_transition"
+      ],
+      "arabic_index_terms": [
+        "النظام الأكاديمي",
+        "الخطة الدراسية",
+        "الانتقال بين المستويات"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The attached regulation applies to students entering academic programs from 2022/2023. Earlier entrants follow their entry regulations.",
+        "ar": "يسري النظام المرفق على الملتحقين بالبرامج الأكاديمية من 2022/2023، وتطبق على الدفعات السابقة الأنظمة التي التحقت بموجبها."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Issuing decision, Article 2",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "plan_definition",
+      "kind": "regulation",
+      "topics": [
+        "study_plan",
+        "remaining_courses",
+        "graduation_requirements"
+      ],
+      "arabic_index_terms": [
+        "الخطة الدراسية",
+        "المقررات المتبقية",
+        "متطلبات التخرج"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The graduation plan specifies requirements for the award. A study plan distributes those requirements across suggested semesters.",
+        "ar": "تحدد خطة متطلبات التخرج ما يلزم لنيل المؤهل، وتوزع الخطة الدراسية الاسترشادية تلك المتطلبات على الفصول."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 1",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "prerequisite_definition",
+      "kind": "regulation",
+      "topics": [
+        "prerequisites"
+      ],
+      "arabic_index_terms": [
+        "المتطلبات السابقة والمتزامنة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "A prerequisite precedes its successor; a co-requisite is studied in the same semester.",
+        "ar": "يدرس المتطلب السابق قبل المقرر اللاحق، ويدرس المتطلب المتزامن في الفصل نفسه."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 1",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "kind": "regulation",
+      "topics": [
+        "course_registration",
+        "academic_regulations"
+      ],
+      "arabic_index_terms": [
+        "تسجيل المقررات",
+        "النظام الأكاديمي"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The approved annual calendar includes registration and add/drop dates, which Admissions and Registration announces before registration.",
+        "ar": "يتضمن التقويم السنوي المعتمد مواعيد التسجيل والحذف والإضافة، وتعلنها عمادة القبول والتسجيل قبل التسجيل."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 3,19",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "credit_system",
+      "kind": "regulation",
+      "topics": [
+        "credit_hours"
+      ],
+      "arabic_index_terms": [
+        "الساعات المعتمدة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The university uses a credit-hour system. Credit value and scheduled teaching hours describe different quantities.",
+        "ar": "تعتمد الجامعة نظام الساعات المعتمدة، وتختلف قيمة الساعات المعتمدة عن عدد ساعات التدريس المجدولة."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 1,4",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "award_minimums",
+      "kind": "regulation",
+      "topics": [
+        "credit_hours",
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "الساعات المعتمدة",
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Regulatory minima are 60 credits for diploma, 90 for advanced diploma and 120 for bachelor. A specific approved plan may differ above these minima.",
+        "ar": "الحدود الدنيا 60 ساعة للدبلوم و90 للدبلوم المتقدم و120 للبكالوريوس، وقد تزيد الساعات في الخطة المعتمدة."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 6",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "progression",
+      "kind": "regulation",
+      "topics": [
+        "level_transition",
+        "graduation_requirements"
+      ],
+      "arabic_index_terms": [
+        "الانتقال بين المستويات",
+        "متطلبات التخرج"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Article 6 specifies LCGPA minima of 2.50 for diploma to advanced diploma and 2.75 for advanced diploma to bachelor and refers to the foundation-program document for English. Programs may have fewer levels. Article 89 provides for the lower award after completing its requirements if progression criteria are unmet.",
+        "ar": "تحدد المادة 6 معدل المستوى بحد أدنى 2.50 للانتقال من الدبلوم إلى الدبلوم المتقدم و2.75 إلى البكالوريوس، وتحيل في شأن اللغة الإنجليزية إلى وثيقة البرنامج التأسيسي. قد يطرح البرنامج بمستويات أقل، وتبين المادة 89 منح المؤهل الأدنى بعد استيفاء متطلباته عند عدم تحقق شروط الانتقال."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 6,89",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "program_change",
+      "kind": "regulation",
+      "topics": [
+        "academic_regulations",
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "النظام الأكاديمي",
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Within-branch changes follow the applicable transfer conditions and published program conditions. The regulation permits changing program or specialization only once. Passed courses within the new plan count when approved; out-of-plan courses remain visible without entering CGPA.",
+        "ar": "يخضع تغيير البرنامج داخل الفرع لضوابط التحويل والشروط المعلنة. يسمح النظام بالتغيير مرة واحدة، وتحتسب المقررات المجتازة الواقعة ضمن الخطة الجديدة عند الموافقة، وتظهر المقررات خارجها دون دخولها في المعدل التراكمي."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 14(2)–(8)",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "registration_timing",
+      "kind": "regulation",
+      "topics": [
+        "course_registration"
+      ],
+      "arabic_index_terms": [
+        "تسجيل المقررات"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Standard registration takes place the week before teaching starts. Documented exceptional cases may be considered within the stated two-week limit subject to recommendation and approval. Students with disabilities have registration priority.",
+        "ar": "يكون التسجيل في الأسبوع السابق للدراسة. ويمكن النظر في الظروف القاهرة الموثقة خلال مدة لا تتجاوز أسبوعين وفق التوصية والموافقة. وللطلبة ذوي الإعاقة الأولوية."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 20",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "registration_blocks",
+      "kind": "regulation",
+      "topics": [
+        "course_registration",
+        "prerequisites"
+      ],
+      "arabic_index_terms": [
+        "تسجيل المقررات",
+        "المتطلبات السابقة والمتزامنة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Examples of registration blocks include unmet prior study, unavailable seats, timetable conflicts and unmet progression conditions. Consult the full article for other cases.",
+        "ar": "من موانع التسجيل عدم دراسة المتطلب السابق وعدم توفر مقعد أو تعارض الجدول وعدم استيفاء ضوابط الانتقال. تراجع المادة لباقي الحالات."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 21",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "concurrent_exception",
+      "kind": "regulation",
+      "topics": [
+        "prerequisites"
+      ],
+      "arabic_index_terms": [
+        "المتطلبات السابقة والمتزامنة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Conditional concurrent study is possible after a prior non-absence failure or when graduation depends on the arrangement, subject to the article and applicable approval. Withdrawal from the concurrently registered prerequisite is prohibited, and a second prerequisite failure can block linked courses.",
+        "ar": "تجوز دراسة السابق واللاحق معًا في الحالات المحددة في المادة، ومنها الرسوب السابق لغير الغياب أو توقف التخرج على ذلك، ووفق الموافقات اللازمة. لا يجوز الانسحاب من المتطلب المتزامن، وقد يمنع الرسوب فيه مجددًا تسجيل المقررات المرتبطة."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 22",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "academic_advisor",
+      "kind": "regulation",
+      "topics": [
+        "academic_support",
+        "recommendations",
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "الدعم الأكاديمي",
+        "الإرشاد الأكاديمي",
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The department assigns an advisor who assists with selecting plan-aligned courses and identifying alternatives when progress is disrupted.",
+        "ar": "يحدد القسم مرشدًا لكل طالب يساعد في اختيار المقررات المناسبة للخطة وإيجاد البدائل عند تعثر المسار."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 23",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "standard_load",
+      "kind": "regulation",
+      "topics": [
+        "credit_hours",
+        "course_registration"
+      ],
+      "arabic_index_terms": [
+        "الساعات المعتمدة",
+        "تسجيل المقررات"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Standard fall/spring load is 12–18 credits, subject to the exceptions in Articles 24–25. The summer range is ordinarily 6–9, with an exception for a graduating student with one course remaining.",
+        "ar": "العبء المعتاد للخريف والربيع 12 إلى 18 ساعة مع مراعاة استثناءات المادتين 24 و25، وفي الصيف 6 إلى 9 ساعات عادةً مع استثناء من بقي له مقرر واحد للتخرج."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 24,25,26",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "add_drop",
+      "kind": "regulation",
+      "topics": [
+        "course_registration"
+      ],
+      "arabic_index_terms": [
+        "تسجيل المقررات"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Add/drop in the first teaching week is subject to advisor approval, seat availability for additions, plan and load limits. A course dropped under Article 30 does not receive W. Section changes have separate conditions.",
+        "ar": "يخضع الحذف والإضافة في الأسبوع الأول لموافقة المرشد وتوفر المقعد للإضافة وحدود الخطة والعبء. لا يرصد تقدير انسحاب عند الحذف وفق المادة 30، ولتغيير الشعبة شروط مستقلة."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 30,31",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "failed_retake",
+      "kind": "regulation",
+      "topics": [
+        "failed_courses",
+        "remaining_courses"
+      ],
+      "arabic_index_terms": [
+        "المقررات الراسبة",
+        "المقررات المتبقية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "A failed compulsory course must be repeated. A failed elective may be replaced by an available same-level alternative under the specified recommendation and approval, with a maximum of two replacements during study.",
+        "ar": "تعاد المادة الإلزامية الراسبة. ويمكن استبدال الاختيارية الراسبة ببديل متاح من المستوى نفسه وفق التوصية والموافقة المحددتين، وبحد أقصى مقررين بديلين طوال الدراسة."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 32",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "probation_entry",
+      "kind": "regulation",
+      "topics": [
+        "academic_probation"
+      ],
+      "arabic_index_terms": [
+        "الملاحظة الأكاديمية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "SGPA or LCGPA below 2.00 places a student on academic observation the following term. The advisor prepares a recovery plan and the article sets mode-dependent loads.",
+        "ar": "يخضع الطالب للملاحظة في الفصل التالي إذا كان معدله الفصلي أو معدل المستوى أقل من 2.00. ويعد المرشد خطة علاجية وتحدد المادة العبء حسب نظام التفرغ."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 46",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "probation_exit",
+      "kind": "regulation",
+      "topics": [
+        "academic_probation"
+      ],
+      "arabic_index_terms": [
+        "الملاحظة الأكاديمية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The regulation requires restoring LCGPA to at least 2.00 within at most three consecutive semesters and defines warning stages and compulsory withdrawal. Summer is excluded as an observation term but can allow recovery.",
+        "ar": "يلزم رفع معدل المستوى إلى 2.00 على الأقل خلال ثلاثة فصول متتالية كحد أقصى، وتحدد المواد مراحل الإنذار والانسحاب الإلزامي. لا يعد الصيف فصل ملاحظة لكنه قد يتيح الخروج منها."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 47,48,49",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "attendance_warning",
+      "kind": "regulation",
+      "topics": [
+        "attendance"
+      ],
+      "arabic_index_terms": [
+        "الحضور والغياب"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The regulation specifies attendance warnings at 10% and 15% absence and an exam bar above 20%, subject to the excuse treatment and exclusions in Articles 59–61.",
+        "ar": "يحدد النظام إنذارين عند بلوغ غياب 10% و15%، والحرمان من الاختبار عند تجاوز 20%، مع مراعاة معالجة الأعذار والاستثناءات في المواد 59 إلى 61."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 58",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "attendance_decision",
+      "kind": "regulation",
+      "topics": [
+        "attendance",
+        "failed_courses"
+      ],
+      "arabic_index_terms": [
+        "الحضور والغياب",
+        "المقررات الراسبة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Above 20% absence in a course, an accepted documented excuse can lead to W within withdrawal limits; an unaccepted excuse leads to FW. The articles also cover continuous absences, approved activities and exclusions.",
+        "ar": "عند تجاوز غياب المقرر 20% قد يؤدي العذر الموثق المقبول إلى تقدير منسحب ضمن حدود الانسحاب، ويؤدي العذر غير المقبول إلى FW. وتتناول المواد الغياب المتواصل والأنشطة المعتمدة والاستثناءات."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 59–61",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "grade_symbols",
+      "kind": "regulation",
+      "topics": [
+        "gpa_cgpa",
+        "failed_courses",
+        "academic_regulations"
+      ],
+      "arabic_index_terms": [
+        "المعدل الفصلي والتراكمي",
+        "المقررات الراسبة",
+        "النظام الأكاديمي"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Non-numeric transcript symbols include withdrawal, incomplete and in-progress; do not interpret them as numeric grades. Final approval and incomplete results are treated separately under Article 82.",
+        "ar": "تشمل الرموز غير الرقمية المنسحب وغير المكتمل والمستمر، ولا تعامل كتقديرات رقمية. وتفرق المادة 82 بين اعتماد النتائج وحالة غير المكتمل."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 81,82",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "averages",
+      "kind": "regulation",
+      "topics": [
+        "gpa_cgpa"
+      ],
+      "arabic_index_terms": [
+        "المعدل الفصلي والتراكمي"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Divide included grade points by included credits. SGPA covers the term, LCGPA covers the level and CGPA covers all applicable levels. Do not average term GPAs. The bachelor-only calculation reports SGPA and CGPA.",
+        "ar": "تقسم نقاط التقدير المحتسبة على الساعات المحتسبة. المعدل الفصلي للفصل، ومعدل المستوى للمستوى، والتراكمي الكلي لجميع المستويات ذات الصلة. لا يحسب المعدل بمتوسط المعدلات الفصلية. ويحسب للبكالوريوس المطروح وحده الفصلي والتراكمي الكلي."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 83–86",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "graduation",
+      "kind": "regulation",
+      "topics": [
+        "graduation_requirements"
+      ],
+      "arabic_index_terms": [
+        "متطلبات التخرج"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Award conditions include successful completion of the program study-plan requirements and training course, together with overall CGPA of at least 2.00. Training credits depend on the approved plan.",
+        "ar": "يشترط لمنح المؤهل إكمال الخطة بنجاح واجتياز التدريب وتحقيق معدل تراكمي كلي لا يقل عن 2.00، وتحدد الخطة المعتمدة ساعات التدريب."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 87,88",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "graduation_exception",
+      "kind": "regulation",
+      "topics": [
+        "graduation_requirements"
+      ],
+      "arabic_index_terms": [
+        "متطلبات التخرج"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The Academic Council may allow two repeats in specified exhausted-limit cases after successful plan completion when doing so can raise CGPA to 2.00.",
+        "ar": "يجوز للمجلس الأكاديمي في حالات استنفاد الحدود المحددة السماح بإعادة مقررين بعد إتمام الخطة بنجاح إذا أمكن رفع المعدل التراكمي إلى 2.00."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 90",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "award_classification",
+      "kind": "regulation",
+      "topics": [
+        "graduation_requirements"
+      ],
+      "arabic_index_terms": [
+        "متطلبات التخرج"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published undergraduate regulation for academic-program entrants from 2022/2023, subject to the specific article conditions and applicable amendments.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "Graduation classification follows the graduation grade-point bands in Article 91. The top band, excellent with honours, spans 3.85 to 4.00.",
+        "ar": "يحدد تصنيف التخرج وفق شرائح المادة 91، وأعلى شريحة ممتاز مع مرتبة الشرف من 3.85 إلى 4.00."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Portals/0/pdf/academic-regulations.pdf",
+          "document_title": "Academic Regulations of the University of Technology and Applied Sciences",
+          "section": "Attached Academic Regulations, Article(s) 91",
+          "version": "Decision 612/2022, Official Gazette 1468",
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "muscat_departments",
+      "kind": "campus_directory",
+      "topics": [
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "UTAS Muscat campus directory",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The directory lists Applied Sciences, Business Studies, Engineering, Information Technology, Fashion Design, Pharmacy and Photography.",
+        "ar": "يسرد دليل الفرع أقسام العلوم التطبيقية ودراسات الأعمال والهندسة وتقنية المعلومات وتصميم الأزياء والصيدلة والتصوير الضوئي."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Branches/Muscat/Departments-and-Centres",
+          "document_title": "Departments and Centres",
+          "section": "Academic Departments",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "muscat_registration_centre",
+      "kind": "student_service",
+      "topics": [
+        "academic_support"
+      ],
+      "arabic_index_terms": [
+        "الدعم الأكاديمي"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "UTAS Muscat campus services",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The centre supports admissions and registration, issues transcripts and academic credentials, and coordinates timetables and examination schedules with academic departments.",
+        "ar": "يقدم المركز خدمات القبول والتسجيل وإصدار كشوف الدرجات والوثائق الأكاديمية، وينسق الجداول الدراسية والامتحانات مع الأقسام."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/muscat/about/electronic-systems-and-student-services/admission-and-registration",
+          "document_title": "Admission and Registration Centre",
+          "section": "Department services",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "change_program_public_conditions",
+      "kind": "official_web_guidance",
+      "topics": [
+        "academic_regulations"
+      ],
+      "arabic_index_terms": [
+        "النظام الأكاديمي"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Public UTAS guidance; confirm intake, intended Muscat program and applicable route before judging a case.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The published general conditions cover target-program admission requirements, vacancy, foundation requirements, no more than one academic year completed in the current program, and sponsor or employer approval where applicable. The page refers to additional program-specific conditions.",
+        "ar": "تشمل الضوابط العامة المنشورة استيفاء شروط قبول البرنامج المطلوب وتوفر شاغر واستيفاء متطلبات التأسيس وألا يكون الطالب قد أتم أكثر من عام أكاديمي في برنامجه الحالي، وموافقة جهة الابتعاث أو العمل عند انطباقها. وتحيل الصفحة إلى شروط خاصة بالبرنامج."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Admission/Undergraduate/Changing-Program",
+          "document_title": "Regulations for Changing the Academic Program or Major at UTAS",
+          "section": "General conditions and Specific Regulations",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "pharmacy_diploma_listing",
+      "kind": "program_listing",
+      "topics": [
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Public Muscat program-directory entry; does not establish availability under every admissions route.",
+      "verification_status": "verified",
+      "evidence": {
+        "en": "The directory lists a two-year, English-medium Pharmacy Diploma in Muscat.",
+        "ar": "يسرد الدليل دبلوم الصيدلة في مسقط لمدة سنتين، ولغة الدراسة الإنجليزية."
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Programs/Pharmacy",
+          "document_title": "Pharmacy",
+          "section": "Levels / Course period / Language / Location",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "pharmacy_diploma_course_sequence",
+      "kind": "published_plan_excerpt",
+      "topics": [
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published Pharmacy Diploma sequence; public catalogue lookup only.",
+      "verification_status": "verified",
+      "evidence": {
+        "course_codes": [
+          "ASPH1101",
+          "ASPH1102",
+          "ASPH1103",
+          "ASPH1104",
+          "ASFC1102",
+          "UNEN1102"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/casp/Programs/Pharmacy/Diploma",
+          "document_title": "Diploma in Pharmacy",
+          "section": "Year 1, Semester 1",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        },
+        {
+          "url": "https://www.utas.edu.om/Programs/Pharmacy",
+          "document_title": "Pharmacy",
+          "section": "Muscat branch listing",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "photography_diploma_course_sequence",
+      "kind": "published_plan_excerpt",
+      "topics": [
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published Photography Diploma sequence; public catalogue lookup only.",
+      "verification_status": "verified",
+      "evidence": {
+        "course_codes": [
+          "CIPG1101",
+          "CIPG1102",
+          "CIPG1103",
+          "CIPG1104",
+          "UNEN1102"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/cci/programs/photography/diploma",
+          "document_title": "Diploma of Arts in Photography",
+          "section": "Year 1, Semester 1",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        },
+        {
+          "url": "https://www.utas.edu.om/Programs/Photography",
+          "document_title": "Photography",
+          "section": "Muscat branch listing",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "fashion_design_diploma_course_sequence",
+      "kind": "published_plan_excerpt",
+      "topics": [
+        "study_plan"
+      ],
+      "arabic_index_terms": [
+        "الخطة الدراسية"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Published Fashion Design Diploma sequence; public catalogue lookup only.",
+      "verification_status": "verified",
+      "evidence": {
+        "course_codes": [
+          "CIFD1101",
+          "CIFD1102",
+          "CIFD1103",
+          "CIDN1103",
+          "UNEN1102"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/cci/programs/fashion-design/diploma",
+          "document_title": "Diploma of Arts in Fashion Design",
+          "section": "Year 1, Semester 1",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        },
+        {
+          "url": "https://www.utas.edu.om/Study/Colleges/CCI/Fashion-Design",
+          "document_title": "Fashion Design",
+          "section": "Muscat branch listing",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "software_project_prerequisites",
+      "kind": "published_prerequisite",
+      "topics": [
+        "prerequisites"
+      ],
+      "arabic_index_terms": [
+        "المتطلبات السابقة والمتزامنة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Public Software Engineering catalogue for a program listing Muscat among its branches; catalogue lookup only.",
+      "verification_status": "verified",
+      "evidence": {
+        "course_code": "CSIS2202",
+        "all_of": [
+          "CSIS2101",
+          "CSWD2101"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Study/Colleges/CCIS/Software-Engineering",
+          "document_title": "Software Engineering",
+          "section": "CSIS2202 – Diploma Course Project",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "software_devops_prerequisite",
+      "kind": "published_prerequisite",
+      "topics": [
+        "prerequisites"
+      ],
+      "arabic_index_terms": [
+        "المتطلبات السابقة والمتزامنة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Public Software Engineering catalogue for a program listing Muscat among its branches; catalogue lookup only.",
+      "verification_status": "verified",
+      "evidence": {
+        "course_code": "CSSE4106",
+        "all_of": [
+          "CSPM3201"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Study/Colleges/CCIS/Software-Engineering",
+          "document_title": "Software Engineering",
+          "section": "Major Electives, CSSE4106",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "id": "software_business_process_prerequisite",
+      "kind": "published_prerequisite",
+      "topics": [
+        "prerequisites"
+      ],
+      "arabic_index_terms": [
+        "المتطلبات السابقة والمتزامنة"
+      ],
+      "branch": "UTAS Muscat",
+      "scope": "Public Software Engineering catalogue for a program listing Muscat among its branches; catalogue lookup only.",
+      "verification_status": "verified",
+      "evidence": {
+        "course_code": "CSIS3101",
+        "any_of": [
+          "CSSE2101",
+          "CSIS2101"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.utas.edu.om/Study/Colleges/CCIS/Software-Engineering",
+          "document_title": "Software Engineering",
+          "section": "Major Electives, CSIS3101",
+          "version": null,
+          "accessed_on": "2026-11-21"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,21 @@ const notification = { _id: 'DEMO-notice', title: 'Support resolved', message: '
 beforeEach(() => { vi.resetAllMocks(); localStorage.setItem('studentUser', JSON.stringify({ email: 'demo@utas.edu.om' })); });
 afterEach(() => localStorage.clear());
 const open = () => render(<MemoryRouter><Notifications /></MemoryRouter>);
+it('persists the unread-only view and allows returning to all notifications', async () => {
+  axios.get.mockResolvedValue({data: {notifications: [notification, {
+    _id: 'prior', title: 'Prior update', isRead: true,
+  }]}});
+  const view = open();
+  expect(await screen.findByText('Prior update')).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Show notifications'), {target: {value: 'unread'}});
+  expect(screen.queryByText('Prior update')).not.toBeInTheDocument();
+  view.unmount();
+  open();
+  expect(await screen.findByText(notification.title)).toBeInTheDocument();
+  expect(screen.queryByText('Prior update')).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Show notifications'), {target: {value: 'all'}});
+  expect(screen.getByText('Prior update')).toBeInTheDocument();
+});
 it('loads notifications and marks a notification read after server confirmation', async () => {
   axios.get.mockResolvedValue({ data: { notifications: [notification] } });
   axios.patch.mockResolvedValue({ data: { success: true } });

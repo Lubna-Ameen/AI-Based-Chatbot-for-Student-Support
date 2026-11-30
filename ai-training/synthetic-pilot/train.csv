@@ -1,0 +1,81 @@
+id,text,intent,language,group_id,source_ref,review
+syn-train-1,"متى ينفتح التسجيل للفصل الجاي؟",course_registration,ar,syn-train-1,syn-train-1,SYNTHETIC
+syn-train-2,"وين ألقى زر حذف المقرر في البوابة؟",course_registration,ar,syn-train-2,syn-train-2,SYNTHETIC
+syn-train-3,"كيف أضيف شعبة لجدولي؟",course_registration,ar,syn-train-3,syn-train-3,SYNTHETIC
+syn-train-4,"الشعبة فل كيف أدخل قائمة الانتظار؟",course_registration,ar,syn-train-4,syn-train-4,SYNTHETIC
+syn-train-5,"أقدر أبدل وقت المحاضرة بدون ما أحذف المادة؟",course_registration,ar,syn-train-5,syn-train-5,SYNTHETIC
+syn-train-6,"النظام يقول عندي تعارض في الجدول ويش أسوي؟",course_registration,ar,syn-train-6,syn-train-6,SYNTHETIC
+syn-train-7,"من يعتمد طلب التسجيل المتأخر؟",course_registration,ar,syn-train-7,syn-train-7,SYNTHETIC
+syn-train-8,"شلون أتأكد أن تسجيل موادي تثبت؟",course_registration,ar,syn-train-8,syn-train-8,SYNTHETIC
+syn-train-9,"كيف أسجل مقرر اختياري من قسم ثاني؟",course_registration,ar,syn-train-9,syn-train-9,SYNTHETIC
+syn-train-10,"هل لازم أسجل المحاضرة والمختبر مع بعض؟",course_registration,ar,syn-train-10,syn-train-10,SYNTHETIC
+syn-train-11,"أين أجد رمز الشعبة المطلوب للتسجيل؟",course_registration,ar,syn-train-11,syn-train-11,SYNTHETIC
+syn-train-12,"ويش أسوي إذا قفل النظام وقت اختيار الشعب؟",course_registration,ar,syn-train-12,syn-train-12,SYNTHETIC
+syn-train-13,"كيف ألغي التسجيل في مقرر قبل نهاية الحذف والإضافة؟",course_registration,ar,syn-train-13,syn-train-13,SYNTHETIC
+syn-train-14,"ما ظهرت لي الشعب المسائية في شاشة التسجيل، وين أحصلها؟",course_registration,ar,syn-train-14,syn-train-14,SYNTHETIC
+syn-train-15,"أقدر أغير مجموعتي العملية بعد تثبيت الجدول؟",course_registration,ar,syn-train-15,syn-train-15,SYNTHETIC
+syn-train-16,"كيف أعرف الشعب اللي بعدها فيها مقاعد؟",course_registration,ar,syn-train-16,syn-train-16,SYNTHETIC
+syn-train-17,"وين أرسل طلب زيادة العبء وقت التسجيل؟",course_registration,ar,syn-train-17,syn-train-17,SYNTHETIC
+syn-train-18,"هل يمكنني حفظ جدول بدون تأكيد التسجيل فورًا؟",course_registration,ar,syn-train-18,syn-train-18,SYNTHETIC
+syn-train-19,"ظهرت لي رسالة أن الشعبة مخصصة لتخصص آخر، كيف أطلب استثناء؟",course_registration,ar,syn-train-19,syn-train-19,SYNTHETIC
+syn-train-20,"كيف أطبع إشعار تسجيل المقررات؟",course_registration,ar,syn-train-20,syn-train-20,SYNTHETIC
+syn-train-21,"How do I confirm the elective I selected in the portal?",course_registration,en,syn-train-21,syn-train-21,SYNTHETIC
+syn-train-22,"Where is the timetable for visiting students who want to enrol?",course_registration,en,syn-train-22,syn-train-22,SYNTHETIC
+syn-train-23,"How can I see whether my request for a seat was approved?",course_registration,en,syn-train-23,syn-train-23,SYNTHETIC
+syn-train-24,"Do I need to enrol in a tutorial before selecting a lecture?",course_registration,en,syn-train-24,syn-train-24,SYNTHETIC
+syn-train-25,"Which window is used to register for a summer course?",course_registration,en,syn-train-25,syn-train-25,SYNTHETIC
+syn-train-26,"Why is the add button greyed out for my core module?",course_registration,en,syn-train-26,syn-train-26,SYNTHETIC
+syn-train-27,"What is the procedure for enrolling in a repeated module this term?",course_registration,en,syn-train-27,syn-train-27,SYNTHETIC
+syn-train-28,"Can I register for an evening section if my programme normally runs in the morning?",course_registration,en,syn-train-28,syn-train-28,SYNTHETIC
+syn-train-29,"The registrar cancelled my class, so how do I enrol in a replacement?",course_registration,en,syn-train-29,syn-train-29,SYNTHETIC
+syn-train-30,"How can I take a section offered at a different campus?",course_registration,en,syn-train-30,syn-train-30,SYNTHETIC
+syn-train-31,"How do I add a class that is restricted to graduating students?",course_registration,en,syn-train-31,syn-train-31,SYNTHETIC
+syn-train-32,"Where do I check the deadline for withdrawing from a registered class?",course_registration,en,syn-train-32,syn-train-32,SYNTHETIC
+syn-train-33,"How do I choose between two sections of a required course?",course_registration,en,syn-train-33,syn-train-33,SYNTHETIC
+syn-train-34,"The portal still lists a course I dropped yesterday. How can I check the transaction?",course_registration,en,syn-train-34,syn-train-34,SYNTHETIC
+syn-train-35,"Can I reserve a seat while my programme transfer is being processed?",course_registration,en,syn-train-35,syn-train-35,SYNTHETIC
+syn-train-36,"How do I see which courses are open to my cohort before enrolment begins?",course_registration,en,syn-train-36,syn-train-36,SYNTHETIC
+syn-train-37,"Can the registrar reopen my selection window after a system outage?",course_registration,en,syn-train-37,syn-train-37,SYNTHETIC
+syn-train-38,"How do I update a provisional schedule after my enrolment appointment?",course_registration,en,syn-train-38,syn-train-38,SYNTHETIC
+syn-train-39,"Does a change to my lecture section affect my booked tutorial?",course_registration,en,syn-train-39,syn-train-39,SYNTHETIC
+syn-train-40,"Where can I submit proof that a registration restriction was cleared?",course_registration,en,syn-train-40,syn-train-40,SYNTHETIC
+syn-train-41,"وين أحصل اسم مرشدي الأكاديمي؟",academic_support,ar,syn-train-41,syn-train-41,SYNTHETIC
+syn-train-42,"أبغي موعد مع حد يساعدني أفهم وضعي الدراسي، من أكلم؟",academic_support,ar,syn-train-42,syn-train-42,SYNTHETIC
+syn-train-43,"هل عندكم جلسات دعم للطالب اللي متعثر في أكثر من مادة؟",academic_support,ar,syn-train-43,syn-train-43,SYNTHETIC
+syn-train-44,"ويش طريقة طلب مقابلة مع المرشد؟",academic_support,ar,syn-train-44,syn-train-44,SYNTHETIC
+syn-train-45,"من يساعدني أرتب أولوياتي الدراسية إذا عندي التزامات في البيت؟",academic_support,ar,syn-train-45,syn-train-45,SYNTHETIC
+syn-train-46,"وين أروح إذا احتجت مساعدة في مهارات المذاكرة؟",academic_support,ar,syn-train-46,syn-train-46,SYNTHETIC
+syn-train-47,"كيف أتواصل مع وحدة الدعم الأكاديمي؟",academic_support,ar,syn-train-47,syn-train-47,SYNTHETIC
+syn-train-48,"هل أقدر أقابل مرشد بديل إذا مرشدي في إجازة؟",academic_support,ar,syn-train-48,syn-train-48,SYNTHETIC
+syn-train-49,"من يقدر يراجع معي تقدمي قبل ما أختار مساري؟",academic_support,ar,syn-train-49,syn-train-49,SYNTHETIC
+syn-train-50,"هل يقدم القسم جلسات فردية لمراجعة خطة الدراسة؟",academic_support,ar,syn-train-50,syn-train-50,SYNTHETIC
+syn-train-51,"أحتاج أحد يشرح لي رسالة الإنذار الأكاديمي، من أراجع؟",academic_support,ar,syn-train-51,syn-train-51,SYNTHETIC
+syn-train-52,"وين ألقى ساعات استقبال المرشدين؟",academic_support,ar,syn-train-52,syn-train-52,SYNTHETIC
+syn-train-53,"هل أقدر أطلب مساعدة في تنظيم وقتي من مركز الدعم؟",academic_support,ar,syn-train-53,syn-train-53,SYNTHETIC
+syn-train-54,"من أكلم إذا ما فهمت ملاحظات المدرس على أدائي؟",academic_support,ar,syn-train-54,syn-train-54,SYNTHETIC
+syn-train-55,"هل توجد ورشة تساعدني أستعد للاختبارات؟",academic_support,ar,syn-train-55,syn-train-55,SYNTHETIC
+syn-train-56,"ممكن أحجز جلسة إرشاد عن بعد وأنا خارج مسقط؟",academic_support,ar,syn-train-56,syn-train-56,SYNTHETIC
+syn-train-57,"أريد أتابع طلب الدعم اللي قدمته، من الجهة المسؤولة؟",academic_support,ar,syn-train-57,syn-train-57,SYNTHETIC
+syn-train-58,"كيف أطلب مرشدًا يتكلم العربية في الجلسة؟",academic_support,ar,syn-train-58,syn-train-58,SYNTHETIC
+syn-train-59,"وين أسأل عن خدمات التقوية في المواد الأساسية؟",academic_support,ar,syn-train-59,syn-train-59,SYNTHETIC
+syn-train-60,"هل توفر الجامعة طالبًا موجهًا للطلاب الجدد؟",academic_support,ar,syn-train-60,syn-train-60,SYNTHETIC
+syn-train-61,"Who can help me set realistic study goals for this term?",academic_support,en,syn-train-61,syn-train-61,SYNTHETIC
+syn-train-62,"Can I arrange a meeting with an adviser to discuss a change in direction?",academic_support,en,syn-train-62,syn-train-62,SYNTHETIC
+syn-train-63,"Where can I find a tutor for quantitative subjects?",academic_support,en,syn-train-63,syn-train-63,SYNTHETIC
+syn-train-64,"How do I ask for a progress review with someone from my department?",academic_support,en,syn-train-64,syn-train-64,SYNTHETIC
+syn-train-65,"I keep missing deadlines. Is there a study coach I can speak to?",academic_support,en,syn-train-65,syn-train-65,SYNTHETIC
+syn-train-66,"Who should I approach for help interpreting feedback on my coursework?",academic_support,en,syn-train-66,syn-train-66,SYNTHETIC
+syn-train-67,"Is there a support officer who works with students on academic probation?",academic_support,en,syn-train-67,syn-train-67,SYNTHETIC
+syn-train-68,"Can I book time with an adviser outside the usual office hours?",academic_support,en,syn-train-68,syn-train-68,SYNTHETIC
+syn-train-69,"Who can help me understand what is expected in university assignments?",academic_support,en,syn-train-69,syn-train-69,SYNTHETIC
+syn-train-70,"How do I get referred to the academic skills centre?",academic_support,en,syn-train-70,syn-train-70,SYNTHETIC
+syn-train-71,"Does student support run group sessions on note-taking?",academic_support,en,syn-train-71,syn-train-71,SYNTHETIC
+syn-train-72,"Is there a service that helps students prepare for oral presentations?",academic_support,en,syn-train-72,syn-train-72,SYNTHETIC
+syn-train-73,"Who can guide me on building a study routine after changing programmes?",academic_support,en,syn-train-73,syn-train-73,SYNTHETIC
+syn-train-74,"Can academic support help me prepare for a meeting with my lecturer?",academic_support,en,syn-train-74,syn-train-74,SYNTHETIC
+syn-train-75,"Where do I get help developing a revision plan for several exams?",academic_support,en,syn-train-75,syn-train-75,SYNTHETIC
+syn-train-76,"My studies are affected by my commute. Who can help me plan my workload?",academic_support,en,syn-train-76,syn-train-76,SYNTHETIC
+syn-train-77,"How can I find out whether the study clinic can support my subject?",academic_support,en,syn-train-77,syn-train-77,SYNTHETIC
+syn-train-78,"Who can help me plan how to balance study and paid work?",academic_support,en,syn-train-78,syn-train-78,SYNTHETIC
+syn-train-79,"Can I request regular check-ins with the academic support team?",academic_support,en,syn-train-79,syn-train-79,SYNTHETIC
+syn-train-80,"Where can I find help organising my first research project?",academic_support,en,syn-train-80,syn-train-80,SYNTHETIC

@@ -25,7 +25,7 @@ const demoRules = require('../dataset/progression_rules.json');
 const {analyzeProblem, matchCourses} = require('./problems');
 const ENGINE = 'local-academic-advisor-v2';
 const { isRemainingCourseQuestion, remainingCourseAnswer } = require('./remainingCourses');
-function respond(view, question, context) {
+function respond(view, question, context, { acceptIntent = () => true } = {}) {
   if (isRemainingCourseQuestion(question)) {
     const result = remainingCourseAnswer(view);
     remember(context, question, result.intents);
@@ -37,6 +37,9 @@ function respond(view, question, context) {
     intents: [], needsSupport: false, provenance: view.student.provenance
   };
   const data = retrieve(view);
+  nlp.intents = nlp.intents.filter(intent =>
+    nlp.evidence.some(item => item.intent === intent && (item.rule || item.context)) || acceptIntent(intent));
+  nlp.evidence = nlp.evidence.filter(item => nlp.intents.includes(item.intent));
   const parts = [],
     missing = [],
     sources = [];

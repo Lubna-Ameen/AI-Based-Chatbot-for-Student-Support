@@ -45,3 +45,22 @@ it("Cancel discards phone changes and keeps the existing secondary button", asyn
   expect(screen.getByLabelText("Phone Number")).toHaveValue(student.phoneNumber);
   expect(update).not.toHaveBeenCalled();
 });
+
+it("preserves long mixed-direction profile values and isolates their text direction", () => {
+  const profile = {
+    ...student,
+    name: "عبدالله بن محمد بن أحمد الحارثي",
+    program: "هندسة البرمجيات وتطوير تطبيقات الذكاء الاصطناعي",
+    email: "very.long.student.email.address@utas.edu.om",
+  };
+  render(<div dir="rtl"><StudentProfileSummary student={profile} displayValue={(value) => value} /></div>);
+  expect(screen.getByRole("heading", { name: profile.name }).querySelector("bdi")).toHaveTextContent(profile.name);
+  for (const value of [profile.program, profile.email]) {
+    const detail = screen.getAllByText(value).find((element) => element.closest("dd"));
+    expect(detail.tagName).toBe("BDI");
+    expect(detail.textContent).toBe(value);
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Edit Profile" }));
+  expect(screen.getByLabelText(/University Email/)).toHaveAttribute("dir", "ltr");
+  expect(screen.getByLabelText(/Major \/ Program/)).toHaveAttribute("dir", "auto");
+});

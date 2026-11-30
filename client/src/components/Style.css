@@ -2419,6 +2419,85 @@ form input::placeholder{
   opacity: 0.8;
 }
 
+.chatbot-suggestions {
+  --suggestion-icon: #217554;
+  --suggestion-hover: #087448;
+  min-inline-size: 0;
+  max-inline-size: 760px;
+  margin-block: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--app-text, #183b2a);
+}
+
+:root[data-theme="dark"] .chatbot-suggestions {
+  --suggestion-icon: #a9e5c5;
+  --suggestion-hover: #c5f0d9;
+}
+
+.chatbot-suggestions summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 44px;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.chatbot-suggestions summary::-webkit-details-marker { display: none; }
+.chatbot-suggestions summary svg { color: var(--suggestion-icon); font-size: 1rem; }
+.chatbot-suggestions summary .chatbot-suggestion-disclosure {
+  margin-inline-start: auto;
+  font-size: .65rem;
+}
+.chatbot-suggestions[open] .chatbot-suggestion-disclosure { transform: rotate(180deg); }
+
+.chatbot-suggestions ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chatbot-suggestion-row {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) .75rem;
+  align-items: center;
+  gap: .65rem;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .45rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.45;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+
+.chatbot-suggestion-row svg { color: var(--suggestion-icon); font-size: .875rem; }
+.chatbot-suggestion-row .chatbot-suggestion-chevron { font-size: .65rem; }
+:dir(rtl) .chatbot-suggestion-chevron { transform: scaleX(-1); }
+.chatbot-suggestions summary:hover,
+.chatbot-suggestion-row:not(:disabled):hover { color: var(--suggestion-hover); }
+.chatbot-suggestions summary:focus-visible,
+.chatbot-suggestion-row:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.chatbot-suggestion-row:disabled { opacity: .6; cursor: default; }
+
 .chatbot-thread {
   display: grid;
   gap: 1rem;

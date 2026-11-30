@@ -1,8 +1,10 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useState } from "react";
 import { FaEnvelope, FaEdit, FaIdCard, FaLock, FaPhone, FaSave, FaTimes, FaUniversity, FaUserGraduate } from "react-icons/fa";
 const { isPhoneNumber } = require("../../utils/profileValidation");
 
 const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
+  const { t } = usePortalLanguage();
   const [isEditing, setIsEditing] = useState(false);
   const [formValues, setFormValues] = useState({
     phoneNumber: student?.phoneNumber || "",
@@ -66,19 +68,19 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
       <div className="student-profile-heading">
         <div className="student-profile-avatar">{(student.name || "S").charAt(0).toUpperCase()}</div>
         <div className="student-profile-header-copy">
-          <span className="student-section-kicker">Student profile</span>
-          <h2 id="student-profile-title">{displayValue(student.name, "Student")}</h2>
-          <p>{displayValue(student.program, "Program not available yet")}</p>
+          <span className="student-section-kicker">{t("Student profile")}</span>
+          <h2 id="student-profile-title"><bdi>{displayValue(student.name, t("Student"))}</bdi></h2>
+          <p><bdi>{displayValue(t(student.program), t("Program not available yet"))}</bdi></p>
         </div>
         {!isEditing && (
           <button type="button" className="student-inline-action" onClick={() => setIsEditing(true)}>
-            <FaEdit /> Edit Profile
+            <FaEdit /> {t("Edit Profile")}
           </button>
         )}
       </div>
 
       {statusMessage.text && (
-        <p className={`student-form-message ${statusMessage.type}`}>{statusMessage.text}</p>
+        <p className={`student-form-message ${statusMessage.type}`}>{t(statusMessage.text)}</p>
       )}
 
       {isEditing ? (
@@ -87,16 +89,17 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
             {details.map(({ field, label, value }) => (
               <div className="student-form-field" key={field}>
                 <label htmlFor={`student-profile-${field}`}>
-                  {label} {field !== "phoneNumber" && <FaLock aria-label="Read only" size="0.8em" />}
+                  {t(label)} {field !== "phoneNumber" && <FaLock aria-label={t("Read only")} size="0.8em" />}
                 </label>
                 <input
                   id={`student-profile-${field}`}
                   name={field}
                   type={field === "phoneNumber" ? "tel" : field === "email" ? "email" : "text"}
-                  value={field === "phoneNumber" ? formValues.phoneNumber : value || ""}
+                  dir={field === "email" || field === "phoneNumber" ? "ltr" : "auto"}
+                  value={field === "phoneNumber" ? formValues.phoneNumber : (field === "program" || field === "department" ? t(value) : value) || ""}
                   readOnly={field !== "phoneNumber"}
                   onChange={field === "phoneNumber" ? handleFieldChange : undefined}
-                  placeholder={field === "phoneNumber" ? "Enter your phone number" : undefined}
+                  placeholder={field === "phoneNumber" ? t("Enter your phone number") : undefined}
                 />
               </div>
             ))}
@@ -104,10 +107,10 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
 
           <div className="student-form-actions">
             <button type="submit" className="student-primary-button" disabled={isSubmitting}>
-              <FaSave /> {isSubmitting ? "Saving..." : "Save Changes"}
+              <FaSave /> {isSubmitting ? t("Saving...") : t("Save Changes")}
             </button>
             <button type="button" className="student-secondary-button" onClick={handleCancelEdit}>
-              <FaTimes /> Cancel
+              <FaTimes /> {t("Cancel")}
             </button>
           </div>
         </form>
@@ -115,8 +118,8 @@ const StudentProfileSummary = ({ student, displayValue, onProfileUpdate }) => {
         <dl className="student-detail-grid">
           {details.map((detail) => (
             <div key={detail.label}>
-              <dt>{detail.icon}{detail.label}</dt>
-              <dd>{displayValue(detail.value)}</dd>
+              <dt>{detail.icon}{t(detail.label)}</dt>
+              <dd><bdi>{displayValue(detail.field === "program" || detail.field === "department" ? t(detail.value) : detail.value)}</bdi></dd>
             </div>
           ))}
         </dl>

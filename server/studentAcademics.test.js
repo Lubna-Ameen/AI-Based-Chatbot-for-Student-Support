@@ -47,6 +47,7 @@ describe("authorized MongoDB academic data", () => {
     expect(response.body.progress.completedCredits).toBe(3);
     expect(response.body.progress.failedCourses).toBe(0);
     expect(response.body.student.aiPrediction).toBe("");
+    expect(response.body.student.academicRisk).toEqual({ status: "unavailable", reason: "model_not_validated" });
     expect(response.body.student.predictionStatus).toMatch(/no trained prediction model/i);
     expect(response.body.student.recommendations[0]).toMatch(/because/);
   });
@@ -69,7 +70,21 @@ describe("authorized MongoDB academic data", () => {
     expect(response.body.progress.currentCgpa).toBe(3.5);
     expect(response.body.progress.graduationProgress).toBeNull();
     expect(response.body.student.academicRecord.verified).toBe(false);
+    expect(response.body.student.academicRisk).toEqual({ status: "unavailable", reason: "verified_record_required" });
     expect(DemoAcademicRecordModel.findOne).toHaveBeenCalledWith({ studentId: student._id });
+  });
+  test("missing records return an unavailable result without a risk score", async () => {
+    AcademicRecordModel.findOne.mockResolvedValue(null);
+    const response = await request(app).get("/student/me").set("Cookie", cookie);
+    expect(response.status).toBe(200);
+    expect(response.body.student.academicRisk).toEqual({ status: "unavailable", reason: "verified_record_required" });
+    expect(response.body.student).not.toHaveProperty("riskProbability");
+  });
+  test("academic lookup errors use the existing authenticated API error response", async () => {
+    AcademicRecordModel.findOne.mockRejectedValueOnce(new Error("Internal lookup details"));
+    const response = await request(app).get("/student/me").set("Cookie", cookie);
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ success: false, message: "Unable to load academic record" });
   });
   test("chatbot cannot retrieve someone else's academic record", async () => {
     const response = await request(app).post("/student/chatbot").set("Cookie", cookie).send({ email: "victim@example.test", question: "My GPA?" });

@@ -1,9 +1,14 @@
+import { usePortalLanguage } from "../language/LanguageContext";
 import { FaMoon, FaSun } from "react-icons/fa";
 import { ThemeProvider, useTheme } from "../theme/ThemeContext";
 
-function ConnectedThemeToggle({ className = "" }) {
+function ConnectedThemeToggle({ className = "", iconOnly = false }) {
+  const { t } = usePortalLanguage();
   const { theme, toggleTheme } = useTheme();
   const nextTheme = theme === "light" ? "dark" : "light";
+  const switchLabel = nextTheme === "dark"
+    ? t("Switch to dark mode", "التبديل إلى الوضع الداكن")
+    : t("Switch to light mode", "التبديل إلى الوضع الفاتح");
   const Icon = theme === "light" ? FaMoon : FaSun;
 
   return (
@@ -11,12 +16,12 @@ function ConnectedThemeToggle({ className = "" }) {
       type="button"
       className={`theme-toggle ${className}`.trim()}
       onClick={toggleTheme}
-      aria-label={`Switch to ${nextTheme} mode`}
-      title={`Switch to ${nextTheme} mode`}
+      aria-label={switchLabel}
+      title={switchLabel}
       aria-pressed={theme === "dark"}
     >
       <Icon aria-hidden="true" />
-      <span className="theme-toggle-label">{theme === "light" ? "Dark mode" : "Light mode"}</span>
+      {!iconOnly && <span className="theme-toggle-label">{theme === "light" ? t("Dark mode") : t("Light mode")}</span>}
     </button>
   );
 }

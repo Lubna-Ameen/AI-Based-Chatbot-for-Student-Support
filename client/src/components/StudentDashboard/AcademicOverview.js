@@ -1,19 +1,31 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
+import { displaySemester } from "../../language/academicDisplay";
 import AcademicCourses from "../AcademicCourses";
+//reseve students data from Student Dashboard
 const AcademicOverview = ({ student, displayValue }) => {
+  const { t } = usePortalLanguage();
+  // array to acadimic info 
   const fields = [
-    ["Current GPA", student.gpa], ["Level GPA (LCGPA)", student.lcgpa], ["Semester", student.semester],
-    ["Academic Year", student.academicYear], ["Major / Program", student.program],
-    ["Department", student.department], ["Registered Courses", student.registeredCoursesCount],
+    ["Current GPA", student.gpa], 
+    ["Level GPA (LCGPA)", student.lcgpa], 
+    ["Semester", displaySemester(student.semester, t)],
+    ["Academic Year", student.academicYear], 
+    ["Major / Program", t(student.program)],
+    ["Department", t(student.department)],
+    ["Registered Courses", student.registeredCoursesCount],
     ["Credits", student.credits],
   ];
   return (
     <section className="student-dashboard-section" id="academic-overview" aria-labelledby="academic-overview-title">
-      <div className="student-section-heading"><span className="student-section-kicker">Academic details</span><h2 id="academic-overview-title">Academic Overview</h2></div>
+      <div className="student-section-heading"><span className="student-section-kicker">{t("Academic details")}</span><h2 id="academic-overview-title">{t("Academic Overview")}</h2></div>
       <dl className="student-detail-grid compact">
-        {fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{displayValue(value)}</dd></div>)}
+        { // map to display 
+        fields.map(([label, value]) => 
+        <div key={label}><dt>{t(label)}</dt><dd><bdi>{displayValue(value)}</bdi></dd></div>)}
       </dl>
       <AcademicCourses courses={student.courses} />
     </section>
   );
 };
 export default AcademicOverview;
+// pass the student's courses

@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useEffect, useState } from "react";
 import { get } from "./adminApi";
 
@@ -30,7 +31,9 @@ const reportErrorMessage = async (requestError, fallback) => {
   } else if (data?.message) {
     return data.message;
   }
-  if (requestError.response?.status) return "Report request failed (HTTP " + requestError.response.status + ").";
+  if (requestError.response?.status) {
+    return "Report request failed (HTTP " + requestError.response.status + ").";
+  }
   const networkDetail = requestError.code || requestError.message;
   return networkDetail
     ? "Could not reach the Admin reporting API (" + networkDetail + ")."
@@ -38,14 +41,15 @@ const reportErrorMessage = async (requestError, fallback) => {
 };
 
 const AdminReports = () => {
+  const { t } = usePortalLanguage();
   const [report, setReport] = useState(null);
   const [demoPeriod, setDemoPeriod] = useState(null);
   const [demoPeriodError, setDemoPeriodError] = useState("");
-  const [reportType, setReportType] = useState("existing");
+  const [reportType, setReportType] = useState("existing"); // types of report 
   const [summaryError, setSummaryError] = useState("");
   const [downloadError, setDownloadError] = useState("");
   const [isDownloading, setIsDownloading] = useState(false);
-
+   // get report data from server 
   useEffect(() => {
     get("/reports/summary")
       .then((response) => setReport(response.data.report))
@@ -84,32 +88,36 @@ const AdminReports = () => {
     <section className="admin-student-management admin-section-card">
       <div className="admin-section-heading">
         <div>
-          <p className="admin-eyebrow">INSIGHTS & EXPORTS</p>
-          <h2>Reports</h2>
-          <p>The Existing Report uses verified records. Semester and Yearly reports are clearly labeled DEMO data.</p>
+          <p className="admin-eyebrow">{t("INSIGHTS & EXPORTS", "الملخصات والتصدير")}</p>
+          <h2>{t("Reports", "التقارير")}</h2>
+          <p>{t("The Existing Report uses verified records. Semester and Yearly reports are clearly labeled DEMO data.", "يستخدم التقرير الحالي سجلات معتمدة. ويعرض التقريران الفصلي والسنوي بيانات تجريبية مميزة بوضوح.")}</p>
         </div>
       </div>
-      {summaryError && <p className="admin-report-empty-state" role="status">Official summary unavailable: {summaryError}</p>}
+      {summaryError && <p className="admin-report-empty-state" role="status">{t("Official summary unavailable:")} {t(summaryError)}</p>}
       {!summaryError && report?.verifiedAcademicRecords === 0 && (
-        <p className="admin-report-empty-state" role="status">No verified academic records are available for the Existing Report. DEMO records are kept separate.</p>
+        <p className="admin-report-empty-state" role="status">{t("No verified academic records are available for the Existing Report. DEMO records are kept separate.", "لا توجد سجلات معتمدة للتقرير الحالي. تُعرض البيانات التجريبية في تقارير منفصلة.")}</p>
       )}
       <div className="admin-report-metrics">
-        <article><span>Students</span><strong>{report?.studentCount ?? "—"}</strong></article>
-        <article><span>Verified academic records</span><strong>{report?.verifiedAcademicRecords ?? "—"}</strong></article>
-        <article><span>Average CGPA</span><strong>{report?.averageCGPA ?? "Unavailable"}</strong></article>
-        <article><span>Average attendance</span><strong>{report?.averageAttendancePercentage == null ? "Unavailable" : `${report.averageAttendancePercentage}%`}</strong></article>
-        <article><span>Active academic warnings</span><strong>{report?.activeAcademicWarnings ?? "—"}</strong></article>
+        <article><span>{t("Students", "الطلاب")}</span><strong>{report?.studentCount ?? "—"}</strong></article>
+        <article><span>{t("Verified academic records", "السجلات الأكاديمية المعتمدة")}</span><strong>{report?.verifiedAcademicRecords ?? "—"}</strong></article>
+        <article><span>{t("Average CGPA", "متوسط المعدل التراكمي")}</span><strong>{report?.averageCGPA ?? t("Unavailable", "غير متاح")}</strong></article>
+        <article><span>{t("Average attendance", "متوسط الحضور")}</span><strong>{report?.averageAttendancePercentage == null ? t("Unavailable", "غير متاح") : `${report.averageAttendancePercentage}%`}</strong></article>
+        <article><span>{t("Active academic warnings", "الإنذارات الأكاديمية النشطة")}</span><strong>{report?.activeAcademicWarnings ?? "—"}</strong></article>
       </div>
       <section className="admin-report-export">
         <div className="admin-report-export-heading">
-          <h3>Export report</h3>
-          <p>Choose one report to generate.</p>
+          <h3>{t("Export report", "تصدير التقرير")}</h3>
+          <p>{t("Choose one report to generate.", "اختر تقريرًا لإنشائه.")}</p>
         </div>
-        <div className="admin-report-options" role="radiogroup" aria-label="Report type">
+        <div className="admin-report-options" role="radiogroup" aria-label={t("Report type", "نوع التقرير")}>
           {[
-            { id: "existing", title: "Existing Report", description: "Verified academic summary." },
-            { id: "semester", title: "Semester Report", description: demoPeriod?.latestSemester ? `DEMO · Latest available: ${demoPeriod.latestSemester.semester} (${demoPeriod.latestSemester.academicYear})` : demoPeriodError ? "DEMO · Period confirmed during generation." : "DEMO · Checking latest semester..." },
-            { id: "yearly", title: "Yearly Report", description: demoPeriod?.latestAcademicYear ? `DEMO · Latest available academic year: ${demoPeriod.latestAcademicYear}` : demoPeriodError ? "DEMO · Period confirmed during generation." : "DEMO · Checking latest academic year..." },
+            { id: "existing", title: "Existing Report", description: t("Verified academic summary.") },
+            { id: "semester", title: "Semester Report", description: demoPeriod?.latestSemester
+              ? <>{t("DEMO · Latest available:", "تجريبي · أحدث فصل متاح:")} <bdi>{demoPeriod.latestSemester.semester} ({demoPeriod.latestSemester.academicYear})</bdi></>
+              : t(demoPeriodError ? "DEMO · Period confirmed during generation." : "DEMO · Checking latest semester...") },
+            { id: "yearly", title: "Yearly Report", description: demoPeriod?.latestAcademicYear
+              ? <>{t("DEMO · Latest available academic year:", "تجريبي · أحدث سنة أكاديمية متاحة:")} <bdi>{demoPeriod.latestAcademicYear}</bdi></>
+              : t(demoPeriodError ? "DEMO · Period confirmed during generation." : "DEMO · Checking latest academic year...") },
           ].map((option) => (
             <button
               key={option.id}
@@ -119,22 +127,24 @@ const AdminReports = () => {
               className={`admin-report-option${reportType === option.id ? " is-selected" : ""}`}
               onClick={() => setReportType(option.id)}
             >
-              <span className="admin-report-option-title">{option.title}</span>
+              <span className="admin-report-option-title">{t(option.title, {
+                existing: "التقرير الحالي", semester: "التقرير الفصلي", yearly: "التقرير السنوي",
+              }[option.id])}</span>
               <span className="admin-report-option-description">{option.description}</span>
             </button>
           ))}
         </div>
         {reportType !== "existing" && !demoPeriod && demoPeriodError && (
           <p className="admin-report-empty-state" role="status">
-            Period details could not be loaded: {demoPeriodError} Generate Report will check the latest available DEMO period.
+            {t("Period details could not be loaded:")} {t(demoPeriodError)} {t("Generate Report will check the latest available DEMO period.")}
           </p>
         )}
         {reportType !== "existing" && demoPeriod && !selectedDatasetAvailable && (
           <p className="admin-report-empty-state" role="status">
-            {demoPeriod.message || "No matching DEMO academic data is available for this report."}
+            {t(demoPeriod.message || "No matching DEMO academic data is available for this report.")}
           </p>
         )}
-        {downloadError && <p className="admin-report-empty-state" role="alert">{downloadError}</p>}
+        {downloadError && <p className="admin-report-empty-state" role="alert">{t(downloadError)}</p>}
         <div className="admin-report-actions">
           <button
             type="button"
@@ -142,7 +152,7 @@ const AdminReports = () => {
             onClick={download}
             disabled={isDownloading || (reportType !== "existing" && Boolean(demoPeriod) && !selectedDatasetAvailable)}
           >
-            {isDownloading ? "Generating..." : "Generate Report"}
+            {isDownloading ? t("Generating...", "جارٍ الإنشاء…") : t("Generate Report", "إنشاء التقرير")}
           </button>
         </div>
       </section>

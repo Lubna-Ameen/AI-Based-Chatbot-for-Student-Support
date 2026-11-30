@@ -1,12 +1,15 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { FaRobot } from "react-icons/fa";
-
 const AIPrediction = ({ student }) => {
-  const hasPrediction = student.aiPrediction !== null && student.aiPrediction !== undefined && String(student.aiPrediction).trim();
+  const { t } = usePortalLanguage();
+  const message = student?.academicRisk?.reason === "verified_record_required"
+    ? t("A verified academic record is required for a prediction.", "يلزم توفر سجل أكاديمي معتمد لإصدار توقع.")
+    : t("Prediction unavailable: no trained prediction model has been validated.", "التوقع غير متاح: لم يُعتمد نموذج تنبؤ مدرّب بعد.");
   return (
     <article className="student-dashboard-section student-insight-card" id="ai-prediction" aria-labelledby="ai-prediction-title">
       <span className="student-card-icon"><FaRobot /></span>
-      <div><span className="student-section-kicker">Future ML insight</span><h2 id="ai-prediction-title">AI Prediction</h2>
-        {hasPrediction ? <><strong className="student-insight-value">{student.aiPrediction}</strong>{student.riskProbability !== undefined && student.riskProbability !== null && <p>Risk probability: {student.riskProbability}</p>}{Array.isArray(student.importantFactors) && student.importantFactors.length > 0 && <ul>{student.importantFactors.map((factor) => <li key={factor}>{factor}</li>)}</ul>}</> : <p>AI prediction is not available yet.</p>}
+      <div><span className="student-section-kicker">{t("Future ML insight")}</span><h2 id="ai-prediction-title">{t("AI Prediction")}</h2>
+        <p>{message}</p>
       </div>
     </article>
   );

@@ -1,6 +1,6 @@
 const request = require('supertest');
 const crypto = require('crypto');
-const { app, UserModel, StudentSessionModel, AdminSessionModel, AdminAccountModel, NotificationModel, AcademicSupportRequestModel } = require('./index');
+const { app, UserModel, StudentSessionModel, AdminSessionModel, AdminAccountModel, NotificationModel, AcademicSupportRequestModel, AcademicRecordModel } = require('./index');
 const bcrypt = require('bcrypt');
 const compareHash = bcrypt.compare;
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -14,6 +14,7 @@ afterEach(() => jest.restoreAllMocks());
 
 test.each([
   ['get', '/student/me'], ['get', '/student/academic-progress'], ['get', '/student/support-requests'],
+  ['get', '/student/academic-progress.csv'],
   ['post', '/student/support-requests'], ['get', '/student/notifications'], ['patch', '/student/notifications/DEMO/read'],
   ['post', '/student/chatbot'], ['post', '/student/chatbot/document'], ['delete', '/student/chatbot/context'],
   ['delete', '/student/chatbot/document'], ['put', '/student/profile'], ['post', '/student/auth/logout'],
@@ -29,6 +30,28 @@ test.each([
   expect(response.status).toBe(401);
   expect(UserModel.findOne).not.toHaveBeenCalled();
   expect(StudentSessionModel.findOne).not.toHaveBeenCalled();
+});
+
+test('student report exports the session record and prevents caching', async () => {
+  const find = jest.spyOn(AcademicRecordModel, 'findOne').mockResolvedValue({
+    sourceKind: 'demo', academicLevel: '=1+1', semesters: [{ cgpa: 2.5, courses: [] }],
+  });
+  const response = await request(app).get('/student/academic-progress.csv').set('Cookie', cookie);
+  expect(response.status).toBe(200);
+  expect(response.headers['content-disposition']).toContain('academic-progress.csv');
+  expect(response.headers['cache-control']).toBe('no-store');
+  expect(response.text).toContain('"Overall CGPA","2.5"');
+  expect(response.text).toContain('DEMO - NOT OFFICIALLY VERIFIED');
+  expect(response.text).toContain("'=1+1");
+  expect(find.mock.calls[0][0]).toEqual({ studentId: student._id });
+});
+
+test('student report rejects a foreign email before reading records', async () => {
+  const find = jest.spyOn(AcademicRecordModel, 'findOne');
+  const response = await request(app).get('/student/academic-progress.csv')
+    .set('Cookie', cookie).query({ email: 'other@utas.edu.om' });
+  expect(response.status).toBe(403);
+  expect(find).not.toHaveBeenCalled();
 });
 
 test.each(['', 'wrong-token'])('admin status update rejects missing or invalid CSRF token %j before writing', async token => {
@@ -82,6 +105,31 @@ describe('authenticated admin account operations', () => {
   const authorized = (method, url) => request(app)[method](url).set('Cookie', 'student_support_admin_session=demo-token').set('X-CSRF-Token', 'correct-token');
   beforeEach(() => {
     jest.spyOn(AdminSessionModel, 'findOne').mockResolvedValue({ adminEmail: email, tokenHash: hash('demo-token'), csrfHash: hash('correct-token') });
+  });
+  test('authenticated risk monitoring excludes demo records and returns no model scores', async () => {
+    jest.spyOn(UserModel, 'find').mockReturnValue({ select: () => ({ lean: async () => [
+      { _id: 'owner', studentId: 'TEST-1' }, { _id: 'demo', studentId: 'TEST-2' },
+    ] }) });
+    jest.spyOn(AcademicRecordModel, 'find').mockReturnValue({ lean: async () => [
+      { studentId: 'owner', verified: true, semesters: [] },
+      { studentId: 'demo', verified: true, sourceKind: 'demo', semesters: [] },
+    ] });
+    const response = await authorized('get', '/admin/risk-monitoring');
+    expect(response.status).toBe(200);
+    expect(response.body.students).toHaveLength(1);
+    expect(response.body.students[0]).toMatchObject({
+      studentId: 'TEST-1',
+      academicRisk: { status: 'unavailable', reason: 'model_not_validated' },
+    });
+    expect(response.body.students[0]).not.toHaveProperty('riskProbability');
+  });
+  test('authenticated risk monitoring reports a lookup error without exposing details', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    jest.spyOn(UserModel, 'find').mockReturnValue({ select: () => ({ lean: async () => [] }) });
+    jest.spyOn(AcademicRecordModel, 'find').mockReturnValue({ lean: async () => { throw new Error('private lookup'); } });
+    const response = await authorized('get', '/admin/risk-monitoring');
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ success: false, message: 'Unable to load risk monitoring data' });
   });
   test('updates only the session-owned admin profile with trimmed fields', async () => {
     const profile = { email, displayName: 'DEMO Advisor', title: 'Advisor' };

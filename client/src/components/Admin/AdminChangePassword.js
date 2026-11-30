@@ -1,8 +1,10 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { post } from "./adminApi";
 
 const AdminChangePassword = () => {
+  const { t } = usePortalLanguage();
   const navigate = useNavigate();
   const [currentPassword, setCurrentPassword] = useState("");
   const [password, setPassword] = useState("");
@@ -29,15 +31,15 @@ const AdminChangePassword = () => {
   return (
     <section className="admin-student-management admin-section-card admin-password-card">
       <div className="search-section-heading">
-        <p className="admin-eyebrow">ACCOUNT SECURITY</p>
-        <h2>Change Password</h2>
-        <span>Choose at least 8 characters with uppercase, number, and symbol.</span>
+        <p className="admin-eyebrow">{t("ACCOUNT SECURITY")}</p>
+        <h2>{t("Change Password", "تغيير كلمة المرور")}</h2>
+        <span>{t("Choose at least 8 characters with uppercase, number, and symbol.")}</span>
       </div>
-      {message && <p className="message-box">{message}</p>}
-      {error && <p className="admin-auth-error" role="alert">{error}</p>}
+      {message && <p className="message-box">{t(message)}</p>}
+      {error && <p className="admin-auth-error" role="alert">{t(error)}</p>}
       <form className="admin-student-edit" onSubmit={submit}>
         <label>
-          Current password
+          {t("Current password")}
           <input
             type="password"
             autoComplete="current-password"
@@ -47,7 +49,7 @@ const AdminChangePassword = () => {
           />
         </label>
         <label>
-          New password
+          {t("New password")}
           <input
             type="password"
             autoComplete="new-password"
@@ -58,7 +60,7 @@ const AdminChangePassword = () => {
           />
         </label>
         <div className="admin-form-actions">
-          <button type="submit" className="admin-primary-button">Change password</button>
+          <button type="submit" className="admin-primary-button">{t("Change password")}</button>
         </div>
       </form>
     </section>

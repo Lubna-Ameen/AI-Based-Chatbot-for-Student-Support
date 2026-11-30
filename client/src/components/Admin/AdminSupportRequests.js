@@ -1,3 +1,4 @@
+import { usePortalLanguage } from "../../language/LanguageContext";
 import { useEffect, useState } from "react";
 import { FaClipboardList, FaSyncAlt } from "react-icons/fa";
 import { get, put } from "./adminApi";
@@ -5,6 +6,7 @@ import { get, put } from "./adminApi";
 const statusOptions = ["New", "In Progress", "Waiting for Student", "Resolved"];
 
 const AdminSupportRequests = () => {
+  const { t } = usePortalLanguage();
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -48,22 +50,22 @@ const AdminSupportRequests = () => {
     <section className="admin-support-requests admin-student-management admin-section-card">
       <div className="admin-support-header">
         <div>
-          <p className="admin-eyebrow">STUDENT SUPPORT</p>
-          <h2>Academic Support Requests</h2>
+          <p className="admin-eyebrow">{t("STUDENT SUPPORT")}</p>
+          <h2>{t("Academic Support Requests")}</h2>
         </div>
         <button type="button" className="admin-primary-button admin-support-refresh" onClick={fetchRequests}>
-          <FaSyncAlt /> Refresh
+          <FaSyncAlt /> {t("Refresh", "تحديث")}
         </button>
       </div>
 
-      {error && <p className="admin-auth-error" role="alert">{error}</p>}
+      {error && <p className="admin-auth-error" role="alert">{t(error)}</p>}
 
       {loading ? (
-        <div className="admin-support-loading" role="status">Loading support requests...</div>
+        <div className="admin-support-loading" role="status">{t("Loading support requests...", "جارٍ تحميل طلبات الدعم…")}</div>
       ) : requests.length === 0 ? (
         <div className="admin-support-empty">
           <FaClipboardList aria-hidden="true" />
-          <div>No academic support requests have been submitted yet.</div>
+          <div>{t("No academic support requests have been submitted yet.")}</div>
         </div>
       ) : (
         <div className="admin-support-request-list">
@@ -71,11 +73,11 @@ const AdminSupportRequests = () => {
             <article className="admin-support-request-card" key={request._id}>
               <div className="admin-support-request-head">
                 <div>
-                  <p className="admin-support-category">{request.category}</p>
-                  <h3>{request.subject}</h3>
+                  <p className="admin-support-category">{t(request.category)}</p>
+                  <h3 dir="auto">{request.subject}</h3>
                 </div>
                 <div className="admin-support-status-control">
-                  <label htmlFor={`support-status-${request._id}`}>Status</label>
+                  <label htmlFor={`support-status-${request._id}`}>{t("Status", "الحالة")}</label>
                   <select
                     id={`support-status-${request._id}`}
                     value={request.status || "New"}
@@ -83,22 +85,22 @@ const AdminSupportRequests = () => {
                     disabled={updatingId === request._id}
                   >
                     {statusOptions.map((status) => (
-                      <option key={status} value={status}>{status}</option>
+                      <option key={status} value={status}>{t(status)}</option>
                     ))}
                   </select>
                 </div>
               </div>
 
               <div className="admin-support-details">
-                <div><strong>Student:</strong> {request.studentName || request.studentEmail}</div>
-                <div><strong>Email:</strong> {request.studentEmail}</div>
-                <div><strong>Student ID:</strong> {request.studentId || "Unavailable"}</div>
-                <div><strong>Priority:</strong> {request.priority || "Medium"}</div>
-                <div><strong>Preferred contact:</strong> {request.preferredContact || "Email"}</div>
-                <div><strong>Submitted:</strong> {new Date(request.createdAt).toLocaleString()}</div>
+                <div><strong>{t("Student:")}</strong> {request.studentName || request.studentEmail}</div>
+                <div><strong>{t("Email:")}</strong> {request.studentEmail}</div>
+                <div><strong>{t("Student ID:")}</strong> {request.studentId || t("Unavailable")}</div>
+                <div><strong>{t("Priority:")}</strong> {t(request.priority || "Medium")}</div>
+                <div><strong>{t("Preferred contact:")}</strong> {t(request.preferredContact || "Email")}</div>
+                <div><strong>{t("Submitted:")}</strong> {new Date(request.createdAt).toLocaleString()}</div>
                 <div className="admin-support-message">
-                  <strong>Message:</strong>
-                  <p>{request.message}</p>
+                  <strong>{t("Message:")}</strong>
+                  <p dir="auto">{request.message}</p>
                 </div>
               </div>
             </article>
