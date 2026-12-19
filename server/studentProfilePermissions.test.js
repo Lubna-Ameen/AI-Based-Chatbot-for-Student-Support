@@ -66,7 +66,7 @@ test("admin can change permitted metadata without writing academic records", asy
   const response = await adminRequest("put").send(body);
   expect(response.status).toBe(200);
   expect(UserModel.findOneAndUpdate).toHaveBeenCalledWith({ _id: student._id, role: { $ne: "admin" } },
-    { $set: body }, { new: true, runValidators: true });
+    { $set: body, $unset: expect.objectContaining({ notificationPhoneVerifiedNumber: "", "notificationPreferences.sms": "" }) }, { new: true, runValidators: true });
   expect(AcademicRecordModel.findOneAndUpdate).not.toHaveBeenCalled();
   expect(DemoAcademicRecordModel.findOneAndUpdate).not.toHaveBeenCalled();
 });
@@ -74,6 +74,6 @@ test("admin can change permitted metadata without writing academic records", asy
 test("a name or phone edit preserves an existing legacy year and program", async () => {
   const response = await adminRequest("put").send({ phoneNumber: "91234567" });
   expect(response.status).toBe(200);
-  expect(UserModel.findOneAndUpdate.mock.calls[0][1]).toEqual({ $set: { phoneNumber: "91234567" } });
+  expect(UserModel.findOneAndUpdate.mock.calls[0][1]).toEqual({ $set: { phoneNumber: "91234567" }, $unset: expect.objectContaining({ notificationPhoneVerifiedNumber: "", "notificationPreferences.sms": "" }) });
   expect(UserModel.find).not.toHaveBeenCalled();
 });

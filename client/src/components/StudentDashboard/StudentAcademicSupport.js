@@ -227,6 +227,12 @@ const StudentAcademicSupport = ({ student }) => {
                   </div>
                   <strong dir="auto">{request.subject}</strong>
                   <p dir="auto">{request.message}</p>
+                  {request.studentReply && (
+                    <div className="student-support-reply">
+                      <strong>{t("Latest Academic Support reply", "آخر رد من الدعم الأكاديمي")}</strong>
+                      <p dir="auto">{request.studentReply}</p>
+                    </div>
+                  )}
                   <div className="student-support-meta">
                     <span><FaClock /> {new Date(request.createdAt).toLocaleDateString()}</span>
                     <span>{t(request.priority || "Medium")}</span>

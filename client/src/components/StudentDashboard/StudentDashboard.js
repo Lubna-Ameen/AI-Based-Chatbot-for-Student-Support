@@ -1,7 +1,7 @@
 import { usePortalLanguage } from "../../language/LanguageContext";
 import axios from "axios";
 import { useEffect, useMemo, useState } from "react";
-import { FaBars, FaBell, FaBookReader, FaCheckCircle, FaCompass, FaLightbulb, FaMapMarkedAlt, FaRobot, FaUserGraduate } from "react-icons/fa";
+import { FaBars, FaBell, FaBookReader, FaCheckCircle, FaLightbulb, FaMapMarkedAlt, FaRobot, FaUserGraduate } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import BrandLogo from "../BrandLogo";
 import ThemeToggle from "../ThemeToggle";
@@ -16,11 +16,12 @@ import StudentProfileSummary from "./StudentProfileSummary";
 import StudentSidebar from "./StudentSidebar";
 import AIPrediction from "./AIPrediction";
 import RiskStatus from "./RiskStatus";
+import Recommendations from "./Recommendations";
 import "./StudentDashboard.css";
 
 const academicJourney = require("../../utils/academicJourney.js");
 
-const API_BASE = "http://localhost:3002";
+const API_BASE = process.env.REACT_APP_API_BASE_URL || "http://localhost:3002";
 const campusImageUrl = "https://www.utas.edu.om/portals/2/Images/utas-muscat.jpg";
 
 export const displayValue = (value, fallback = "Not available yet") => {
@@ -108,9 +109,8 @@ const AcademicJourneyMap = ({ student }) => {
   const currentAcademicLevel = getAcademicLevelValue(student) || "Not verified yet";
   const verifiedStatus = getAcademicLevelVerified(student);
   const completedCredits = Number(student?.completedCredits ?? student?.creditsPassed ?? student?.creditsCompleted ?? student?.academicRecord?.completedCredits ?? student?.academicRecord?.creditsPassed ?? 0);
-  const totalCredits = Number(student?.totalCredits ?? student?.requiredCredits ?? student?.academicRecord?.totalCredits ?? student?.academicRecord?.requiredCredits ?? 0);
-  const remainingCredits = totalCredits > 0 ? Math.max(totalCredits - completedCredits, 0) : null;
-  const progressValue = Number(student?.graduationProgress ?? student?.academicProgress ?? student?.progressPercentage ?? student?.academicRecord?.graduationProgress ?? NaN);
+  const remainingCredits = Number.isFinite(student?.remainingCredits) ? student.remainingCredits : null;
+  const progressValue = student?.graduationProgress;
   const hasReliableProgress = verifiedStatus && Number.isFinite(progressValue) && progressValue >= 0 && progressValue <= 100;
   const nextStepText = selectedStage?.status === "completed"
     ? t("This milestone is complete. Continue following the verified study plan and progression requirements for the next stage.")
@@ -236,7 +236,6 @@ const AcademicJourneyMap = ({ student }) => {
 
 const AIIntelligenceHub = ({ student }) => {
   const { t } = usePortalLanguage();
-  const recommendations = Array.isArray(student?.recommendations) ? student.recommendations.filter(Boolean) : [];
 
   return (
     <section className="student-dashboard-section student-ai-hub" aria-labelledby="ai-hub-title">
@@ -252,21 +251,9 @@ const AIIntelligenceHub = ({ student }) => {
           <AIPrediction student={student} />
         </div>
         <div className="student-ai-grid-side">
-          <RiskStatus />
+          <RiskStatus student={student} />
 
-          <section className="student-dashboard-section" id="recommendations" aria-labelledby="recommendations-title">
-            <div className="student-section-heading">
-              <span className="student-section-kicker">{t("Personalized guidance")}</span>
-              <h2 id="recommendations-title">{t("Recommendations")}</h2>
-            </div>
-            {recommendations.length ? (
-              <ul className="student-item-list">
-                {recommendations.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}
-              </ul>
-            ) : (
-              <p className="student-empty-state">{t("No recommendations available yet.")}</p>
-            )}
-          </section>
+          <Recommendations recommendations={student?.recommendations} recommendationItems={student?.recommendationItems} />
         </div>
       </div>
     </section>

@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { FaArrowLeft, FaBell, FaCheckCircle, FaInbox } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
+import NotificationPreferences from "./NotificationPreferences";
 import { usePortalLanguage } from "../language/LanguageContext";
 import "./Style.css";
 
@@ -38,8 +39,9 @@ const Notifications = () => {
     }
   }, []);
 
-  const fetchNotifications = async () => {
-    if (!storedStudent?.email) {
+  const studentEmail = storedStudent?.email;
+  const fetchNotifications = useCallback(async () => {
+    if (!studentEmail) {
       setLoading(false);
       return;
     }
@@ -47,7 +49,7 @@ const Notifications = () => {
     try {
       setLoading(true);
       const response = await axios.get(`${API_BASE}/student/notifications`, {
-        params: { email: storedStudent.email },
+        params: { email: studentEmail },
         withCredentials: true,
       });
       setNotifications(Array.isArray(response.data?.notifications) ? response.data.notifications : []);
@@ -58,11 +60,11 @@ const Notifications = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [studentEmail]);
 
   useEffect(() => {
     fetchNotifications();
-  }, [storedStudent?.email]);
+  }, [fetchNotifications]);
 
   const markAsRead = async (notificationId) => {
     if (!storedStudent?.email) return;
@@ -96,6 +98,8 @@ const Notifications = () => {
         </div>
 
         {error && <p className="message-box error" role="alert">{t(error)}</p>}
+
+        {studentEmail && <NotificationPreferences key={studentEmail} studentEmail={studentEmail} />}
 
         <label htmlFor="notification-view">{t("Show notifications", "عرض الإشعارات")}</label>{" "}
         <select id="notification-view" value={filter} onChange={(event) => {
@@ -135,7 +139,7 @@ const Notifications = () => {
                   <div className="notification-meta-row">
                     <small>{formatNotificationDate(notification.createdAt)}</small>
                     {!notification.isRead && (
-                      <button type="button" className="notification-mark-read" onClick={() => markAsRead(notification._id)}>
+                      <button type="button" className="portal-action-button" onClick={() => markAsRead(notification._id)}>
                         <FaCheckCircle /> {t("Mark as read")}
                       </button>
                     )}

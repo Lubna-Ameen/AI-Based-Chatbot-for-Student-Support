@@ -9,6 +9,66 @@ const notification = { _id: 'DEMO-notice', title: 'Support resolved', message: '
 beforeEach(() => { vi.resetAllMocks(); localStorage.setItem('studentUser', JSON.stringify({ email: 'demo@utas.edu.om' })); });
 afterEach(() => localStorage.clear());
 const open = () => render(<MemoryRouter><Notifications /></MemoryRouter>);
+it('verifies the linked address and enables the email switch without opting in', async () => {
+  const channels = { inApp: 'available', email: 'verificationRequired', sms: 'notConfigured' };
+  const preferences = { inApp: true, email: false, sms: false, academicSupport: true };
+  axios.get.mockImplementation(async (url) => ({ data: url.endsWith('/notification-preferences')
+    ? { channels, preferences } : { notifications: [] } }));
+  axios.post.mockResolvedValueOnce({ data: { success: true } })
+    .mockResolvedValueOnce({ data: { channels: { ...channels, email: 'available' } } });
+  open();
+  fireEvent.click(await screen.findByRole('button', { name: 'Notification Preferences' }));
+  expect(await screen.findByRole('switch', { name: 'Email notifications' })).toBeDisabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Send verification code' }));
+  expect(await screen.findByText(/the code expires/i)).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Verification code'), { target: { value: 'a'.repeat(32) } });
+  fireEvent.click(screen.getByRole('button', { name: 'Verify email' }));
+  expect(await screen.findByText(/email verified/i)).toBeInTheDocument();
+  const channel = screen.getByRole('switch', { name: 'Email notifications' });
+  expect(channel).toBeEnabled();
+  expect(channel).not.toBeChecked();
+  expect(axios.put).not.toHaveBeenCalled();
+});
+it('loads account preferences, disables unavailable channels and saves changes', async () => {
+  const channels = { inApp: 'available', email: 'available', sms: 'notConfigured' };
+  const preferences = { inApp: true, email: false, sms: false, academicSupport: true };
+  axios.get.mockImplementation(async (url) => ({ data: url.endsWith('/notification-preferences')
+    ? { channels, preferences } : { notifications: [] } }));
+  axios.put.mockResolvedValue({ data: { channels, preferences: { ...preferences, inApp: false, email: true } } });
+  open();
+  fireEvent.click(await screen.findByRole('button', { name: 'Notification Preferences' }));
+  fireEvent.click(await screen.findByRole('switch', { name: 'In-app notifications' }));
+  fireEvent.click(screen.getByRole('switch', { name: 'Email notifications' }));
+  expect(screen.getByRole('switch', { name: 'SMS notifications' })).toBeDisabled();
+  expect(screen.getByText('Not Configured')).toBeInTheDocument();
+  expect(screen.getAllByRole('switch')).toHaveLength(3);
+  expect(screen.queryByText('Notification categories')).toBeNull();
+  expect(screen.queryByText(/SMS requires/)).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Save preferences' }));
+  expect(await screen.findByText('Preferences saved.')).toBeInTheDocument();
+  expect(axios.put).toHaveBeenCalledWith(
+    expect.stringContaining('/student/notification-preferences'),
+    { preferences: { inApp: false, email: true, sms: false, language: 'en' } },
+    { withCredentials: true, params: { email: 'demo@utas.edu.om' } },
+  );
+});
+it('explains an SMTP outage and allows opting out without allowing a new opt-in', async () => {
+  const channels = { inApp: 'available', email: 'deliveryUnavailable', sms: 'notConfigured' };
+  const preferences = { inApp: true, email: true, sms: false, academicSupport: true };
+  axios.get.mockImplementation(async (url) => ({ data: url.endsWith('/notification-preferences')
+    ? { channels, preferences } : { notifications: [] } }));
+  axios.put.mockResolvedValue({ data: { channels, preferences: { ...preferences, email: false } } });
+  open();
+  fireEvent.click(await screen.findByRole('button', { name: 'Notification Preferences' }));
+  const email = await screen.findByRole('switch', { name: 'Email notifications' });
+  expect(email).toHaveAccessibleDescription('Email delivery is temporarily unavailable');
+  expect(email).toBeChecked();
+  fireEvent.click(email);
+  expect(email).toBeDisabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Save preferences' }));
+  expect(await screen.findByText('Preferences saved.')).toBeInTheDocument();
+  expect(axios.put.mock.calls[0][1].preferences.email).toBe(false);
+});
 it('persists the unread-only view and allows returning to all notifications', async () => {
   axios.get.mockResolvedValue({data: {notifications: [notification, {
     _id: 'prior', title: 'Prior update', isRead: true,
@@ -51,4 +111,23 @@ it('handles malformed stored identity without making a request', async () => {
   localStorage.setItem('studentUser', '{invalid'); open();
   expect(await screen.findByText('No notifications yet')).toBeInTheDocument();
   expect(axios.get).not.toHaveBeenCalled();
+});
+
+it('starts collapsed and keeps unsaved edits when reopened', async () => {
+  const preferences = { inApp: true, email: false, sms: false, academicSupport: true };
+  axios.get.mockImplementation(async url => ({ data: url.endsWith('/notification-preferences')
+    ? { preferences, channels: { inApp: 'available', email: 'notConfigured', sms: 'notConfigured' } }
+    : { notifications: [] } }));
+  open();
+  const heading = await screen.findByRole('button', { name: 'Notification Preferences' });
+  expect(heading).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('switch')).toBeNull();
+  fireEvent.click(heading);
+  expect(heading).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.click(await screen.findByRole('switch', { name: 'In-app notifications' }));
+  fireEvent.click(heading);
+  expect(screen.queryByRole('button', { name: 'Save preferences' })).toBeNull();
+  fireEvent.click(heading);
+  expect(screen.getByRole('switch', { name: 'In-app notifications' })).not.toBeChecked();
+  expect(axios.put).not.toHaveBeenCalled();
 });

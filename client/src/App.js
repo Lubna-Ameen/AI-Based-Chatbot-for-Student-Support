@@ -26,6 +26,8 @@ import AdminRiskMonitoring from "./components/Admin/AdminRiskMonitoring";
 import AdminSupportRequests from "./components/Admin/AdminSupportRequests";
 import Notifications from "./components/Notifications";
 import MyProgress from "./components/MyProgress";
+import ResearchProgress from "./components/ResearchProgress";
+import ResearchPredictionPage from "./components/ResearchPredictionPage";
 import Chatbot from "./components/Chatbot";
 import StudentDashboard from "./components/StudentDashboard/StudentDashboard";
 import { LanguageProvider } from "./language/LanguageContext";
@@ -49,6 +51,8 @@ function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/my-progress" element={<MyProgress />} />
+        <Route path="/my-progress/research" element={<ResearchProgress />} />
+        <Route path="/my-progress/research/prediction" element={<ResearchPredictionPage />} />
         <Route path="/chatbot" element={<Chatbot />} />
         <Route path="/admin/login" element={<AdminAccess><AdminAuth /></AdminAccess>} />
         <Route path="/admin/forgot-password" element={<AdminForgotPassword />} />

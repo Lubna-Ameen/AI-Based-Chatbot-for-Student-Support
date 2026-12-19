@@ -18,6 +18,9 @@ const AcademicOverview = ({ student, displayValue }) => {
   return (
     <section className="student-dashboard-section" id="academic-overview" aria-labelledby="academic-overview-title">
       <div className="student-section-heading"><span className="student-section-kicker">{t("Academic details")}</span><h2 id="academic-overview-title">{t("Academic Overview")}</h2></div>
+      {student.provenance?.kind === "unavailable" && (
+        <p>{t("No academic record is linked to your account. Contact the academic office to confirm your record.")}</p>
+      )}
       <dl className="student-detail-grid compact">
         { // map to display 
         fields.map(([label, value]) => 

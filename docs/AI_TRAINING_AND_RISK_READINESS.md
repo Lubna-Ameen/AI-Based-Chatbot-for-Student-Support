@@ -25,7 +25,7 @@ Collect the approved, de-identified Arabic and English student questions describ
 | Historical performance | Semester and course history in the academic schema | No approved dated feature/outcome extract available |
 | Risk outcome | Existing active academic warnings and admin rule indicators serve monitoring | No approved later outcome definition or labels. The 174 synthetic dataset records and their rule-based demo bands are excluded |
 
-The student profile API and existing admin risk route expose an unavailable risk status. The student dashboard uses its existing AI Prediction and Risk Status components and ignores legacy score/status text as prediction evidence. Verified admin indicators remain rule-based and separate from the ML column. Existing reports still describe available records and monitoring statistics. No predicted risk bands are emitted.
+The student profile API and existing admin risk route expose an unavailable ML risk status. The student dashboard also shows a [separate attendance-based estimate](./DATASET1_DEMO_RISK.md) for linked Dataset 1 demo accounts. Verified admin indicators remain rule-based and separate from the ML column.
 
 ## Prepare the approved risk export
 
@@ -41,7 +41,15 @@ The preflight validates numeric ranges, missing data, provenance declarations, o
 
 Before fitting, approve the actual outcome definition, forecast horizon, decision use, sample requirements, and minimum recall and precision for the at-risk class. Keep a later, student-disjoint holdout. Compare a majority baseline, class-weighted logistic regression and random forest with train-only imputation and category encoding and group-aware validation. Report accuracy, precision, recall, F1, and the confusion matrix with per-class support. Confirm the at-risk error tradeoff and performance on cohorts with adequate sample sizes. Save validated preprocessing and model artifacts with provenance. Assign Low, Medium or High categories only after the institution approves their meanings and operating thresholds.
 
-## Verification
+## Optional OpenAI study coaching
+
+Set `OPENAI_ENABLED=true` and supply `OPENAI_API_KEY` through the backend process environment or its secret manager. Keep the key out of tracked files, including `server/.env`. The default model is `gpt-4.1-mini`. Override it with `OPENAI_MODEL` and set the current input and output prices per million tokens if estimated cost logging is needed. The integration does not manage billing.
+
+The local advisor answers first. For allowlisted general study questions only, the Responses API receives a fixed coaching topic and language. Student messages, institutional policies, records and uploaded documents stay local. Each provider request has a five-second deadline, zero retries and a 180-token output cap. Limits are three requests per session and twenty per process per minute. Provider failures retain the local answer.
+
+The Zenodo preview has no outcome label. Appendix A of the [source descriptor](https://www.mdpi.com/2306-5729/10/10/162#app1-data-10-00162) lists anonymized dropout codes A/B. A research prediction exercise still needs a confirmed positive-class mapping and a forecast definition with predictors available at the cutoff. Any future research result needs separate UTAS validation before use for students.
+
+## Earlier readiness verification
 
 - Python preflight: three tests passed, using temporary fixtures for provenance declarations, missing or invalid values, feature separation and student/time leakage.
 - Backend: 170 tests passed across six suites covering bilingual advisor routing, natural GPA questions and follow-ups, failed courses, prerequisites, student session isolation, disabled-model availability and student/admin API errors.

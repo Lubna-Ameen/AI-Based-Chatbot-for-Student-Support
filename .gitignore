@@ -12,3 +12,7 @@
 # Private, recoverable demo credential migration backups
 /server/database/demo_credential_migration_*/
 /server/database/demo_credentials.csv.migration.tmp
+
+# Private server overrides
+/server/.env.local
+/server/.env

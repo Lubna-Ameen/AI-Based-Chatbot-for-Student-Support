@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import { usePortalLanguage } from "../language/LanguageContext";
 import "./Style.css";

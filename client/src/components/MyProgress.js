@@ -2,9 +2,10 @@ import { usePortalLanguage } from "../language/LanguageContext";
 import axios from "axios";
 import { useEffect, useMemo, useState } from "react";
 import { FaArrowLeft, FaBookOpen, FaCalendarAlt, FaChartLine, FaCheckCircle, FaGraduationCap } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import AcademicCourses from "./AcademicCourses";
+import ProgressMetrics from "./ProgressMetrics";
 import "./Style.css";
 
 const academicJourney = require("../utils/academicJourney.js");
@@ -53,7 +54,7 @@ const MyProgress = () => {
         if (!isMounted) return;
         const nextProgress = response?.data?.progress || {};
         setProgress(nextProgress);
-        setError(nextProgress?.available ? "" : "Academic data is not available yet.");
+        setError(nextProgress?.available ? "" : "No academic record is linked to your account. Contact the academic office to confirm your record.");
       })
       .catch((requestError) => {
         if (!isMounted) return;
@@ -69,6 +70,8 @@ const MyProgress = () => {
     };
   }, [student?.email]);
 
+  const demoProgress = progress?.provenance?.kind === "demo" ? progress.demoGraduationProgress : null;
+  const graduation = demoProgress || progress;
   const metricCards = useMemo(() => {
     if (!progress) {
       return [];
@@ -79,18 +82,26 @@ const MyProgress = () => {
       { label: "Semester GPA", value: formatMetric(progress.semesterGpa), icon: <FaChartLine /> },
       { label: "Current Academic Level", value: progress.academicLevel || progress.recordedAcademicLevel || "Academic Level Unavailable", icon: <FaGraduationCap /> },
       { label: "Completed Courses", value: formatMetric(progress.completedCourses, "Not Verified"), icon: <FaBookOpen /> },
-      { label: "Remaining Courses", value: formatMetric(progress.remainingCourses, "Not Verified"), icon: <FaCheckCircle /> },
+      { label: "Remaining Courses", value: formatMetric(graduation.remainingCourses, "Not Verified"), icon: <FaCheckCircle /> },
       { label: "Completed Credits", value: formatMetric(progress.completedCredits, "Not Verified"), icon: <FaChartLine /> },
-      { label: "Remaining Credits", value: formatMetric(progress.remainingCredits, "Not Verified"), icon: <FaCalendarAlt /> },
-      { label: "Graduation Progress", value: progress.graduationProgress !== null && progress.graduationProgress !== undefined ? `${progress.graduationProgress}%` : "Not Verified", icon: <FaChartLine /> },
+      { label: "Remaining Credits", value: formatMetric(graduation.remainingCredits, "Not Verified"), icon: <FaCalendarAlt /> },
+      { label: "Graduation Progress", value: graduation.graduationProgress != null ? `${graduation.graduationProgress}%` : "Not Verified", icon: <FaChartLine /> },
     ];
-  }, [progress]);
+  }, [progress, graduation]);
 
   const milestones = academicJourney.getJourneyMilestones().map((stage) => {
     const saved = progress?.milestones?.find((milestone) => milestone.label === stage.label);
     return { ...stage, status: progress?.academicJourneyVerified === true ? saved?.status || "not-verified" : "not-verified" };
   });
   const studyPlanCourses = Array.isArray(progress?.studyPlan) ? progress.studyPlan : [];
+  const missingRequirements = !progress?.provenance?.officiallyVerified
+    ? t("A verified academic record is required to calculate remaining credits, remaining courses, and graduation progress.",
+        "يلزم توفر سجل أكاديمي معتمد لحساب الساعات والمقررات المتبقية ونسبة التقدم نحو التخرج.")
+    : progress.graduationProgressReason === "complete_transcript_required"
+      ? t("A complete, verified transcript for your current academic record is required.",
+          "يلزم توفر كشف درجات كامل ومعتمد للسجل الأكاديمي الحالي.")
+      : t("These results require approved graduation credits and a curriculum confirmed for your academic level, specialization, and cohort.",
+        "تتطلب هذه النتائج ساعات تخرج معتمدة وخطة دراسية مؤكدة لمستواك الأكاديمي وتخصصك ودفعتك.");
 
   return (
     <main className="search-page my-progress-page">
@@ -104,12 +115,9 @@ const MyProgress = () => {
           <h1><FaChartLine /> {t("My Progress", "تقدمي الأكاديمي")}</h1>
           <span>{t("Academic progress overview", "ملخص التقدم الأكاديمي")}</span>
         </div>
-
-        {!loading && progress?.available && (
-          <a className="feature-back" href={`${API_BASE}/student/academic-progress.csv`}>
-            {t("Download academic progress report (CSV)", "تنزيل تقرير التقدم الأكاديمي (CSV)")}
-          </a>
-        )}
+        <Link to="/my-progress/research" className="feature-back">
+          {t("External Research Data", "بيانات بحثية خارجية")}
+        </Link>
 
         {error && !loading && (
           <div className="message-box my-progress-message-box" role="alert">
@@ -126,18 +134,27 @@ const MyProgress = () => {
           </div>
         ) : (
           <>
-            {progress.provenance && <p className="message-box" role="status">{t(progress.provenance.label)}</p>}
-            <div className="progress-metrics-grid">
-              {metricCards.map((card) => (
-                <article key={card.label} className="progress-metric-card">
-                  <span className="progress-metric-icon">{card.icon}</span>
-                  <div>
-                    <small>{t(card.label)}</small>
-                    <strong>{t(card.value)}</strong>
-                  </div>
-                </article>
-              ))}
-            </div>
+            {progress.provenance && (
+              <p className={`progress-provenance${progress.provenance.officiallyVerified ? "" : " is-unverified"}`} role="status">
+                {demoProgress ? t("DEMO — Unverified", "تجريبي — غير معتمد") : t(progress.provenance.label)}
+              </p>
+            )}
+            <ProgressMetrics cards={metricCards} />
+            {demoProgress && (
+              <p className="progress-requirements-note">
+                {t(`Test curriculum: ${demoProgress.targetLevel}, ${demoProgress.totalRequiredCredits} total credits. Only completed requirements for this level count. This is a test estimate only.`,
+                   `الخطة التجريبية: ${t(demoProgress.targetLevel)}، بإجمالي ${demoProgress.totalRequiredCredits} ساعة معتمدة. تُحتسب المتطلبات المجتازة لهذا المستوى فقط. هذا تقدير تجريبي فقط.`)}
+              </p>
+            )}
+            {(graduation.remainingCredits == null || graduation.remainingCourses == null || graduation.graduationProgress == null) && (
+              <p className="progress-requirements-note">{missingRequirements}</p>
+            )}
+            {progress.graduationProgress != null && (
+              <p className="progress-requirements-note">
+                {t("This percentage tracks required credits only. Other graduation conditions are assessed separately.",
+                   "تعكس هذه النسبة الساعات المعتمدة المطلوبة فقط. تُقيّم شروط التخرج الأخرى بشكل منفصل.")}
+              </p>
+            )}
 
             <AcademicCourses courses={progress.courses} />
             <div className="progress-detail-grid">
@@ -161,6 +178,7 @@ const MyProgress = () => {
               <section className="progress-detail-card">
                 <div className="progress-card-heading">
                   <h3>{t("Study Plan")}</h3>
+                  {studyPlanCourses.length > 0 && !progress.studyPlanVerified && <p className="progress-empty-inline">{t("Not Verified")}</p>}
                 </div>
                 {studyPlanCourses.length > 0 ? (
                   <ul className="progress-study-plan">

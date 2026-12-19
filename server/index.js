@@ -1,6 +1,8 @@
 const { isUtasStudentEmail, STUDENT_EMAIL_MESSAGE } = require("../client/src/utils/studentEmail");
 const { buildAcademicView } = require("./studentAcademics");
 const { unavailableRisk } = require("./academicRisk");
+const { loadGraduationEvidence } = require("./graduationProgress");
+const { calculateDemoGraduationProgress } = require("./demoGraduationProgress");
 const createStudentAuth = require("./studentAuth");
 const loadStudentProfileOptions = require("./studentProfileOptions");
 const { isAcademicYear, isPhoneNumber } = require("../client/src/utils/profileValidation");
@@ -18,8 +20,14 @@ const crypto = require("crypto");
 const envPath = path.resolve(__dirname, ".env");
 const loadServerEnv = () => {
   try {
-    const parsed = dotenv.parse(fs.readFileSync(envPath));
-    Object.assign(process.env, parsed);
+    const localPath = path.resolve(__dirname, ".env.local");
+    const local = process.env.NODE_ENV !== "test" && fs.existsSync(localPath)
+      ? dotenv.parse(fs.readFileSync(localPath)) : {};
+    const parsed = { ...(fs.existsSync(envPath) ? dotenv.parse(fs.readFileSync(envPath)) : {}), ...local };
+    // Deployment environment takes precedence over file-based defaults.
+    for (const [key, value] of Object.entries(parsed)) {
+      if (process.env[key] === undefined) process.env[key] = value;
+    }
     return { parsed };
   } catch (error) {
     return { error };
@@ -110,6 +118,22 @@ const userSchema = new mongoose.Schema({
     default: null,
   },
   phoneNumber: { type: String, default: "", trim: true },
+  smsChallenge: { type: Object, select: false },
+  notificationPhoneVerifiedNumber: String,
+  notificationPhoneVerifiedAt: Date,
+  notificationPreferences: {
+    sms: Boolean,
+    language: { type: String, enum: ["en", "ar"] },
+    inApp: { type: Boolean, default: true },
+    email: { type: Boolean, default: false },
+  },
+  notificationEmailVerifiedAddress: String,
+  notificationEmailVerifiedAt: Date,
+  notificationEmailChallenge: {
+    digest: String,
+    expiresAt: Date,
+    resendAfter: Date,
+  },
   program: { type: String, default: "", trim: true },
   academicYear: { type: String, default: "", trim: true },
   department: { type: String, default: "", trim: true },
@@ -230,6 +254,7 @@ const academicWarningSchema = new mongoose.Schema({
   status: { type: String, enum: ["active", "resolved"], default: "active" },
 });
 const academicSupportRequestSchema = new mongoose.Schema({
+  studentAccountId: { type: mongoose.Schema.Types.ObjectId, ref: "users" },
   studentEmail: { type: String, required: true, lowercase: true, trim: true },
   studentName: { type: String, required: true, trim: true, maxlength: 120 },
   studentId: { type: String, default: "", trim: true, maxlength: 80 },
@@ -257,6 +282,8 @@ const academicSupportRequestSchema = new mongoose.Schema({
     default: "New",
   },
   adminNotes: { type: String, default: "", trim: true, maxlength: 1500 },
+  studentReply: { type: String, trim: true, maxlength: 1500 },
+  adminNotificationReadBy: { type: [String], default: undefined, select: false },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
 });
@@ -363,7 +390,7 @@ const loadStudentProfile = async (email) => {
   return studentLookup;
 };
 
-const ensureStudentNotificationRecord = async (request, status) => {
+const ensureStudentNotificationRecord = async (request, status, studentProfile, hasReply) => {
   if (!request || !request._id) return null;
 
   const studentEmail = normalizeIdentifier(request.studentEmail || "");
@@ -377,17 +404,13 @@ const ensureStudentNotificationRecord = async (request, status) => {
     ? await existingNotificationLookup.lean()
     : await existingNotificationLookup;
 
-  if (existingNotification && existingNotification.status === status) {
-    return existingNotification;
-  }
-
-  const studentProfile = await loadStudentProfile(studentEmail);
-
   const nextNotification = {
     studentEmail,
     studentId: studentProfile?.studentId || request.studentId || "",
-    title: `Support request ${status === "Resolved" ? "resolved" : "updated"}`,
-    message: `Your support request "${request.subject || "Academic support request"}" is now ${status}.`,
+    title: hasReply ? "New academic support reply" : `Support request ${status === "Resolved" ? "resolved" : "updated"}`,
+    message: hasReply
+      ? `Academic Support replied to "${request.subject || "Academic support request"}". Open the Support Request Center to read it.`
+      : `Your support request "${request.subject || "Academic support request"}" is now ${status}.`,
     subject: request.subject || "Academic support request",
     status,
     relatedRequestId: request._id,
@@ -396,6 +419,10 @@ const ensureStudentNotificationRecord = async (request, status) => {
     readAt: null,
   };
 
+  if (studentProfile.notificationPreferences?.language === "ar") {
+    nextNotification.title = hasReply ? "رد جديد من الدعم الأكاديمي" : "تحديث طلب الدعم";
+    nextNotification.message = "تم تحديث طلبك. افتح مركز طلبات الدعم لعرض التفاصيل.";
+  }
   if (existingNotification) {
     return NotificationModel.findOneAndUpdate(
       { _id: existingNotification._id },
@@ -404,7 +431,115 @@ const ensureStudentNotificationRecord = async (request, status) => {
     );
   }
 
-  return NotificationModel.create(nextNotification);
+  // A request has one inbox entry. Its ID is safe to reuse in the separate inbox collection.
+  return NotificationModel.findOneAndUpdate(
+    { _id: request._id, studentEmail },
+    { $set: nextNotification },
+    { upsert: true, new: true, runValidators: true }
+  );
+};
+
+const notificationPreferences = (student) => ({
+  inApp: student.notificationPreferences?.inApp !== false,
+  email: student.notificationPreferences?.email === true,
+  sms: student.notificationPreferences?.sms === true,
+  ...(student.notificationPreferences?.language && { language: student.notificationPreferences.language }),
+});
+
+const getNotificationSmtp = () => {
+  try {
+    const smtp = getSmtpConfig({ log: false });
+    return smtp.port > 0 && smtp.port <= 65535 ? smtp : null;
+  } catch {
+    return null;
+  }
+};
+
+const createNotificationTransport = (smtp) => nodemailer.createTransport({
+  host: smtp.host,
+  port: smtp.port,
+  secure: smtp.secure,
+  requireTLS: !smtp.secure,
+  auth: { user: smtp.user, pass: smtp.pass },
+  dnsTimeout: 5000,
+  connectionTimeout: 5000,
+  greetingTimeout: 5000,
+  socketTimeout: 10000,
+});
+
+let notificationSmtpProbe;
+const verifyNotificationTransport = async (smtp = getNotificationSmtp()) => {
+  if (!smtp) return false;
+  const key = crypto.createHash("sha256").update(JSON.stringify(smtp)).digest("hex");
+  if (notificationSmtpProbe?.key === key && notificationSmtpProbe.expiresAt > Date.now()) {
+    return notificationSmtpProbe.result;
+  }
+
+  // Verify establishes a secure, authenticated SMTP session without sending a message.
+  const probe = { key, expiresAt: Infinity };
+  probe.result = Promise.resolve().then(() => createNotificationTransport(smtp).verify())
+    .then((ready) => ready === true, () => false)
+    .then((ready) => {
+      probe.expiresAt = Date.now() + (ready ? 60000 : 15000);
+      return ready;
+    });
+  notificationSmtpProbe = probe;
+  return probe.result;
+};
+
+const isNotificationEmail = (email) =>
+  isUtasStudentEmail(email) && /^[a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*@utas\.edu\.om$/i.test(email);
+
+const hasVerifiedNotificationEmail = (student) =>
+  !student.isDemo && isNotificationEmail(student.email) &&
+  student.notificationEmailVerifiedAddress === student.email && Boolean(student.notificationEmailVerifiedAt);
+
+const notificationEmailStatus = async (student, smtp = getNotificationSmtp()) => {
+  if (student.isDemo) return "demoUnavailable";
+  if (!isNotificationEmail(student.email)) return "universityEmailRequired";
+  if (!smtp) return "notConfigured";
+  if (!(await verifyNotificationTransport(smtp))) return "deliveryUnavailable";
+  return hasVerifiedNotificationEmail(student) ? "available" : "verificationRequired";
+};
+
+const notificationChannels = async (student) => ({
+  inApp: "available",
+  email: await notificationEmailStatus(student),
+  sms: alerts.smsStatus(student),
+});
+
+const sendNotificationEmail = (smtp, recipient, message) => createNotificationTransport(smtp)
+  .sendMail({ from: smtp.from, to: { address: recipient, name: "" }, ...message });
+
+const alerts = require("./alerts");
+const DeliveryModel = mongoose.models.notification_delivery || mongoose.model("notification_delivery",
+  new mongoose.Schema({ _id: String, category: String, channel: String, state: String }, { timestamps: true }));
+const deliver = alerts.dispatcher({
+  Ledger: DeliveryModel, Notification: NotificationModel,
+  async sendEmail(student, text) {
+    if (!hasVerifiedNotificationEmail(student)) throw new Error("Unverified");
+    const smtp = getNotificationSmtp();
+    if (!(await verifyNotificationTransport(smtp))) throw new Error("SMTP unavailable");
+    const result = await sendNotificationEmail(smtp, student.email, {
+      subject: student.notificationPreferences.language === "ar" ? "تحديث بوابة الطالب" : "UTAS Student Portal update", text,
+    });
+    if (!result.accepted?.length) throw new Error("Rejected");
+  },
+});
+
+const notifySupportStatus = async (request, status, hasReply) => {
+  const email = normalizeIdentifier(request.studentEmail);
+  if (!email) return;
+  const student = await UserModel.findOne({
+    email,
+    ...(request.studentAccountId ? { _id: request.studentAccountId } : {}),
+    role: { $ne: "admin" },
+  });
+  if (!student || (request.studentId && request.studentId !== student.studentId)) return;
+  const recipient = request.studentAccountId || request.studentId ? student :
+    { _id: student._id, notificationPreferences: { ...notificationPreferences(student), sms: false, email: false } };
+  await deliver(recipient, "academicSupport", [request._id, request.updatedAt, status],
+    () => ensureStudentNotificationRecord(request, status, student, hasReply));
 };
 
 const ADMIN_IDENTITIES = [
@@ -719,14 +854,18 @@ const connectDatabase = async () => {
 const studentAuth = createStudentAuth({ Session: StudentSessionModel, User: UserModel, isDatabaseConnected, allowedOrigins: allowedClientOrigins });
 app.use("/student", studentAuth.requireStudent);
 app.post("/student/auth/logout", studentAuth.logout);
-const loadAcademicView = async (student) => {
-  const official = await toPlainObject(await AcademicRecordModel.findOne({ studentId: student._id }));
+const loadStudentAcademicView = async student => {
+  const allowDemo = student.isDemo === true;
+  const record = await toPlainObject(await AcademicRecordModel.findOne({ studentId: student._id }));
+  const official = !allowDemo && record?.sourceKind === "demo" ? null : record;
   // An existing academic record always wins; demo data never replaces it.
-  const demo = official ? null : await toPlainObject(await DemoAcademicRecordModel.findOne({ studentId: student._id }));
-  return buildAcademicView(student, official || demo, !official && Boolean(demo));
+  const linkedDemo = official || !allowDemo ? null : await toPlainObject(await DemoAcademicRecordModel.findOne({ studentId: student._id }));
+  const demo = linkedDemo?.datasetStudentId && linkedDemo.datasetStudentId !== student.studentId ? null : linkedDemo;
+  const graduationEvidence = allowDemo ? null : await loadGraduationEvidence();
+  return buildAcademicView(student, official || demo, !official && Boolean(demo), { graduationEvidence });
 };
 app.get("/student/me", async (req, res) => {
-  try { return res.send({ success: true, ...await loadAcademicView(req.student) }); }
+  try { return res.send({ success: true, ...await loadStudentAcademicView(req.student) }); }
   catch { return res.status(500).send({ success: false, message: "Unable to load academic record" }); }
 });
 
@@ -790,7 +929,9 @@ app.put("/student/profile", async (req, res) => {
 
     const user = await UserModel.findOneAndUpdate(
       { _id: existingUser._id, email },
-      { $set: updates },
+      { $set: updates, ...(existingUser.phoneNumber !== phoneNumber && {
+        $unset: { notificationPhoneVerifiedNumber: "", notificationPhoneVerifiedAt: "", smsChallenge: "", "notificationPreferences.sms": "" },
+      }) },
       { new: true, runValidators: true }
     );
 
@@ -828,44 +969,15 @@ app.get("/student/academic-progress", async (req, res) => {
       return res.status(503).send({ success: false, message: "Database not connected" });
     }
 
-    return res.send({ success: true, ...await loadAcademicView(req.student) });
+    const view = await loadStudentAcademicView(req.student);
+    if (view.progress.provenance.kind === "demo") {
+      const demoProgress = calculateDemoGraduationProgress(req.student, view.student.academicRecord, view.progress);
+      if (demoProgress) view.progress.demoGraduationProgress = demoProgress;
+    }
+    return res.send({ success: true, ...view });
   } catch (error) {
     console.error(`[student-progress] Load failed (${error.name || "Error"}).`);
     return res.status(500).send({ success: false, message: "Unable to load academic progress" });
-  }
-});
-
-app.get("/student/academic-progress.csv", async (req, res) => {
-  try {
-    if (!isDatabaseConnected()) {
-      return res.status(503).send({ success: false, message: "Database not connected" });
-    }
-    const { progress } = await loadAcademicView(req.student);
-    if (!progress.available) {
-      return res.status(404).send({ success: false, message: "Academic data is not available yet." });
-    }
-    const rows = [
-      ["Metric", "Value"],
-      ["Record status", progress.provenance.kind === "demo" ? "DEMO - NOT OFFICIALLY VERIFIED" : progress.provenance.label],
-      ["Academic level", progress.academicLevel],
-      ["Overall CGPA", progress.currentCgpa],
-      ["Semester GPA", progress.semesterGpa],
-      ["Level CGPA", progress.levelCgpa],
-      ["Completed courses", progress.completedCourses],
-      ["Remaining courses", progress.remainingCourses],
-      ["Completed credits", progress.completedCredits],
-      ["Remaining credits", progress.remainingCredits],
-    ];
-    const csvCell = value => {
-      const text = String(value ?? "");
-      const safe = typeof value === "string" && /^[\s]*[=+@-]/.test(text) ? "'" + text : text;
-      return '"' + safe.replace(/"/g, '""') + '"';
-    };
-    return res.set("Cache-Control", "no-store").type("csv").attachment("academic-progress.csv")
-      .send("\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n");
-  } catch (error) {
-    console.error(`[student-progress] Export failed (${error.name || "Error"}).`);
-    return res.status(500).send({ success: false, message: "Unable to export academic progress" });
   }
 });
 
@@ -880,8 +992,14 @@ app.get("/student/support-requests", async (req, res) => {
       return res.status(400).send({ success: false, message: "Student email is required" });
     }
 
-    const requests = await AcademicSupportRequestModel.find({ studentEmail: email }).sort({ createdAt: -1 }).lean();
-    return res.send({ success: true, requests });
+    const requests = await AcademicSupportRequestModel.find({
+      studentEmail: email,
+      $or: [{ studentAccountId: req.student._id }, { studentAccountId: null }],
+    }).sort({ createdAt: -1 }).lean();
+    return res.send({
+      success: true,
+      requests: requests.map(({ adminNotes, ...request }) => request),
+    });
   } catch (error) {
     console.error(`[student-support] Request lookup failed (${error.name || "Error"}).`);
     return res.status(500).send({ success: false, message: "Unable to load support requests" });
@@ -930,6 +1048,7 @@ app.post("/student/support-requests", async (req, res) => {
     }
 // will sive the requist 
     const request = await AcademicSupportRequestModel.create({
+      studentAccountId: student._id,
       studentEmail: email,
       studentName: student.name || "Student",
       studentId: student.studentId || "",
@@ -964,6 +1083,165 @@ app.get("/admin/support-requests", async (req, res) => {
   } catch (error) {
     console.error(`[admin-support] Request load failed (${error.name || "Error"}).`);
     return res.status(500).send({ success: false, message: "Unable to load support requests" });
+  }
+});
+
+// Each persisted support request is its own notification. Opening the inbox cannot create another one.
+app.get("/admin/support-notifications", async (req, res) => {
+  try {
+    const unread = { adminNotificationReadBy: { $ne: req.admin.email } };
+    const [notifications, unreadCount] = await Promise.all([
+      AcademicSupportRequestModel.find(unread).select("_id studentName category subject createdAt")
+        .sort({ createdAt: -1, _id: -1 }).limit(20).lean(),
+      AcademicSupportRequestModel.countDocuments(unread),
+    ]);
+    return res.send({ notifications, unreadCount });
+  } catch {
+    return res.status(500).send({ message: "Unable to load support notifications." });
+  }
+});
+
+app.put("/admin/support-notifications/:id/read", async (req, res) => {
+  if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).send({ message: "Notification not found." });
+  try {
+    const result = await AcademicSupportRequestModel.updateOne(
+      { _id: req.params.id },
+      { $addToSet: { adminNotificationReadBy: req.admin.email } },
+    );
+    if (!result.matchedCount) return res.status(404).send({ message: "Notification not found." });
+    return res.send({ success: true });
+  } catch {
+    return res.status(500).send({ message: "Unable to mark the notification as read." });
+  }
+});
+
+app.get("/student/notification-preferences", async (req, res) => {
+  res.send({ preferences: notificationPreferences(req.student), channels: await notificationChannels(req.student) });
+});
+
+const notificationEmailOwner = (student) => ({
+  _id: student._id,
+  email: student.email,
+  role: { $ne: "admin" },
+  isDemo: { $ne: true },
+});
+
+const notificationCodeDigest = (email, code) =>
+  crypto.createHash("sha256").update(email).update(":").update(code).digest("hex");
+
+app.post("/student/notification-preferences/email-verification", async (req, res) => {
+  const student = req.student;
+  const smtp = getNotificationSmtp();
+  const status = await notificationEmailStatus(student, smtp);
+  if (status === "deliveryUnavailable") {
+    return res.status(503).send({ message: "Email delivery is temporarily unavailable" });
+  }
+  if (status !== "verificationRequired") {
+    return res.status(400).send({ message: "Email verification is unavailable or already complete" });
+  }
+  const now = new Date();
+  const code = crypto.randomBytes(16).toString("hex");
+  const digest = notificationCodeDigest(student.email, code);
+  const owner = notificationEmailOwner(student);
+  try {
+    const claim = await UserModel.updateOne({
+      ...owner,
+      notificationEmailVerifiedAddress: { $ne: student.email },
+      $or: [
+        { "notificationEmailChallenge.resendAfter": { $exists: false } },
+        { "notificationEmailChallenge.resendAfter": { $lte: now } },
+      ],
+    }, { $set: { notificationEmailChallenge: {
+      digest, expiresAt: new Date(now.getTime() + 600000), resendAfter: new Date(now.getTime() + 60000),
+    } } });
+    if (!claim.modifiedCount) return res.status(429).send({ message: "Wait a minute before requesting another code" });
+    try {
+      const result = await sendNotificationEmail(smtp, student.email, {
+        subject: "Verify your UTAS notification email",
+        text: `Enter this code in Notification Preferences within 10 minutes: ${code}`,
+      });
+      if (!result.accepted?.length) throw new Error("SMTP rejected the message");
+    } catch (error) {
+      await UserModel.updateOne({ ...owner, "notificationEmailChallenge.digest": digest }, {
+        $unset: { "notificationEmailChallenge.digest": "", "notificationEmailChallenge.expiresAt": "" },
+      });
+      throw error;
+    }
+    return res.status(202).send({ success: true });
+  } catch {
+    console.error("[student-notifications] Verification email request failed.");
+    return res.status(503).send({ message: "Unable to send a verification code" });
+  }
+});
+
+app.post("/student/notification-preferences/email-verification/confirm", async (req, res) => {
+  const student = req.student;
+  const code = typeof req.body?.code === "string" ? req.body.code.trim().toLowerCase() : "";
+  if (student.isDemo || !isNotificationEmail(student.email) || !/^[a-f0-9]{32}$/.test(code)) {
+    return res.status(400).send({ message: "Invalid or expired verification code" });
+  }
+  try {
+    const verified = await UserModel.findOneAndUpdate({
+      ...notificationEmailOwner(student),
+      "notificationEmailChallenge.digest": notificationCodeDigest(student.email, code),
+      "notificationEmailChallenge.expiresAt": { $gt: new Date() },
+    }, {
+      $set: {
+        notificationEmailVerifiedAddress: student.email,
+        notificationEmailVerifiedAt: new Date(),
+        "notificationPreferences.email": false,
+      },
+      $unset: { notificationEmailChallenge: "" },
+    }, { new: true });
+    if (!verified) return res.status(400).send({ message: "Invalid or expired verification code" });
+    return res.send({ channels: await notificationChannels(verified) });
+  } catch {
+    return res.status(500).send({ message: "Unable to verify the email address" });
+  }
+});
+
+app.use("/student/notification-preferences/sms-verification", createRateLimiter("sms-verification", 15, 600000));
+require("./phoneVerification")(app, UserModel, notificationChannels);
+
+app.put("/student/notification-preferences", async (req, res) => {
+  const fields = ["inApp", "email", "sms"];
+  const input = req.body?.preferences;
+  if (!input || typeof input !== "object" || Object.keys(input).some(key => ![...fields, ...alerts.categories, "language"].includes(key)) ||
+      alerts.categories.some(key => key in input && typeof input[key] !== "boolean") ||
+      ("language" in input && !["en", "ar"].includes(input.language)) || fields.some((field) => typeof input[field] !== "boolean")) {
+    return res.status(400).send({ message: "Invalid notification preferences" });
+  }
+  const channels = await notificationChannels(req.student);
+  const enablingEmail = input.email && !notificationPreferences(req.student).email;
+  if ((input.sms && channels.sms !== "available") || (enablingEmail && channels.email !== "available")) {
+    return res.status(400).send({ message: "The selected channel is unavailable" });
+  }
+  try {
+    // Accept older clients' boolean category keys without persisting category filters.
+    const { inApp, email, sms, language = req.student.notificationPreferences?.language } = input;
+    const preferences = { inApp, email, sms, ...(language && { language }) };
+    const student = await UserModel.findOneAndUpdate(
+      {
+        _id: req.student._id,
+        email: req.student.email,
+        role: { $ne: "admin" },
+        ...(input.sms ? { phoneNumber: req.student.phoneNumber, isDemo: { $ne: true },
+          notificationPhoneVerifiedNumber: alerts.number(req.student),
+          notificationPhoneVerifiedAt: req.student.notificationPhoneVerifiedAt } : {}),
+        ...(enablingEmail ? {
+          isDemo: { $ne: true },
+          notificationEmailVerifiedAddress: req.student.email,
+          notificationEmailVerifiedAt: req.student.notificationEmailVerifiedAt,
+        } : {}),
+      },
+      { $set: { notificationPreferences: preferences } },
+      { new: true, runValidators: true }
+    );
+    if (!student) return res.status(404).send({ message: "Student account not found" });
+    return res.send({ preferences: notificationPreferences(student), channels: await notificationChannels(student) });
+  } catch (error) {
+    console.error(`[student-notifications] Preferences update failed (${error.name || "Error"}).`);
+    return res.status(500).send({ message: "Unable to save notification preferences" });
   }
 });
 
@@ -1036,10 +1314,15 @@ app.put("/admin/support-requests/:id/status", async (req, res) => {
 
     const allowedStatuses = ["New", "In Progress", "Waiting for Student", "Resolved"];
     const nextStatus = String(req.body?.status || "").trim();
-    const adminNotes = String(req.body?.adminNotes || "").trim();
+    const adminNotes = typeof req.body?.adminNotes === "string" ? req.body.adminNotes.trim() : undefined;
+    const studentReply = req.body?.studentReply;
 
     if (!allowedStatuses.includes(nextStatus)) {
       return res.status(400).send({ success: false, message: "Status is invalid" });
+    }
+    if (studentReply !== undefined &&
+        (typeof studentReply !== "string" || !studentReply.trim() || studentReply.trim().length > 1500)) {
+      return res.status(400).send({ success: false, message: "Enter a reply of 1 to 1500 characters." });
     }
 
     const existingRequestLookup = AcademicSupportRequestModel.findById(req.params.id);
@@ -1051,23 +1334,33 @@ app.put("/admin/support-requests/:id/status", async (req, res) => {
       return res.status(404).send({ success: false, message: "Support request not found" });
     }
 
-    const updatedRequest = await AcademicSupportRequestModel.findByIdAndUpdate(
-      req.params.id,
+    const reply = studentReply?.trim();
+    const hasReply = Boolean(reply && reply !== existingRequest.studentReply);
+    const priorStatus = String(existingRequest.status || "").trim();
+    // Claim the transition once, including when two admins submit the same update.
+    const updatedRequest = await AcademicSupportRequestModel.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        status: existingRequest.status,
+        updatedAt: existingRequest.updatedAt ?? null,
+      },
       {
         $set: {
           status: nextStatus,
-          adminNotes,
+          ...(adminNotes !== undefined ? { adminNotes } : {}),
+          ...(hasReply ? { studentReply: reply } : {}),
           updatedAt: new Date(),
         },
       },
       { new: true, runValidators: true }
     );
+    if (!updatedRequest) return res.status(409).send({ success: false, message: "The request changed. Reload it and try again." });
 
-    const priorStatus = String(existingRequest.status || "").trim();
-    if (priorStatus !== nextStatus) {
-      const notification = await ensureStudentNotificationRecord(updatedRequest, nextStatus);
-      if (!notification) {
-        console.warn("[admin-support] No notification created for student support request update.");
+    if (priorStatus !== nextStatus || hasReply) {
+      try {
+        await notifySupportStatus(updatedRequest, nextStatus, hasReply);
+      } catch (error) {
+        console.error(`[student-notifications] Delivery setup failed (${error.name || "Error"}).`);
       }
     }
 
@@ -1159,7 +1452,9 @@ const findStudentByIdentifier = (identifier) => {
 };
 
 const { ENGINE: academicAdvisorEngine } = require("./advisor/respond");
-const { languageFor } = require("./advisor/bilingual");
+const { languageFor, requestedLanguage } = require("./advisor/bilingual");
+const { tutoringRequest } = require("./advisor/assignmentTutor");
+const { followUpFor, snapshot, rememberReply } = require("./advisor/followUp");
 const { distressAnswer } = require("./advisor/studySupport");
 const { orchestrate } = require("./advisor/orchestrate");
 const { observeShadow } = require("./advisor/shadowClassifier");
@@ -1173,25 +1468,78 @@ function omitChatUrls(text) {
     .trim();
 }
 const { getContext, keyFor, clearContext } = require("./advisor/context");
-const { extractPdf } = require("./advisor/pdf");
+const { extractPdf, classifyDocument } = require("./advisor/pdf");
+const openAICoach = require("./advisor/openaiCoach").createOpenAICoach();
 
 app.post("/student/chatbot/document", express.raw({ type: "application/pdf", limit: "10mb" }), async (req, res) => {
   try {
     if (!Buffer.isBuffer(req.body)) return res.status(400).send({ success: false, message: "Upload application/pdf binary content." });
-    const document = await extractPdf(req.body);
-    getContext(keyFor(req.student, req.studentSession)).document = document;
-    return res.send({ success: true, pages: document.pages, extractable: document.text.trim().length >= 30,
+    const requestedType = req.query.type ?? "general";
+    if (!["general", "outline", "assignment", "quiz"].includes(requestedType)) return res.status(400).send({ success: false, message: "Unknown PDF type." });
+    const key = keyFor(req.student, req.studentSession);
+    const context = getContext(key);
+    const pending = {};
+    const uploads = context.pendingDocuments ||= {};
+    uploads[requestedType] = pending;
+    let document;
+    try { document = await extractPdf(req.body); }
+    catch (error) {
+      if (uploads[requestedType] === pending) delete uploads[requestedType];
+      throw error;
+    }
+    if (getContext(key) !== context || uploads[requestedType] !== pending) {
+      return res.status(409).send({ success: false, message: "This upload was cleared or replaced. Select the PDF again." });
+    }
+    delete uploads[requestedType];
+    const detectedType = classifyDocument(document);
+    const type = requestedType === "general" || requestedType === "quiz" && ["assignment", "outline"].includes(detectedType)
+      ? detectedType : requestedType;
+    const slot = type === "quiz" ? "general" : type;
+    const attachmentId = crypto.randomUUID();
+    const typed = context.courseDocuments ||= {};
+    if (!(slot === "general" ? context.document : typed[slot]) &&
+        Object.keys(typed).length + Number(Boolean(context.document)) >= 2) {
+      return res.status(409).send({ success: false, message: "Two PDFs are already attached. Clear the attachments before adding another." });
+    }
+    if (slot === "general") {
+      context.document = { ...document, type, attachmentId };
+      delete context.documentQuestion;
+    }
+    else {
+      typed[type] = { ...document, attachmentId };
+      if (type === "assignment") delete context.assignmentTutor;
+      if (context.documentPlans) {
+        delete context.documentPlans[type];
+        delete context.documentPlans.combined;
+      }
+      if (!context.courseAssistant?.scope || context.courseAssistant.scope === type) delete context.courseAssistant;
+    }
+    if (context.lastReply?.result.intents.includes("document")) delete context.lastReply;
+    if (context.documentPractice?.source === type || slot === "general" && context.documentPractice?.source === "quiz") delete context.documentPractice;
+    return res.send({ success: true, type, attachmentId, pages: document.pages, extractable: document.text.trim().length >= 30,
       message: document.text.trim().length >= 30 ? "PDF text extracted. Ask a question about your document." : "Insufficient extractable text. Scanned PDF OCR is not available." });
   } catch (error) {
     return res.status(400).send({ success: false, message: error.message });
   }
-});
+}, (error, req, res, next) => error.type === "entity.too.large"
+  ? res.status(413).send({ success: false, message: "PDF files must be 10 MB or smaller." })
+  : next(error));
 app.delete("/student/chatbot/context", (req, res) => {
   clearContext(keyFor(req.student, req.studentSession));
   return res.send({ success: true });
 });
 app.delete("/student/chatbot/document", (req, res) => {
-  getContext(keyFor(req.student, req.studentSession)).document = null;
+  const context = getContext(keyFor(req.student, req.studentSession));
+  context.document = null;
+  delete context.documentQuestion;
+  delete context.courseDocuments;
+  delete context.courseAssistant;
+  delete context.documentPlans;
+  delete context.documentLearningSource;
+  delete context.documentPractice;
+  delete context.assignmentTutor;
+  if (context.lastReply?.result.intents.includes("document")) delete context.lastReply;
+  for (const type of Object.keys(context.pendingDocuments || {})) delete context.pendingDocuments[type];
   return res.send({ success: true });
 });
 app.post("/student/chatbot", async (req, res) => {
@@ -1201,26 +1549,70 @@ app.post("/student/chatbot", async (req, res) => {
       return res.status(400).send({ success: false, language, message: language === "ar" ? "أدخل سؤالاً أكاديمياً من 1 إلى 4000 حرف." : "Enter an academic question of 1–4000 characters." });
     }
     const question = req.body.question.trim();
-    const context = getContext(keyFor(req.student, req.studentSession));
+    const conversationKey = keyFor(req.student, req.studentSession);
+    const context = getContext(conversationKey);
+    const explicitLanguage = requestedLanguage(question);
+    const preference = ["ar", "en"].includes(req.body.language) ? req.body.language : "auto";
+    const followUp = followUpFor(question);
+    const stale = typeof req.body.conversationId === "string" && req.body.conversationId !== context.id;
+    const tutor = context.assignmentTutor && tutoringRequest(question, context);
+    const prior = context.lastReply;
+    if (!explicitLanguage && context.documentPractice?.waiting && /^[ab][.)!?.\s]*$/iu.test(question)) {
+      language = context.documentPractice.language || language;
+    } else if (!explicitLanguage && followUp && !/\p{Script=Arabic}/u.test(question) && prior?.preference === preference) {
+      language = prior.language;
+    } else if (!explicitLanguage && (tutor?.next || tutor?.restate || followUp && !prior) && !/\p{Script=Arabic}/u.test(question) &&
+        context.assignmentTutor &&
+        context.assignmentTutor.preference === preference) {
+      language = context.assignmentTutor.language || language;
+    }
     if (!["ar", "en"].includes(req.body.language) && context.studySupport?.route === "gpa_planning" &&
-        context.gpaPlan?.awaitingCurrent && /^-?\p{Nd}+(?:[.٫]\p{Nd}+)?[.!؟?]?$/u.test(question)) {
+        (context.gpaPlan?.awaitingCurrent || context.gpaPlan?.awaitingCredits) && /^-?\p{Nd}+(?:[.٫]\p{Nd}+)?[.!؟?]?$/u.test(question)) {
       language = context.gpaPlan.language;
+    }
+    if (!["ar", "en"].includes(req.body.language) && context.courseAssistant?.awaiting === "hours" &&
+        /^[\p{Nd}]+(?:[.٫][\p{Nd}]+)?\s*(?:hours?|hrs?|ساع(?:ة|ات))?[.!؟?]?$/iu.test(question)) {
+      language = context.courseAssistant.language || language;
     }
     const distress = distressAnswer(question, language);
     if (distress) {
       delete context.studySupport;
-      return res.set("X-Academic-Advisor", academicAdvisorEngine).send({ success: true, ...distress, language, engine: academicAdvisorEngine });
+      delete context.lastReply;
+      return res.set("X-Academic-Advisor", academicAdvisorEngine).send({ success: true, ...distress, language, conversationId: context.id, engine: academicAdvisorEngine });
     }
-    const view = await loadAcademicView(req.student);
-    const result = orchestrate(view, question, language, context);
+    const present = [context.document, ...Object.values(context.courseDocuments || {})].map(document => document?.attachmentId);
+    const missingAttachmentIds = Array.isArray(req.body.attachmentIds)
+      ? req.body.attachmentIds.slice(0, 2).filter(id => typeof id === "string" && id.length === 36 && !present.includes(id)) : [];
+    if (missingAttachmentIds.length) {
+      return res.status(409).send({ success: false, code: "chat_documents_missing", language, missingAttachmentIds,
+        message: language === "ar" ? "أعد إرفاق ملف PDF لأتمكن من استخدامه في الإجابة." : "Re-upload the PDF so I can use it to answer." });
+    }
+    if (stale && (followUp === "next" || tutor?.next)) {
+      return res.set("X-Academic-Advisor", academicAdvisorEngine).send({ success: true, language,
+        conversationId: context.id, engine: academicAdvisorEngine, intents: [], needsSupport: false,
+        answer: language === "ar" ? "ما الخطوة أو الموضوع الذي تريد متابعته؟" : "Which step or topic would you like to continue?" });
+    }
+    const view = await loadStudentAcademicView(req.student);
+    const before = followUp ? null : snapshot(context);
+    const baseline = orchestrate(view, question, language, context);
+    const local = await require("./advisor/ollama").groundedReply(view, question, language, context, baseline);
+    if (local.intents.includes("assignment_tutoring") && context.assignmentTutor) {
+      context.assignmentTutor.preference = preference;
+    }
+    const result = process.env.OLLAMA_ENABLED === "true" ? local : await openAICoach(question, language, context, local, conversationKey);
+    if (!followUp) rememberReply(context, question, language, preference, local, before);
+    else if (context.lastReply && result.intents.length) Object.assign(context.lastReply, { language, preference });
+    if (context.documentPractice?.waiting && result.intents.includes("document")) context.documentPractice.language = language;
     observeShadow(question, result.intents);
     const { citations, sources, answer, missingInformation, ...response } = result;
     return res.set("X-Academic-Advisor", academicAdvisorEngine).send({
       success: true,
       ...response,
+      ...(local !== baseline && { ollamaAssisted: true }),
       answer: omitChatUrls(answer),
       missingInformation: missingInformation?.map(omitChatUrls),
       language,
+      conversationId: context.id,
       engine: academicAdvisorEngine,
     });
   } catch (error) {
@@ -1248,8 +1640,8 @@ const getConfiguredValue = (...values) => {
   return "";
 };
 
-const getSmtpConfig = () => {
-  logEmailEnvStatus("smtp-config");
+const getSmtpConfig = ({ log = true } = {}) => {
+  if (log) logEmailEnvStatus("smtp-config");
   const user = normalizeSmtpCredential(getConfiguredValue(process.env.EMAIL_USER, process.env.SMTP_USER));
   const pass = normalizeSmtpCredential(getConfiguredValue(process.env.EMAIL_PASS, process.env.SMTP_PASS));
   const from = normalizeSmtpCredential(getConfiguredValue(process.env.EMAIL_FROM, process.env.SMTP_FROM, user));
@@ -2123,6 +2515,18 @@ app.get("/admin/students/:id/academics", async (req, res) => {
   }
 });
 
+// Registrar initiates a reminder for an official registration window.
+app.post("/admin/students/:id/registration-reminder", async (req, res) => {
+  if (!mongoose.isObjectIdOrHexString(req.params.id) || typeof req.body?.windowId !== "string" ||
+      !/^[a-zA-Z0-9_-]{1,50}$/.test(req.body.windowId)) return res.sendStatus(400);
+  try {
+    const student = await UserModel.findOne({ _id: req.params.id, role: { $ne: "admin" }, isDemo: { $ne: true } });
+    if (!student) return res.sendStatus(404);
+    await deliver(student, "registration", req.body.windowId);
+    return res.sendStatus(204);
+  } catch { return res.sendStatus(503); }
+});
+
 app.put("/admin/students/:id/academics", async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -2141,7 +2545,7 @@ app.put("/admin/students/:id/academics", async (req, res) => {
       });
     }
     const student = await UserModel.findOne({ _id: req.params.id, role: { $ne: "admin" } })
-      .select("_id");
+      .select("_id email studentId isDemo phoneNumber notificationPreferences notificationEmailVerifiedAt notificationEmailVerifiedAddress notificationPhoneVerifiedAt notificationPhoneVerifiedNumber");
     if (!student) return res.status(404).send({ success: false, message: "Student not found" });
 
     const changedFields = Object.keys(req.body);
@@ -2156,6 +2560,19 @@ app.put("/admin/students/:id/academics", async (req, res) => {
       changedFields,
       createdAt: new Date(),
     });
+    if (record.verified && !student.isDemo && record.sourceKind !== "demo") {
+      try {
+        const { progress, student: profile } = buildAcademicView(student, record);
+        const metrics = [progress.currentCgpa, progress.semesterGpa, progress.completedCredits, progress.remainingCredits];
+        const events = [
+          ["progress", metrics.some(Number.isFinite) && metrics],
+          ["recommendations", profile.recommendationItems?.length && profile.recommendationItems],
+          ["academicRisk", record.academicWarnings?.length && record.academicWarnings.map(({ code, description, status }) => [code, description, status])],
+        ];
+        await Promise.all(events.filter(([, value]) => value).map(([key, value]) =>
+          deliver(student, key, alerts.digest(value))));
+      } catch { console.error("[student-notifications] Academic event processing failed."); }
+    }
     return res.send({
       success: true,
       academicRecord: record,
@@ -2633,9 +3050,13 @@ app.put("/admin/students/:id", async (req, res) => {
         return res.status(400).send({ success: false, message: "Select a valid program for the selected department" });
       }
     }
+    const owner = { _id: req.params.id, role: { $ne: "admin" } };
+    const before = updates.phoneNumber === undefined ? null : await UserModel.findOne(owner).select("phoneNumber");
     const student = await UserModel.findOneAndUpdate(
-      { _id: req.params.id, role: { $ne: "admin" } },
-      { $set: updates },
+      owner,
+      { $set: updates, ...(updates.phoneNumber !== undefined && updates.phoneNumber !== before?.phoneNumber && {
+        $unset: { notificationPhoneVerifiedNumber: "", notificationPhoneVerifiedAt: "", smsChallenge: "", "notificationPreferences.sms": "" },
+      }) },
       { new: true, runValidators: true }
     ).select("-password");
     if (!student) return res.status(404).send({ success: false, message: "Student not found" });
@@ -2697,6 +3118,7 @@ if (require.main === module) {
 
 module.exports = {
   app,
+  verifyNotificationTransport,
   connectDatabase,
   loadServerEnv,
   UserModel,
@@ -2709,6 +3131,7 @@ module.exports = {
   AcademicRecordModel,
   AcademicAuditModel,
   AcademicSupportRequestModel,
+  DeliveryModel,
   NotificationModel,
   StudentSessionModel,
   DemoAcademicRecordModel,

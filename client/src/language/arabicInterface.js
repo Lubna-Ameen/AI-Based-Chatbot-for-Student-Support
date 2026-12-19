@@ -1,5 +1,6 @@
 // Interface labels only. Pass academic records and user-authored content through unchanged.
 const arabicInterface = Object.freeze({
+  "No academic record is linked to your account. Contact the academic office to confirm your record.": "لا يوجد سجل أكاديمي مرتبط بحسابك. تواصل مع المكتب الأكاديمي للتحقق من سجلك.",
   "Level GPA (LCGPA)": "المعدل التراكمي للمستوى (LCGPA)",
   "Credits": "الساعات المعتمدة",
   "Information Technology": "تقنية المعلومات",

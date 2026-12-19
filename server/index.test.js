@@ -148,7 +148,7 @@ describe("server API", () => {
     expect(response.body.user.phoneNumber).toBe("5551234567");
     expect(UserModel.findOneAndUpdate).toHaveBeenCalledWith(
       { _id: student._id, email: "profile-student@example.com" },
-      { $set: { phoneNumber: "5551234567" } },
+      { $set: { phoneNumber: "5551234567" }, $unset: expect.objectContaining({ notificationPhoneVerifiedNumber: "", "notificationPreferences.sms": "" }) },
       { new: true, runValidators: true }
     );
   });
@@ -218,8 +218,10 @@ describe("server API", () => {
     expect(response.body.progress.available).toBe(true);
     expect(response.body.progress.academicLevel).toBe("Level 3");
     expect(response.body.progress.completedCredits).toBe(3);
-    expect(response.body.progress.remainingCourses).toBe(1);
-    expect(response.body.progress.graduationProgress).toBe(50);
+    expect(response.body.progress.studyPlanVerified).toBe(true);
+    expect(response.body.progress).toMatchObject({
+      remainingCourses: null, remainingCredits: null, totalRequiredCredits: null, graduationProgress: null,
+    });
   });
 
   test.each([
@@ -324,7 +326,7 @@ describe("server API", () => {
     };
 
     jest.spyOn(AcademicSupportRequestModel, "findById").mockResolvedValue(existingSupportRequest);
-    jest.spyOn(AcademicSupportRequestModel, "findByIdAndUpdate").mockResolvedValue({
+    jest.spyOn(AcademicSupportRequestModel, "findOneAndUpdate").mockResolvedValue({
       ...existingSupportRequest,
       status: "Resolved",
       adminNotes: "Approved by advisor.",
@@ -337,7 +339,7 @@ describe("server API", () => {
       }),
     });
     jest.spyOn(NotificationModel, "findOne").mockResolvedValue(null);
-    jest.spyOn(NotificationModel, "create").mockResolvedValue(createdNotification);
+    jest.spyOn(NotificationModel, "findOneAndUpdate").mockResolvedValue(createdNotification);
     jest.spyOn(NotificationModel, "find").mockReturnValue({
       sort: jest.fn().mockReturnThis(),
       lean: jest.fn().mockResolvedValue([createdNotification]),
@@ -362,8 +364,8 @@ describe("server API", () => {
 
     expect(statusResponse.status).toBe(200);
     expect(statusResponse.body.request.preferredContact).toBe(preferredContact);
-    expect(AcademicSupportRequestModel.findByIdAndUpdate.mock.calls[0][1].$set).not.toHaveProperty("preferredContact");
-    expect(NotificationModel.create).toHaveBeenCalledWith(expect.objectContaining({
+    expect(AcademicSupportRequestModel.findOneAndUpdate.mock.calls[0][1].$set).not.toHaveProperty("preferredContact");
+    expect(NotificationModel.findOneAndUpdate.mock.calls[0][1].$set).toEqual(expect.objectContaining({
       studentEmail,
       subject: "Register for next semester",
       status: "Resolved",
@@ -652,6 +654,34 @@ describe("server API", () => {
       adminEmail: "admin@studentsupport.ai",
       changedFields: expect.arrayContaining(["semesters", "studyPlan"]),
     }));
+  });
+
+  test("only verified academic updates and authorized registration windows generate opted-in notices", async () => {
+    const studentId = "507f1f77bcf86cd799439011";
+    const registration = "/admin/students/" + studentId + "/registration-reminder";
+    const academics = "/admin/students/" + studentId + "/academics";
+    expect((await request(app).post(registration).send({ windowId: "term" })).status).toBe(401);
+    mockAuthenticatedAdmin();
+    const student = { _id: studentId, email: "test@utas.edu.om",
+      notificationPreferences: { academicRisk: true, progress: true, registration: true, recommendations: true } };
+    jest.spyOn(UserModel, "findOne").mockReturnValue({ select: async () => student });
+    const record = { studentId, semesters: [{ semester: "Term", cgpa: 3, courses: [] }],
+      academicWarnings: [{ code: "W", description: "Warning", status: "active" }], verified: false };
+    jest.spyOn(AcademicRecordModel, "findOneAndUpdate").mockReturnValue({ lean: async () => record });
+    jest.spyOn(AcademicAuditModel, "create").mockResolvedValue({});
+    const inbox = jest.spyOn(NotificationModel, "create").mockResolvedValue({});
+    const save = () => authenticateAdminRequest(request(app).put(academics).send({ verified: record.verified }), true);
+    expect((await save()).status).toBe(200);
+    expect(inbox).not.toHaveBeenCalled();
+    record.verified = true;
+    expect((await save()).status).toBe(200);
+    expect(inbox.mock.calls.map(([item]) => item.title)).toEqual(expect.arrayContaining([
+      "Academic warning update", "GPA and academic progress", "AI recommendations",
+    ]));
+    UserModel.findOne.mockResolvedValue(student);
+    const result = await authenticateAdminRequest(request(app).post(registration).send({ windowId: "term" }), true);
+    expect(result.status).toBe(204);
+    expect(inbox).toHaveBeenCalledWith(expect.objectContaining({ title: "Registration reminder", studentEmail: student.email }));
   });
 
   test("admin academic records reject invalid values before writing", async () => {
@@ -1212,4 +1242,10 @@ describe("server API", () => {
     expect((pdf.match(/DEMO \/ UNVERIFIED DATA/g) || []).length).toBe(pages);
     expect(pdf.includes("Partial-year coverage: only Fall 2026 is available.")).toBe(type === "yearly");
   });
+});
+
+beforeEach(() => {
+  const { DeliveryModel } = require("./index");
+  jest.spyOn(DeliveryModel, "create").mockResolvedValue({});
+  jest.spyOn(DeliveryModel, "updateOne").mockResolvedValue({});
 });

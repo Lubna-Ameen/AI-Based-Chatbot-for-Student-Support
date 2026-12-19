@@ -32,31 +32,17 @@ test.each([
   expect(StudentSessionModel.findOne).not.toHaveBeenCalled();
 });
 
-test('student report exports the session record and prevents caching', async () => {
-  const find = jest.spyOn(AcademicRecordModel, 'findOne').mockResolvedValue({
-    sourceKind: 'demo', academicLevel: '=1+1', semesters: [{ cgpa: 2.5, courses: [] }],
-  });
-  const response = await request(app).get('/student/academic-progress.csv').set('Cookie', cookie);
-  expect(response.status).toBe(200);
-  expect(response.headers['content-disposition']).toContain('academic-progress.csv');
-  expect(response.headers['cache-control']).toBe('no-store');
-  expect(response.text).toContain('"Overall CGPA","2.5"');
-  expect(response.text).toContain('DEMO - NOT OFFICIALLY VERIFIED');
-  expect(response.text).toContain("'=1+1");
-  expect(find.mock.calls[0][0]).toEqual({ studentId: student._id });
-});
-
-test('student report rejects a foreign email before reading records', async () => {
+test('authenticated students cannot download the removed academic progress CSV', async () => {
   const find = jest.spyOn(AcademicRecordModel, 'findOne');
-  const response = await request(app).get('/student/academic-progress.csv')
-    .set('Cookie', cookie).query({ email: 'other@utas.edu.om' });
-  expect(response.status).toBe(403);
+  const response = await request(app).get('/student/academic-progress.csv').set('Cookie', cookie);
+  expect(response.status).toBe(404);
+  expect(response.headers['content-disposition']).toBeUndefined();
   expect(find).not.toHaveBeenCalled();
 });
 
 test.each(['', 'wrong-token'])('admin status update rejects missing or invalid CSRF token %j before writing', async token => {
   jest.spyOn(AdminSessionModel, 'findOne').mockResolvedValue({ adminEmail: 'demo-admin@example.com', csrfHash: hash('correct-token') });
-  const update = jest.spyOn(AcademicSupportRequestModel, 'findByIdAndUpdate').mockResolvedValue(null);
+  const update = jest.spyOn(AcademicSupportRequestModel, 'findOneAndUpdate').mockResolvedValue(null);
   const response = await request(app).put('/admin/support-requests/DEMO/status').set('Cookie', 'student_support_admin_session=demo-token').set('X-CSRF-Token', token).send({ status: 'Resolved' });
   expect(response.status).toBe(403); expect(update).not.toHaveBeenCalled();
 });

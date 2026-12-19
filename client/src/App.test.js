@@ -17,6 +17,8 @@ import Chatbot from "./components/Chatbot";
 import MyProgress from "./components/MyProgress";
 import StudentDashboard from "./components/StudentDashboard/StudentDashboard";
 import { ADMIN_ACCOUNTS } from "./components/Admin/adminAccounts";
+import { LanguageProvider } from "./language/LanguageContext";
+import { ThemeProvider } from "./theme/ThemeContext";
 
 vi.mock("axios");
 
@@ -138,10 +140,11 @@ describe("frontend pages", () => {
           academicJourneyVerified: true,
           academicLevel: "Level 3",
           completedCourses: 16,
-          remainingCourses: 4,
+          remainingCourses: null,
           completedCredits: 84,
-          remainingCredits: 18,
-          graduationProgress: 82,
+          remainingCredits: null,
+          graduationProgress: null,
+          provenance: { kind: "academic-record", label: "Verified academic record", officiallyVerified: true },
           milestones: [
             { label: "Advanced Diploma", status: "upcoming" },
             { label: "Diploma", status: "current" },
@@ -159,11 +162,49 @@ describe("frontend pages", () => {
     expect(screen.getByText(/Current Academic Level/i)).toBeInTheDocument();
     expect(screen.getByText("Level 3")).toBeInTheDocument();
     expect(screen.getByText(/Graduation Progress/i)).toBeInTheDocument();
-    expect(screen.getByText("82%")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /download academic progress report/i }))
-      .toHaveAttribute("href", "http://localhost:3002/student/academic-progress.csv");
+    expect(screen.getByText(/curriculum confirmed for your academic level/i)).toBeInTheDocument();
+    expect(screen.getByText("84")).toBeInTheDocument();
+    expect(screen.getByText("System Design")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /download academic progress report/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/Learning activity/i)).not.toBeInTheDocument();
   });
+
+  it.each([["light", "en", "ltr"], ["dark", "en", "ltr"], ["light", "ar", "rtl"], ["dark", "ar", "rtl"]])(
+    "shows demo provenance, course badges and controls in %s theme and %s",
+    async (theme, language, dir) => {
+      localStorage.setItem("studentUser", JSON.stringify({ email: "student@example.com" }));
+      localStorage.setItem("portalLanguage", language);
+      localStorage.setItem("student-support-theme", theme);
+      axios.get.mockResolvedValue({ data: { progress: {
+        available: true,
+        provenance: { kind: "demo", label: "DEMO ? NOT OFFICIALLY VERIFIED", officiallyVerified: false },
+        courses: Array.from({ length: 9 }, (_, index) => ({
+          courseCode: `CS10${index}`, status: "completed", grade: "A", creditHours: 3,
+        })),
+      } } });
+      const { container } = renderWithRouter(<LanguageProvider><ThemeProvider><MyProgress /></ThemeProvider></LanguageProvider>);
+      try {
+        expect(await screen.findByText(language === "ar" ? "تجريبي — غير معتمد رسميًا" : "DEMO ? NOT OFFICIALLY VERIFIED"))
+          .toHaveClass("progress-provenance", "is-unverified");
+        expect(document.documentElement).toHaveAttribute("data-theme", theme);
+        expect(document.documentElement).toHaveAttribute("dir", dir);
+        expect(container.querySelector(".academic-course-status.is-completed")).toHaveTextContent("A");
+        expect(container.querySelector(".academic-course-group:last-child .academic-course-empty")).toHaveTextContent(
+          language === "ar" ? "لا توجد مقررات لم تُجتز." : "No failed courses recorded."
+        );
+        const expand = container.querySelector(".academic-course-expand");
+        await userEvent.click(expand);
+        expect(expand).toHaveAttribute("aria-expanded", "true");
+        expect(screen.getByText("CS108")).toBeInTheDocument();
+        await userEvent.click(expand);
+        expect(screen.queryByText("CS108")).not.toBeInTheDocument();
+      } finally {
+        document.documentElement.removeAttribute("data-theme");
+        document.documentElement.removeAttribute("dir");
+        document.documentElement.removeAttribute("lang");
+      }
+    }
+  );
 
   it("shows four unverified milestones without inventing progress when academic data is missing", async () => {
     localStorage.setItem("studentUser", JSON.stringify({ email: "student@example.com" }));
@@ -196,6 +237,34 @@ describe("frontend pages", () => {
     expect(axios.get).toHaveBeenCalledWith("http://localhost:3002/student/academic-progress", { withCredentials: true });
   });
 
+  it.each([["en", "light", "DEMO — Unverified"], ["ar", "dark", "تجريبي — غير معتمد"]])(
+    "shows separate demo graduation metrics in %s and %s", async (language, theme, label) => {
+      localStorage.setItem("studentUser", JSON.stringify({ email: "demo@example.test" }));
+      localStorage.setItem("portalLanguage", language);
+      localStorage.setItem("student-support-theme", theme);
+      axios.get.mockResolvedValue({ data: { progress: {
+        available: true, currentCgpa: 2.5, academicLevel: "Diploma",
+        completedCourses: 20, completedCredits: 60, graduationProgress: null,
+        provenance: { kind: "demo", label: "DEMO ? NOT OFFICIALLY VERIFIED", officiallyVerified: false },
+        demoGraduationProgress: {
+          targetLevel: "Diploma", totalRequiredCredits: 60, remainingCourses: 0, remainingCredits: 0, graduationProgress: 100,
+        },
+      } } });
+      try {
+        renderWithRouter(<LanguageProvider><ThemeProvider><MyProgress /></ThemeProvider></LanguageProvider>);
+        expect(await screen.findByText(label)).toBeInTheDocument();
+        expect(screen.getByText("100%")).toBeInTheDocument();
+        expect(screen.getByText("2.50")).toBeInTheDocument();
+        expect(screen.getByText(language === "ar" ? "الساعات المتبقية" : "Remaining Credits").closest("article").querySelector("strong")).toHaveTextContent(/^0$/);
+        expect(screen.getByText(language === "ar" ? "المقررات المتبقية" : "Remaining Courses").closest("article").querySelector("strong")).toHaveTextContent(/^0$/);
+        expect(document.documentElement).toHaveAttribute("dir", language === "ar" ? "rtl" : "ltr");
+        expect(document.documentElement).toHaveAttribute("data-theme", theme);
+      } finally {
+        for (const attribute of ["dir", "lang", "data-theme"]) document.documentElement.removeAttribute(attribute);
+      }
+    }
+  );
+
   it("shows all Admin sections and supports sidebar collapse and navigation", async () => {
     axios.get.mockResolvedValue({
       data: { admin: { email: "admin@example.com", displayName: "Admin User", title: "Administrator" } },
@@ -215,7 +284,7 @@ describe("frontend pages", () => {
       expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
     }
     expect(screen.getAllByRole("button", { name: "Logout" })).toHaveLength(2);
-    expect(screen.getByRole("button", { name: "Notifications are not configured" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Notifications" })).toBeEnabled();
 
     await userEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
     expect(document.querySelector(".admin-sidebar")).toHaveClass("is-mobile-open");
@@ -241,6 +310,24 @@ describe("frontend pages", () => {
         expect(screen.getByTestId("location")).toHaveTextContent(paths[index]);
       });
     }
+  });
+
+  it("opens the selected support request from the Admin notification bell", async () => {
+    const id = "600000000000000000000001";
+    axios.get.mockImplementation(async (url) => ({ data: url.endsWith("/support-notifications")
+      ? { unreadCount: 1, notifications: [{ _id: id, studentName: "Test Student", subject: "GPA guidance", category: "GPA / Academic Performance" }] }
+      : url.endsWith("/auth/csrf") ? { csrfToken: "test-csrf" } : { admin: { displayName: "Admin User" } } }));
+    axios.put.mockResolvedValue({ data: { success: true } });
+    renderWithRouter(<><AdminPage><p>Admin content</p></AdminPage><LocationDisplay /></>, ["/admin/dashboard"]);
+    const bell = screen.getByRole("button", { name: "Notifications" });
+    await waitFor(() => expect(bell).toHaveAccessibleDescription("1 unread support notifications"));
+    await userEvent.click(bell);
+    await userEvent.click(await screen.findByRole("button", { name: /Test Student.*GPA guidance/i }));
+    await waitFor(() => expect(axios.put).toHaveBeenCalledWith(
+      expect.stringContaining(`/admin/support-notifications/${id}/read`), {},
+      expect.objectContaining({ withCredentials: true }),
+    ));
+    await waitFor(() => expect(screen.getByTestId("location")).toHaveTextContent("/admin/support-requests"));
   });
 
   it("supports tab navigation in the Academic Records page", async () => {
@@ -643,8 +730,9 @@ describe("frontend pages", () => {
     expect(screen.getByText(/Your current milestone is Bachelor/i)).toBeInTheDocument();
     expect(screen.getByText("Milestone 4")).toBeInTheDocument();
     expect(screen.queryByText("Milestone 5")).not.toBeInTheDocument();
-    expect(screen.getByText(/Completed credits/i)).toBeInTheDocument();
-    expect(screen.getByText("90")).toBeInTheDocument();
+    const journey = within(screen.getByRole("region", { name: "Academic Journey Map" }));
+    expect(journey.getByText(/Completed credits/i)).toBeInTheDocument();
+    expect(journey.getByText("90")).toBeInTheDocument();
     expect(screen.getByText(/What's My Next Step\?/i)).toBeInTheDocument();
   });
 
@@ -687,7 +775,12 @@ describe("frontend pages", () => {
     } } : { notifications: [] } }));
     renderWithRouter(<StudentDashboard />, ["/student/dashboard"]);
     expect(await screen.findByRole("heading", { name: "Academic Journey Map" })).toBeInTheDocument();
-    expect(screen.getByText(/no trained prediction model/i)).toBeInTheDocument();
+    const prediction = within(screen.getByRole("article", { name: "AI Prediction" }));
+    expect(prediction.getByText(/no trained prediction model/i)).toBeInTheDocument();
+    expect(prediction.getByText("2.50")).toBeInTheDocument();
+    expect(prediction.queryByText("4.00")).not.toBeInTheDocument();
+    expect(prediction.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(axios.get).toHaveBeenCalledWith(expect.stringMatching(/\/student\/me$/), { withCredentials: true });
     expect(screen.queryByText("Invented success")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Authenticated Owner" })).toBeInTheDocument();
     expect(axios.get.mock.calls.some(([url]) => url.endsWith("/getUsers"))).toBe(false);

@@ -16,4 +16,13 @@ This repository did not contain UML or tracking-sheet source files when the fina
 | Generate Report | Live total, verified/unverified counts, and students by program | Implemented |
 | UML consistency | Use case, activity, and sequence definitions below use the same names/routes | Implemented in `docs/uml` |
 
-The current chatbot UI validates and stages a PDF plus a manually entered question. No PDF extraction or AI provider existed in the repository, so document parsing or an AI answer was not invented without a specified provider/API.
+The original chatbot UI staged a PDF plus a manually entered question. It now sends authenticated PDF uploads to `/student/chatbot/document` and questions to `/student/chatbot`. The local advisor extracts text, keeps up to two PDFs in the authenticated session, and returns page-grounded tutoring or document evidence. The optional provider receives predefined public study topics from eligible conversations.
+
+| Chatbot verification | Evidence |
+|---|---|
+| Assignment intent and continuation | The authenticated Poster Day trace starts with an ERD, opens the SQL task by request, advances to INSERTs and repeats that task in Arabic. |
+| Multiple PDFs and study time | The trace contains a 240-minute work plan grounded in the brief and outline, plus a separate 180-minute outline review plan. |
+| Quiz evidence and privacy | The recorded 7/20 and item corrections cite their source pages. Authenticated route tests cover missing correction evidence and account isolation. The live demo record matched before and after. |
+| Verification scope | The updated browser submission and RTL display still require a manual pass. The live trace confirms actual HTTP responses from port 3002. |
+
+See [the chatbot audit](CHATBOT_RESPONSE_FIX.md#poster-day-document-tutoring-audit--8-december-2026) and [the authenticated API trace](POSTER_DAY_LIVE_VERIFICATION.json).

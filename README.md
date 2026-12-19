@@ -26,6 +26,14 @@ For backend development, use `npm.cmd run dev:server` instead of `npm.cmd start`
 It restarts the API when backend source files change. A backend launched with
 `npm start` must be restarted after source or environment configuration changes.
 
+## Research Prediction
+
+The authenticated dashboard shows the student's own recorded academic indicators under
+**AI Prediction**. Linked Dataset 1 demo accounts also see an attendance-based
+risk estimate. The UCI examples are on a separate **External Research Data**
+page. See the [research report and reproduction instructions](./research-prediction/README.md)
+for the model, supported inputs, evaluation and UTAS validation limits.
+
 ## Student login investigation, 2026-11-08
 
 The reported generic login error was reproduced with an existing DEMO account:
