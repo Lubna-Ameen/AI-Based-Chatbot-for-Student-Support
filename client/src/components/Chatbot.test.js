@@ -11,6 +11,49 @@ beforeEach(() => {
   axios.delete.mockResolvedValue({data:{success:true}});
 });
 const renderChat = () => render(<MemoryRouter><Chatbot /></MemoryRouter>);
+it.each([
+  ['reg', 'istration'],
+  ['How can I imp', 'rove my GPA?'],
+  ['كيف أرفع معد', 'لي التراكمي؟'],
+  ['التس', 'جيل'],
+  ['كيف أراجع GP', 'A الفصل؟'],
+  ['Line one\nreg', 'istration'],
+])('offers a local inline completion for %s and accepts with Tab without sending', (prefix, suffix) => {
+  const { container } = renderChat();
+  const input = screen.getByLabelText('Your question');
+  fireEvent.focus(input);
+  fireEvent.change(input, { target: { value: prefix } });
+  expect(container.querySelector('.predictive-question-mirror span')).toHaveTextContent(suffix);
+  expect(input.parentElement).toContainElement(screen.getByText('Tab ↹'));
+  expect(fireEvent.keyDown(input, { key: 'Tab' })).toBe(false);
+  expect(input).toHaveValue(prefix + suffix);
+  expect(screen.queryByText('Tab ↹')).not.toBeInTheDocument();
+  expect(fireEvent.keyDown(input, { key: 'Tab' })).toBe(true);
+  expect(axios.post).not.toHaveBeenCalled();
+});
+
+it('dismisses with Escape, respects editing and provides a mobile acceptance button', () => {
+  renderChat();
+  const input = screen.getByLabelText('Your question');
+  input.focus();
+  fireEvent.change(input, { target: { value: 'reg' } });
+  fireEvent.keyDown(input, { key: 'Escape' });
+  expect(screen.queryByRole('button', { name: 'Accept completion' })).toBeNull();
+  expect(input).toHaveValue('reg');
+  fireEvent.change(input, { target: { value: 'regi' } });
+  input.setSelectionRange(1, 1);
+  fireEvent.keyUp(input, { key: 'ArrowLeft' });
+  expect(fireEvent.keyDown(input, { key: 'Tab' })).toBe(true);
+  expect(screen.queryByRole('button', { name: 'Accept completion' })).toBeNull();
+  input.setSelectionRange(4, 4);
+  fireEvent.keyUp(input, { key: 'End' });
+  expect(fireEvent.keyDown(input, { key: 'Enter' })).toBe(true);
+  fireEvent.change(input, { target: { value: 'reg' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Accept completion' }));
+  expect(input).toHaveValue('registration');
+  expect(input).toHaveFocus();
+  expect(axios.post).not.toHaveBeenCalled();
+});
 it.each([320, 375, 390, 768, 1280])('prefills all suggestions in both directions at %ipx', (width) => {
   vi.stubGlobal('innerWidth', width);
   localStorage.setItem('portalLanguage', 'en');
@@ -87,6 +130,48 @@ it.each([
   expect(bubble.querySelector('a, ul')).toBeNull();
   expect(bubble).not.toHaveTextContent(url);
 });
+it('renders the returned tutoring language even when the selector is set to English', async () => {
+  const question = 'Explain this step in Arabic';
+  const answer = 'أنشئ الجداول الرئيسية أولًا.\n\nCREATE TABLE Clubs (club_id INTEGER PRIMARY KEY);';
+  axios.post.mockResolvedValue({data: {answer, language: 'ar'}});
+  const {container} = renderChat();
+  fireEvent.change(container.querySelector('#chatbot-language'), {target: {value: 'en'}});
+  fireEvent.change(container.querySelector('textarea'), {target: {value: question}});
+  fireEvent.click(container.querySelector('button[type=submit]'));
+  const reply = await screen.findByText(/أنشئ الجداول الرئيسية/);
+  expect(reply).toHaveAttribute('lang', 'ar');
+  expect(reply).toHaveAttribute('dir', 'rtl');
+  expect(reply.textContent).toBe(answer);
+  expect(axios.post).toHaveBeenCalledWith(expect.stringContaining('/student/chatbot'),
+    {question, language: 'en'}, {withCredentials: true});
+});
+it('keeps visible chat history and automatically retries the same question after reattaching an expired PDF', async () => {
+  const {container} = renderChat();
+  const file = new File(['%PDF-1.4'], 'brief.pdf', {type: 'application/pdf'});
+  axios.post
+    .mockResolvedValueOnce({data: {extractable: true, attachmentId: 'old-pdf'}})
+    .mockResolvedValueOnce({data: {answer: 'Step 1', language: 'en', conversationId: 'before-restart'}})
+    .mockRejectedValueOnce({response: {status: 409, data: {
+      code: 'chat_documents_missing', missingAttachmentIds: ['old-pdf'], message: 'Re-upload the PDF.', language: 'en',
+    }}})
+    .mockResolvedValueOnce({data: {extractable: true, attachmentId: 'new-pdf'}})
+    .mockResolvedValueOnce({data: {answer: 'Fresh assignment answer', language: 'en', conversationId: 'after-restart'}});
+  const submit = question => {
+    fireEvent.change(container.querySelector('textarea'), {target: {value: question}});
+    fireEvent.click(container.querySelector('button[type=submit]'));
+  };
+  fireEvent.change(container.querySelector('input[type=file]'), {target: {files: [file]}});
+  submit('Solve the assignment with me');
+  await screen.findByText('Step 1');
+  submit('Explain the assignment');
+  await screen.findByText('Fresh assignment answer');
+  expect(screen.getByText('Step 1')).toBeInTheDocument();
+  expect(screen.queryByText('Re-upload the PDF.')).not.toBeInTheDocument();
+  expect(screen.queryByText(/more information or advisor confirmation/i)).not.toBeInTheDocument();
+  expect(axios.post.mock.calls[2][1]).toMatchObject({question: 'Explain the assignment', conversationId: 'before-restart', attachmentIds: ['old-pdf']});
+  expect(axios.post.mock.calls[3][1]).toBe(file);
+  expect(axios.post.mock.calls[4][1]).toMatchObject({question: 'Explain the assignment', conversationId: 'before-restart', attachmentIds: ['new-pdf']});
+});
 it('sends a quiz question unchanged and displays the study advice returned by the backend', async () => {
   const question = 'How can I improve my mark in this quiz?';
   const answer = 'Review instructor feedback and practise similar questions under timed conditions.';
@@ -112,7 +197,7 @@ it('identifies an outdated backend rather than showing its provider-configuratio
   renderChat();
   fireEvent.change(screen.getByLabelText('Your question'),{target:{value:'I failed Database Systems'}});
   fireEvent.click(screen.getByRole('button',{name:/submit question/i}));
-  await screen.findByText(/API is running an outdated backend/);
+  await screen.findByText(/academic advisor is temporarily unavailable/);
   expect(screen.queryByText(/No AI provider is configured/)).not.toBeInTheDocument();
   expect(screen.getByRole('button',{name:'Need Academic Support'})).toBeInTheDocument();
 });
@@ -129,6 +214,38 @@ it('uploads binary PDF once and keeps the next question in the same session',asy
   fireEvent.click(screen.getByRole('button',{name:/submit question/i}));
   await waitFor(() => expect(axios.post).toHaveBeenCalledTimes(3));
   expect(axios.post.mock.calls[2][1]).toEqual({question:'What does it say about databases?',language:'auto'});
+});
+it('attaches both document types and uploads each once', async () => {
+  axios.post.mockImplementation(async url => ({data: url.includes('/document') ? {extractable:true} : {answer:'Grounded reply'}}));
+  const {container} = renderChat();
+  const type = screen.getByLabelText('PDF type');
+  const picker = container.querySelector('input[type=file]');
+  for (const [value, name] of [['outline','outline.pdf'],['assignment','assignment.pdf']]) {
+    fireEvent.change(type,{target:{value}});
+    fireEvent.change(picker,{target:{files:[new File(['%PDF-1.4'],name,{type:'application/pdf'})]}});
+    expect(screen.getByText(name)).toBeInTheDocument();
+  }
+  for (const question of ['Summarize both files','What about the deadline?']) {
+    fireEvent.change(screen.getByLabelText('Your question'),{target:{value:question}});
+    fireEvent.click(screen.getByRole('button',{name:/submit question/i}));
+    await waitFor(() => expect(screen.getByLabelText('Your question')).toHaveValue(''));
+  }
+  expect(axios.post.mock.calls.map(([url])=>url.replace('http://localhost:3002',''))).toEqual([
+    '/student/chatbot/document?type=outline','/student/chatbot/document?type=assignment','/student/chatbot','/student/chatbot'
+  ]);
+});
+it('uses the quiz upload slot and explains the attachment limit', () => {
+  const {container} = renderChat();
+  const type = screen.getByLabelText('PDF type');
+  const picker = container.querySelector('input[type=file]');
+  for (const [value, name] of [['quiz', 'quiz.pdf'], ['outline', 'outline.pdf'], ['assignment', 'brief.pdf']]) {
+    fireEvent.change(type,{target:{value}});
+    fireEvent.change(picker,{target:{files:[new File(['%PDF-1.4'],name,{type:'application/pdf'})]}});
+  }
+  expect(screen.getByText('quiz.pdf')).toBeInTheDocument();
+  expect(screen.getByText('outline.pdf')).toBeInTheDocument();
+  expect(screen.queryByText('brief.pdf')).not.toBeInTheDocument();
+  expect(screen.getByText(/Two PDFs are already attached/)).toBeInTheDocument();
 });
 it('offers conversation without calculator fields and clears the conversation on request',async () => {
   axios.post.mockResolvedValue({data:{answer:'Your current CGPA is 2.30.'}});
