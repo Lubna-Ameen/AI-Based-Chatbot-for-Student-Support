@@ -7,10 +7,25 @@ const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase()
 const privateRecordRequest = /زميلي|زميلتي|طالب اخر|طالبة اخري|classmate|another student|someone else/;
 const addDrop = /\badd(?:[ /-]| (?:or|and) )drop\b|\b(?:add|drop) (?:a |the |my )?(?:course|class)\b|الحذف والاضافة|احذف|اضيف/;
 
+const languageNames = 'arabic|english|العربي[هة]?|عربي|الانجليزي[هة]?|الانكليزي[هة]?|انجليزي|انكليزي';
+const bareLanguageRequest = new RegExp(`^(?:in\\s+|ب(?:اللغ[هة]\\s+)?)?(${languageNames})(?:[,،]?\\s+(?:please|لو سمحت))?[.!؟?\\s]*$`, 'iu');
+const languageInInstruction = new RegExp(`(?:\\b(?:in|into|to)\\s+(?:the\\s+)?|(?:^|\\s)(?:ب(?:اللغ[هة]\\s*)?|الي\\s+(?:اللغ[هة]\\s+)?))(${languageNames})(?=$|[\\s.!؟?,،])`, 'giu');
+const responseInstruction = /\b(?:explain|say|show|write|answer|respond|reply|repeat|translate|switch|change|use|teach|summari[sz]e|give|continue)\b|اشرح|وضح|فهمني|جاوب|رد|اكتب|اعد|عيد|ترجم|حول|بدل|غير|خل|كمل|واصل|لخص|علمني|ممكن/iu;
+
+function requestedLanguage(question) {
+  const text = normalize(question).trim();
+  const match = text.match(bareLanguageRequest)?.[1] ||
+    (responseInstruction.test(text) && [...text.matchAll(languageInInstruction)].at(-1)?.[1]);
+  if (!match) return null;
+  return /arabic|عربي/iu.test(match) ? 'ar' : 'en';
+}
+
 function languageFor(question, preference) {
+  const explicit = requestedLanguage(question);
+  if (explicit) return explicit;
   if (preference === 'ar' || preference === 'en') return preference;
   const text = String(question ?? '');
-  const prose = text.replace(/\b(?:(?:semester|term|level|overall|cumulative)\s+)?[a-z]?gpa\b|\b[a-z]{2,}[- ]?\d{3,}\b/gi, '');
+  const prose = text.replace(/\b(?:(?:semester|term|level|overall|cumulative)\s+)?[a-z]?gpa\b|\b[a-z]{2,}[- ]?\d{3,}\b|\b(?:foreign keys?|primary keys?|sql|erd|er diagram|3nf)\b/gi, '');
   const letters = prose.match(/\p{L}/gu) || [];
   const arabicLetters = letters.filter(letter => /\p{Script=Arabic}/u.test(letter)).length;
   return arabicLetters > 0 && arabicLetters * 2 >= letters.length ? 'ar' : 'en';
@@ -214,4 +229,4 @@ function answerBilingual(view, question, language, { exclude = new Set(), supple
   return { answer: lines.join('\n\n'), intents, citations, needsSupport };
 }
 
-module.exports = { languageFor, answerBilingual, normalize, verifiedRecord, privateRecordRequest, topicMatches, gpaGoal };
+module.exports = { languageFor, requestedLanguage, answerBilingual, normalize, verifiedRecord, privateRecordRequest, topicMatches, gpaGoal };

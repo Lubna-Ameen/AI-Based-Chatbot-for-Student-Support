@@ -6,6 +6,10 @@ function weightedGpa(courses, scale) {
   return {credits, points, gpa: points / credits};
 }
 function remainingCredits(data) {
+  if (Object.hasOwn(data.progress || {}, 'graduationProgressReason')) {
+    return data.progress.graduationProgressReason === null && finite(data.progress.remainingCredits)
+      ? data.progress.remainingCredits : null;
+  }
   if (!data.plan.length || data.plan.some(c => !finite(c.creditHours) || c.creditHours <= 0)) return null;
   return data.remaining.reduce((sum,c) => sum + c.creditHours, 0);
 }

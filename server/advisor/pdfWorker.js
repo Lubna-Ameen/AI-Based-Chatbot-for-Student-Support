@@ -9,15 +9,19 @@ async function extract() {
     useSystemFonts: false, disableFontFace: true, verbosity: 0});
   const doc = await task.promise;
   let text = '', extractedPages = 0;
+  const pageTexts = [];
   try {
     for (let number = 1; number <= Math.min(doc.numPages,60) && text.length < 100000; number++) {
       const page = await doc.getPage(number);
       const content = await page.getTextContent();
-      text += content.items.map(item => typeof item.str === 'string' ? item.str + (item.hasEOL ? '\n' : ' ') : '').join('') + '\n\n';
+      const pageText = content.items.map(item => typeof item.str === 'string' ? item.str + (item.hasEOL ? '\n' : ' ') : '').join('')
+        .slice(0, 100000 - text.length);
+      pageTexts.push({ page: number, text: pageText });
+      text += pageText + '\n\n';
       extractedPages++;
       page.cleanup();
     }
-    return {text: text.slice(0,100000), pages: doc.numPages, extractedPages};
+    return {text: text.slice(0,100000), pages: doc.numPages, extractedPages, pageTexts};
   } finally { await task.destroy(); }
 }
 extract().then(result => parentPort.postMessage(result))

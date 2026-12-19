@@ -2,6 +2,7 @@ const { normalize, verifiedRecord, privateRecordRequest, gpaGoal } = require('./
 const { retrieve, code } = require('./data');
 const { finite, projectGpa, remainingCredits } = require('./calculations');
 const { remainingCourseAnswer } = require('./remainingCourses');
+const { isStudyScheduleRequest, scheduleDetails, schedulingPlan, firstStep } = require('./weeklyStudyPlan');
 const { records } = require('../chatbot-knowledge/academic_knowledge.json');
 
 const gpaCitations = records.find(record => record.id === 'averages').sources;
@@ -42,7 +43,6 @@ const prerequisiteMention = /\b(?:prerequisites?|pre-requisites?|co-requisites?)
 const graduationConcern = /\b(?:my graduation|graduat(?:e|ion) (?:on time|late)|delay\w*[^.!?]{0,45}graduat)\b|تخرجي|اتاخر عن التخرج|يتاخر التخرج|تاخير التخرج/;
 const gpaDecline = /\b(?:[cs]?gpa\b.{0,18}\b(?:drop\w*|fell|declin\w*)|(?:drop\w*|declin\w*) (?:in )?(?:my )?[cs]?gpa)\b|(?:معدلي|التراكمي).{0,12}(?:نزل|انخفض)|(?:نزل|انخفض).{0,12}(?:معدلي|التراكمي)/;
 const routes = [
-  ['study_scheduling', /study (?:schedule|timetable|routine|plan)|(?:schedule|plan) my (?:study|revision)|جدول.{0,12}(?:مذاكر|دراس|مراجع)|خط[ةه].{0,12}(?:مذاكر|مراجع)|قسم.{0,6}وقتي/],
   ['failed_course_recovery', /(?:recover|improve|plan|prepare|help).{0,32}(?:fail|retake)|(?:fail|retake).{0,35}(?:recover|prepare|again|what should|how can)|كيف.{0,25}(?:اعوض|اعدي|انجح|اعيد|اتعامل مع الرسوب)|رسبت.{0,25}(?:ويش اسوي|وش اسوي|كيف)/],
   ['study_wellbeing', /stress|overwhelm|anxious|burn(?:ed|t) out|burnout|متوتر|متوترة|توتر|ضغط الدراس|مضغوط|قلق|منهك|مرهق من الدراس/],
   ['exam_preparation', /(?:prepar|revis|study|strateg).{0,30}(?:exam|final|quiz)|(?:exam|final|quiz).{0,26}(?:prepar|revis|study)|(?:استعد|اذاكر|اراجع|المراجعة).{0,20}(?:امتحان|اختبار|فاينل)|(?:امتحان|اختبار).{0,18}(?:اذاكر|استعد)/],
@@ -139,7 +139,11 @@ const currentGpaLabel = '(?:my |current )+(?:(?:overall|level|cumulative) )?\\b[
     '\\bi have (?:an? )?(?=-?\\d+(?:\\.\\d+)?\\s+(?:cumulative )?[cs]?gpa\\b)',
   ].join('|');
 
-function parseGpaInputs(text, explicitCurrent, awaitingCurrent) {
+// Only interpret an unlabelled quantity against the last credit question
+// asked in this session. A labelled correction always takes precedence.
+function parseGpaInputs(text, explicitCurrent, pending) {
+  const awaitingCurrent = pending?.awaitingCurrent;
+  text = text.replace(/\bcredit hours?\b/g, 'credits');
   const inputs = {};
   const current = explicitCurrent ??
     numberAfter(text, `${gpaLabel}\\s+from|من(?=\\s+-?\\d+(?:\\.\\d+)?\\s+(?:to|الي|ل))`);
@@ -150,10 +154,21 @@ function parseGpaInputs(text, explicitCurrent, awaitingCurrent) {
     const value = numberAfter(text, label) ?? (valueFirst ? Number(valueFirst[1]) : undefined);
     if (value !== undefined) inputs[key] = value;
   }
+  const completed = text.match(/(?:\b(?:completed|finished)|(?:و)?(?:خلصت|اكملت|انهيت|اجتزت))\s+(-?\d+(?:\.\d+)?)\s*(?:credits?\b|hours?\b|ساع(?:ات|[هة]))/) ??
+    text.match(/(-?\d+(?:\.\d+)?)\s*(?:completed credits?\b|credits? completed\b|ساع(?:ات|[هة]) (?:مكتمل[هة]|منجز[هة]))/);
+  const completedValue = numberAfter(text, 'completed credits|(?:ال)?ساعات (?:ال)?(?:مكتمل[هة]|منجز[هة])') ??
+    (completed ? Number(completed[1]) : undefined);
+  if (completedValue !== undefined) inputs.countedCredits ??= completedValue;
   const remaining = numberAfter(text, remainingCreditLabel);
   if (remaining !== undefined) inputs.newCredits ??= remaining;
   const target = text.match(new RegExp(`(?:${arabicRaise}|rais\\w*|improv\\w*|boost\\w*|reach|\\bfrom\\b).*?(?:\\bto\\s+|الي\\s*|ل\\s*)(-?\\d+(?:\\.\\d+)?)`)) ??
     text.match(/(?:اوصل(?:ه)?|يوصل|ابغاه|ابيه|اخليه|\breach)\s+(-?\d+(?:\.\d+)?)/);
+  const targetValue = numberAfter(text, '(?:achieve|reach|attain) (?:a |an |my )?(?:cumulative |overall )?c?gpa');
+  if (targetValue !== undefined) inputs.targetGpa ??= targetValue;
+  if (pending?.awaitingCredits && !Object.keys(inputs).length) {
+    const quantity = text.trim().match(/^(-?\d+(?:\.\d+)?)\s*(?:credits?|hours?|ساع(?:ات|[هة])(?: معتمد[هة])?)?[.!؟?]?$/);
+    if (quantity && (!awaitingCurrent || /[a-zس]/.test(text))) inputs[pending.awaitingCredits] = Number(quantity[1]);
+  }
   if (target) inputs.targetGpa ??= Number(target[1]);
   return inputs;
 }
@@ -169,6 +184,7 @@ function gpaPlan(text, inputs, state, ar, record) {
   Object.assign(state, inputs);
   if (inputs.currentGpa !== undefined) state.demoInput = demoRecord.test(text);
   state.awaitingCurrent = false;
+  delete state.awaitingCredits;
 
   const lines = [];
   if (state.currentGpa !== undefined) lines.push(ar
@@ -236,6 +252,8 @@ function gpaPlan(text, inputs, state, ar, record) {
   if (state.targetGpa === undefined && state.expectedGpa === undefined) missing.push(ar
     ? 'ما المعدل التراكمي المستهدف أو المعدل المتوقع في الساعات الجديدة؟'
     : 'What is your target CGPA or expected GPA for the new credits?');
+  if (state.countedCredits === undefined || state.countedCredits < 0) state.awaitingCredits = 'countedCredits';
+  else if (state.newCredits === undefined || state.newCredits < 0) state.awaitingCredits = 'newCredits';
   if (missing.length) return reply(missing.join('\n'));
   if (state.demoInput || useRecord && record.demo) lines.push(ar
     ? 'أستخدم المعدل التجريبي كقيمة افتراضية فقط.'
@@ -248,16 +266,17 @@ function gpaPlan(text, inputs, state, ar, record) {
   if (baseline !== undefined) lines.push(ar ? `المعدل المستخدم في التقدير: ${baseline.toFixed(2)}.`
     : `GPA used for this estimate: ${baseline.toFixed(2)}.`);
   lines.push(ar
-    ? 'تقدير افتراضي لمقررات جديدة على مقياس 4، بافتراض احتساب جميع الساعات الجديدة وعدم استبدال أي محاولة.'
-    : 'Hypothetical new-course estimate on a 4-point scale. All new credits are assumed to count, with no attempt replacement.');
+    ? 'تقدير افتراضي لمقررات جديدة على مقياس 4، بافتراض احتساب الساعات المكتملة والجديدة في المعدل وعدم استبدال أي محاولة.'
+    : 'Hypothetical new-course estimate on a 4-point scale. All listed completed and new credits are assumed to count, with no attempt replacement.');
   if (projection.projected !== null) lines.push(ar
     ? `المعدل التراكمي المتوقع: ${projection.projected.toFixed(2)}.`
     : `Estimated CGPA: ${projection.projected.toFixed(2)}.`);
+  const rounded = projection.required?.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   if (projection.required !== null) lines.push(projection.required > 4 + 1e-9
     ? (ar ? `الهدف غير ممكن بهذه الساعات. أعلى تقدير: ${projection.bestPossible.toFixed(2)}.`
       : `The target is unreachable with these credits. Best-case estimate: ${projection.bestPossible.toFixed(2)}.`)
-    : (ar ? `متوسط المقررات الجديدة المطلوب تقريبًا: ${projection.required.toFixed(3)} من 4.00.`
-      : `Approximate average needed across the new credits: ${projection.required.toFixed(3)} out of 4.00.`));
+    : (ar ? `متوسط المقررات الجديدة المطلوب تقريبًا: ${projection.required.toFixed(3)} (≈ ${rounded}) من 4.00.`
+      : `Approximate average needed across the new credits: ${projection.required.toFixed(3)} (≈ ${rounded}) out of 4.00.`));
   if (projection.required > 0 && projection.required <= 4 + 1e-9) {
     const earnedPoints = baseline === undefined ? points : `${baseline.toFixed(2)} × ${state.countedCredits}`;
     const formula = `(${state.targetGpa.toFixed(2)} × (${state.countedCredits} + ${state.newCredits}) − ${earnedPoints}) ÷ ${state.newCredits}`;
@@ -269,38 +288,6 @@ function gpaPlan(text, inputs, state, ar, record) {
       : `Set grade targets each term across your remaining ${state.newCredits} credits. Prioritize higher-credit courses, plan a manageable load with your advisor, and update the estimate after each term.`);
   }
   return lines.join('\n');
-}
-
-function schedulingPlan(text, state, data, ar) {
-  const hours = text.match(/(-?\d+(?:\.\d+)?)\s*(?:hours?|hrs?|ساعات|ساع[هة])/);
-  const days = text.match(/(-?\d+(?:\.\d+)?)\s*(?:days?|ايام|يوم)/);
-  const codes = text.match(/\b[a-z]{2,}[\s-]?\d{3,}\b/gi);
-  if (hours) {
-    state.minutes = Math.round(Number(hours[1]) * 60);
-    state.perDay = /per day|daily|يوميا|كل يوم|في اليوم/.test(text);
-  }
-  if (days) state.days = Number(days[1]);
-  if (codes) state.codes = codes.map(value => code(value).replace(/ /g, ''));
-  if (!state.minutes || !Number.isInteger(state.days) || state.days > 7 || state.days < 1 ||
-      state.minutes / (state.perDay ? 1 : state.days) < 10 ||
-      state.minutes * (state.perDay ? state.days : 1) > 60 * 60) {
-    return ar ? 'كم ساعة تقدر تخصص للمذاكرة في الأسبوع أو في اليوم، وعلى كم يوم؟ اذكر المقررات أو أقرب موعد إذا تحب.'
-      : 'How many hours can you study per week or per day, and across how many days? You can also tell me which courses or deadlines to prioritize.';
-  }
-  const eligibleCodes = new Set([...(data?.priorities || []).map(course => code(course.courseCode)), ...(data?.registered || [])]);
-  const priorities = [...new Set([...(state.codes || []), ...eligibleCodes])].slice(0, 5);
-  const activities = ar ? ['مراجعة نقاط الضعف وحل تمارين', 'استرجاع من الذاكرة وتصحيح الأخطاء', 'تدريب بوقت محدد ومراجعة']
-    : ['Review weak topics and solve practice problems', 'Practice recall and correct mistakes', 'Do timed practice and review errors'];
-  const rows = [ar ? 'جدول مذاكرة مقترح حسب الوقت الذي ذكرته:' : 'Draft study schedule for the time you provided:'];
-  const total = state.minutes * (state.perDay ? state.days : 1);
-  const base = Math.floor(total / state.days);
-  for (let day = 0; day < state.days; day++) {
-    const minutes = base + Number(day < total % state.days);
-    const course = priorities.length ? ` · ${priorities[day % priorities.length]}` : '';
-    rows.push(ar ? `اليوم ${day + 1}: ${minutes} دقيقة${course} — ${activities[day % activities.length]}.`
-      : `Day ${day + 1}: ${minutes} min${course} — ${activities[day % activities.length]}.`);
-  }
-  return rows.join('\n');
 }
 
 function learningAdvice(text, ar) {
@@ -365,6 +352,17 @@ function studySupport(view, question, language, context) {
   }
   const ar = language === 'ar';
   const matches = routes.filter(([, pattern]) => pattern.test(text)).map(([route]) => route);
+  const current = context.studySupport;
+  const scheduleActive = current?.route === 'study_scheduling';
+  const scheduleRequested = isStudyScheduleRequest(text);
+  const scheduleInput = scheduleRequested || scheduleActive
+    ? scheduleDetails(text, question, scheduleActive ? current : null) : {};
+  const scheduleFollowUp = scheduleActive && (Object.keys(scheduleInput).length || firstStep.test(text));
+  if (scheduleRequested || scheduleFollowUp) {
+    const examAdvice = matches.indexOf('exam_preparation');
+    if (examAdvice !== -1) matches.splice(examAdvice, 1);
+    matches.unshift('study_scheduling');
+  }
   const reference = gpaReference.test(text) ? context.gpaPlan ?? context.gpaRecord : null;
   const referenceProjection = reference && /\b(?:calculat\w*|project\w*|target|reach|required)\b|حساب|احسب|هدف|اوصل|مطلوب/.test(text);
   const goal = referenceProjection ? 'calculation' : gpaGoal(text);
@@ -395,11 +393,10 @@ function studySupport(view, question, language, context) {
     if (graduation) matches.push('graduation');
     if (contextualGpa && !matches.includes('gpa_planning')) matches.push('gpa_planning');
   }
-  const current = context.studySupport;
   const gpaActive = current?.route === 'gpa_planning' && goal !== 'record';
   const explicitCurrent = numberAfter(text, currentGpaLabel);
   const sameScope = !scopeHint || scopeHint === context.gpaPlan?.scope;
-  const inputs = parseGpaInputs(text, explicitCurrent, gpaActive && sameScope && context.gpaPlan?.awaitingCurrent);
+  const inputs = parseGpaInputs(text, explicitCurrent, gpaActive && sameScope ? context.gpaPlan : null);
   const gpaChoice = useStatedGpa.test(text) || useRecordedGpa.test(text) ||
     (context.gpaPlan?.awaitingDemo !== undefined && affirmative.test(text));
   const gpaFollowUp = gpaActive && (gpaChoice || goal !== 'concept' && goal !== 'advice' &&
@@ -411,7 +408,6 @@ function studySupport(view, question, language, context) {
       intents: ['gpa'], citations: [], needsSupport: false };
   }
   const sameTask = current && (
-    (current.route === 'study_scheduling' && /^(?:(?:i (?:have|can study)|عندي|اقدر)\s+)?\d+(?:\.\d+)?\s*(?:hours?|hrs?|ساعات|ساع[هة]|days?|ايام|يوم)|^(?:what about|طيب|ماذا لو)\s+\d/.test(text)) ||
     gpaFollowUp ||
     /^(?:what should i do first|what is the first step|where do i start|ويش ابدا|وش ابدا|من وين ابدا|كيف ابدا)[?؟.!\s]*$/.test(text)
   );
@@ -427,8 +423,10 @@ function studySupport(view, question, language, context) {
   }
   const active = matches[0];
   if (current?.route === 'gpa_planning' && active !== 'gpa_planning') delete context.gpaPlan;
-  const state = current?.route === active ? current : { route: active };
-  context.studySupport = state;
+  const weeklyPlan = matches.includes('study_scheduling')
+    ? context.weeklyStudyPlan ??= { route: 'study_scheduling' } : null;
+  context.studySupport = active === 'study_scheduling' ? weeklyPlan
+    : current?.route === active ? current : { route: active };
   const data = view?.student?.academicRecord && view.progress ? retrieve(view) : null;
   const personal = Boolean(data && !data.demo);
   const verified = personal && view.student.provenance?.officiallyVerified ? data : null;
@@ -489,7 +487,7 @@ function studySupport(view, question, language, context) {
         : 'Prioritize the retake that unlocks the next course. Ask your instructor for feedback on the last assessment and schedule two weekly practice sessions on the topics that cost you marks.');
       else lines.push(advice.failed_course_recovery[ar ? 1 : 0]);
     } else if (route === 'study_scheduling') {
-      lines.push(schedulingPlan(text, route === active ? state : {}, personal ? data : null, ar));
+      lines.push(schedulingPlan(weeklyPlan, scheduleInput, personal ? data : null, ar, firstStep.test(text)));
     } else {
       lines.push(route === 'learning_strategies' ? learningAdvice(text, ar) : advice[route][ar ? 1 : 0]);
       const details = recovery && route === 'academic_performance_improvement' ? []

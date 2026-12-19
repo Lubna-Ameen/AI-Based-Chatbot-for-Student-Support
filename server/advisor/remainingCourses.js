@@ -12,6 +12,12 @@ function remainingCourseAnswer(view) {
     !provenance.officiallyVerified || !record?.studyPlanVerified ? ' Unverified study-plan result.' : '';
   const unavailable = () => ({ answer: "I can't calculate the exact count because complete course outcomes and study-plan requirements are unavailable." + label,
     intents: ['registration'], provenance, needsSupport: true });
+  if (Object.hasOwn(view.progress || {}, 'graduationProgressReason')) {
+    const count = view.progress.remainingCourses;
+    return view.progress.graduationProgressReason === null && Number.isInteger(count) && count >= 0
+      ? { answer: `You have ${count} courses remaining.`, intents: ['registration'], provenance, needsSupport: false }
+      : unavailable();
+  }
   if (!record || !Array.isArray(record.studyPlan) || !record.studyPlan.length ||
       !Array.isArray(record.semesters) || !record.semesters.length ||
       record.semesters.some(s => !Array.isArray(s.courses))) return unavailable();

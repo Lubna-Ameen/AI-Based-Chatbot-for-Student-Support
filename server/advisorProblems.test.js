@@ -113,7 +113,7 @@ test('a topic mentioned in a PDF question retains document-grounded retrieval', 
   context.document = {text:'Database normalization reduces repeated data and update anomalies. Normalization decomposes tables into related structures.',pages:1};
   const result = ask('What does the uploaded PDF say about normalization?',fixture(),context);
   expect(result.intents).toContain('document');
-  expect(result.answer).toContain('Untrusted document excerpts');
+  expect(result.answer).toContain('From your uploaded document');
   expect(result.answer).toContain('reduces repeated data');
 });
 test('explicitly naming another course replaces the previous course focus', () => {

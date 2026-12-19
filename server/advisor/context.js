@@ -8,7 +8,7 @@ function getContext(key, now = Date.now()) {
   for (const [id, item] of conversations) if (item.expires <= now) conversations.delete(id);
   if (!conversations.has(key)) {
     if (conversations.size >= MAX) conversations.delete(conversations.keys().next().value);
-    conversations.set(key, { intents: [], turns: [], document: null, focus: null, expires: now + TTL });
+    conversations.set(key, { id: crypto.randomUUID(), intents: [], turns: [], document: null, focus: null, expires: now + TTL });
   }
   const item = conversations.get(key);
   item.expires = now + TTL;
