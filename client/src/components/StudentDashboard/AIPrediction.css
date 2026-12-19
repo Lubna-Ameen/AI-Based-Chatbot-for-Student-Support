@@ -1,0 +1,20 @@
+.account-prediction-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-prediction-content h3 {
+  margin-block: .8rem .4rem;
+  font-size: 1rem;
+}
+
+.account-prediction-indicators {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .7rem;
+  margin-block: .8rem;
+}
+
+.account-prediction-indicators dd {
+  margin: 0;
+}
