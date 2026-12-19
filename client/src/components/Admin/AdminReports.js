@@ -22,7 +22,7 @@ const reportErrorMessage = async (requestError, fallback) => {
       // A failed PDF request may return a non-JSON body.
     }
   } else if (typeof data === "string") {
-    try {
+    try { 
       const parsed = JSON.parse(data);
       if (parsed.message) return parsed.message;
     } catch (_) {

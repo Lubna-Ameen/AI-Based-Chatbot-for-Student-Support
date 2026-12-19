@@ -20,7 +20,7 @@ import BrandLogo from "../BrandLogo";
 import ThemeToggle from "../ThemeToggle";
 import LanguageToggle from "../../language/LanguageToggle";
 import { usePortalLanguage } from "../../language/LanguageContext";
-import { get, post } from "./adminApi";
+import { get, post, put } from "./adminApi";
 import "./AdminPortal.css";
 
 const ADMIN_SECTIONS = [
@@ -48,6 +48,9 @@ const AdminPortalNav = ({ collapsed = false, onCollapsedChange = () => {} }) => 
   const [profileError, setProfileError] = useState("");
   const [logoutError, setLogoutError] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [supportInbox, setSupportInbox] = useState(null);
+  const [inboxError, setInboxError] = useState(false);
   const pageTitle =
     ADMIN_SECTIONS.find((section) => section.path === location.pathname)?.label || "Admin Portal";
   const displayName = profile?.displayName || profile?.email || (profileError ? "Profile unavailable" : "Administrator");
@@ -75,7 +78,47 @@ const AdminPortalNav = ({ collapsed = false, onCollapsedChange = () => {} }) => 
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname]);
+    setNotificationsOpen(false);
+  }, [location.key]);
+
+  useEffect(() => {
+    let active = true;
+    let pending = false;
+    const refresh = async () => {
+      if (pending) return;
+      pending = true;
+      try {
+        const { data } = await get("/support-notifications");
+        if (!Array.isArray(data?.notifications) || !Number.isInteger(data.unreadCount)) {
+          throw new Error("Invalid notification response");
+        }
+        if (active) {
+          setSupportInbox(data);
+          setInboxError(false);
+        }
+      } catch {
+        if (active) setInboxError(true);
+      } finally {
+        pending = false;
+      }
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 10000);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refresh);
+      window.clearInterval(timer);
+    };
+  }, [location.key, notificationsOpen]);
+
+  const openSupportRequest = async (id) => {
+    try {
+      await put(`/support-notifications/${id}/read`, {});
+    } finally {
+      navigate(`/admin/support-requests?request=${encodeURIComponent(id)}`);
+    }
+  };
 
   const logout = async () => {
     try {
@@ -172,15 +215,52 @@ const AdminPortalNav = ({ collapsed = false, onCollapsedChange = () => {} }) => 
           <h1>{t(pageTitle, arabicSections[pageTitle])}</h1>
         </div>
         <div className="admin-topbar-actions">
+          <div className="admin-inbox" onKeyDown={(event) => {
+            if (event.key === "Escape" && notificationsOpen) {
+              setNotificationsOpen(false);
+              event.currentTarget.querySelector(".admin-notifications-button")?.focus();
+            }
+          }}>
           <button
             type="button"
             className="admin-notifications-button"
-            aria-label={t("Notifications are not configured")}
-            title={t("Notifications are not configured")}
-            disabled
+            aria-label={t("Notifications", "الإشعارات")}
+            aria-describedby={supportInbox || inboxError ? "admin-support-inbox-status" : undefined}
+            aria-expanded={notificationsOpen}
+            aria-controls="admin-support-inbox"
+            onClick={() => setNotificationsOpen((open) => !open)}
           >
             <FaBell aria-hidden="true" />
+            {supportInbox?.unreadCount > 0 && (
+              <span className="admin-notification-count" aria-hidden="true">{supportInbox.unreadCount}</span>
+            )}
           </button>
+          {(supportInbox || inboxError) && <span id="admin-support-inbox-status" className="admin-inbox-screenreader">
+            {inboxError ? t("Notifications could not be refreshed.", "تعذّر تحديث الإشعارات.")
+              : t(`${supportInbox.unreadCount} unread support notifications`, `${supportInbox.unreadCount} إشعارات دعم غير مقروءة`)}
+          </span>}
+          {notificationsOpen && (
+            <section className="admin-inbox-panel" id="admin-support-inbox" aria-label={t("Support notifications", "إشعارات الدعم")}>
+              <strong>{t("Unread support requests", "طلبات الدعم غير المقروءة")}</strong>
+              {inboxError && <p role="status">{t("Unable to load support notifications.", "تعذّر تحميل إشعارات الدعم.")}</p>}
+              {!supportInbox && !inboxError && <p role="status">{t("Loading notifications…", "جارٍ تحميل الإشعارات…")}</p>}
+              {supportInbox?.notifications?.length === 0 && !inboxError && <p>{t("No unread support notifications.", "لا توجد إشعارات دعم غير مقروءة.")}</p>}
+              <ul>
+                {supportInbox?.notifications?.map((entry) => (
+                  <li key={entry._id}>
+                    <button type="button" onClick={() => {
+                      openSupportRequest(entry._id).catch(() => {});
+                    }}>
+                      <strong dir="auto">{entry.studentName || t("Student", "الطالب")}</strong>
+                      <span dir="auto">{entry.subject || t(entry.category)}</span>
+                      {entry.subject && <small>{t(entry.category)}</small>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          </div>
           <ThemeToggle />
           <LanguageToggle className="admin-secondary-button" />
           <button type="button" className="admin-topbar-logout" onClick={logout}>

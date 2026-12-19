@@ -226,6 +226,75 @@
   opacity: .75;
 }
 
+.admin-inbox { position: relative; flex: 0 0 auto; }
+.admin-inbox-screenreader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.admin-inbox .admin-notifications-button { position: relative; cursor: pointer; }
+.admin-inbox .admin-notifications-button[aria-expanded="true"] {
+  color: var(--admin-green-deep);
+  border-color: currentColor;
+}
+.admin-notification-count {
+  position: absolute;
+  inset-block-start: -.35rem;
+  inset-inline-end: -.35rem;
+  min-width: 1.15rem;
+  padding: .1rem .25rem;
+  border-radius: 1rem;
+  background: #17693b;
+  color: white;
+  font-size: .7rem;
+  line-height: 1.15;
+}
+.admin-inbox-panel {
+  position: absolute;
+  z-index: 12;
+  inset-block-start: calc(100% + .5rem);
+  inset-inline-end: 0;
+  width: min(18rem, 70vw);
+  max-height: 60vh;
+  overflow: auto;
+  padding: .85rem;
+  background: var(--app-surface, white);
+  color: var(--app-text-strong, #173d2a);
+  border: 1px solid var(--app-border, #d4e5db);
+  border-radius: .6rem;
+  box-shadow: 0 6px 24px #183e3026;
+}
+.admin-inbox-panel p { margin: .5rem 0 0; }
+.admin-inbox-panel ul { list-style: none; padding: 0; margin: 0; }
+.admin-inbox-panel li { margin-top: .5rem; }
+.admin-inbox-panel li button {
+  display: grid;
+  gap: .2rem;
+  width: 100%;
+  padding: .55rem .65rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+  color: inherit;
+  background: var(--app-surface-inset, #f3faf5);
+  border: 1px solid var(--app-border, #e0ede4);
+  border-radius: .35rem;
+}
+.admin-inbox-panel li button:hover,
+.admin-inbox-panel li button:focus-visible { border-color: var(--admin-green); }
+.admin-inbox-panel li small { color: var(--admin-muted); }
+.admin-support-reply { display: grid; gap: .45rem; margin-block-start: .75rem; }
+.admin-support-reply textarea { width: 100%; resize: vertical; padding: .5rem; }
+.admin-support-reply button { justify-self: start; }
+.student-support-reply { border-inline-start: 2px solid var(--app-border, #b9d8c8); padding-inline-start: .65rem; }
+
+@media (max-width: 600px) {
+  .admin-inbox { position: static; }
+  .admin-inbox-panel { inset: calc(100% + .35rem) 1rem auto; width: auto; }
+}
+
 .admin-topbar-logout {
   display: inline-flex;
   min-height: 36px;
@@ -1013,7 +1082,12 @@
 }
 
 .admin-support-header .admin-eyebrow { margin-bottom: 7px; }
-.admin-support-refresh { gap: 8px; }
+.admin-support-header > div { min-width: 0; }
+.admin-support-requests .admin-support-refresh {
+  flex: 0 0 auto;
+  gap: .35rem;
+  margin-inline-start: auto;
+}
 .admin-support-request-list { display: grid; gap: 14px; }
 
 .admin-support-request-card {
@@ -1334,13 +1408,6 @@
     min-height: auto;
   }
 
-  .admin-report-actions {
-    justify-content: stretch;
-  }
-
-  .admin-report-actions .admin-primary-button {
-    width: 100%;
-  }
 }
 
 :root[data-theme="dark"] .admin-portal-shell .admin-report-export {
