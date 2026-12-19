@@ -30,7 +30,7 @@ const Emailver = () => {
 
   const onSubmit = async (data) => {
     try {
-      const response = await axios.post('http://localhost:3002/verify-otp', {
+      const response = await axios.post(`${process.env.REACT_APP_API_BASE_URL || "http://localhost:3002"}/verify-otp`, {
         email: data.email,
         otp: data.otp,
       });
@@ -75,8 +75,8 @@ const Emailver = () => {
 
     try {
       const endpoint = isPasswordReset
-        ? 'http://localhost:3002/send-reset-otp'
-        : 'http://localhost:3002/send-otp';
+        ? `${process.env.REACT_APP_API_BASE_URL || "http://localhost:3002"}/send-reset-otp`
+        : `${process.env.REACT_APP_API_BASE_URL || "http://localhost:3002"}/send-otp`;
       const response = await axios.post(endpoint, { email });
 
       if (!response.data.success) {

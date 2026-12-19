@@ -20,7 +20,7 @@ const Logout = () => {
   const [error, setError] = useState("");
   const logout = async () => {
     try {
-      await axios.post("http://localhost:3002/student/auth/logout", {}, { withCredentials: true });
+      await axios.post(`${process.env.REACT_APP_API_BASE_URL || "http://localhost:3002"}/student/auth/logout`, {}, { withCredentials: true });
       localStorage.removeItem("studentUser"); setLoggedOut(true); setError("");
     } catch { setError("Unable to end your session. Please try again."); }
   };

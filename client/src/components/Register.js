@@ -43,7 +43,7 @@ const Register = () => {
     }
 
     try {
-      const response = await axios.post("http://localhost:3002/register", {
+      const response = await axios.post(`${process.env.REACT_APP_API_BASE_URL || "http://localhost:3002"}/register`, {
         name: data.name,
         email: data.email,
         password: data.password,
